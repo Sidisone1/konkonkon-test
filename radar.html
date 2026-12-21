@@ -136,7 +136,7 @@ html.simple body{font-size:21px}html.simple .mgrid{grid-template-columns:1fr 1fr
 <div class="state" id="inv" hidden><button type="button" id="invb" style="width:100%;min-height:48px;border-radius:14px;border:0;background:#0f3d2e;color:#fff;font-weight:800;font-size:17px">Inviter un prestataire</button><p id="invl" style="margin:8px 0 0;word-break:break-all;font-size:13px"></p></div>
 <p class="note" id="src" style="text-align:center">Données : chargement…</p>
 <section class="sheet"><div class="grip"></div><h2><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6zM15 20c0-2-.6-3.6-1.7-4.8 3.6-.6 8.7.6 8.7 4.8z"/></svg><span id="ct">Prestataires trouvés (0)</span><button id="fold" aria-label="Replier la liste">⌃</button></h2><div class="list" id="list"><p class="empty">Lance une recherche pour voir les prestataires.</p></div></section>
-<div id="bmask" hidden role="dialog" aria-label="Bambara"><b>Tu parles bambara ?</b><span>I bɛ bamanankan fɔ wa ?</span><div><button type="button" id="bmyes">Oui, passer en bambara</button><button type="button" id="bmno">Non</button></div></div>
+<div id="bmask" hidden role="dialog" aria-label="Langue"><b id="bmt"></b><span id="bms"></span><div><button type="button" id="bmyes"></button><button type="button" id="bmno"></button></div></div>
 <section id="rdv" hidden>
  <div class="rtop"><button type="button" id="rback" aria-label="Retour">‹</button><div><b id="rname"></b><span id="rmeta"></span></div><strong id="rdist">– km</strong>
   <button type="button" class="rc" id="raud" aria-label="Appel audio"><img src="./assets/menu-telephone.svg" alt=""></button><button type="button" class="rc" id="rvid" aria-label="Appel vidéo"><img src="./assets/lot-77-2-videographie.svg" alt=""></button><button type="button" class="rc" id="rmapb" aria-label="Carte"><img src="./assets/gps-bogolan.svg" alt=""></button></div>
@@ -378,10 +378,21 @@ function speaking(text){if(text){$('q').value=hBuf?hBuf+' '+text:text;if(hT){hol
 /* Bambara entendu alors que l'appli est en français ou en anglais : on propose de passer en bambara tout de suite. */
 const BMW=/[ɛɔɲŋƐƆƝŊ]|\b(n\s*b[eɛ]|ne\s*b[eɛ]|a\s*b[eɛ]|i\s*ni\s*c[eɛ]|aw\s*ni\s*c[eɛ]|ɲini|nyini|baarak[eɛ]la|kilom[eɛ]tiri|bamanankan|bamana|n\s*mago\s*b[eɛ])\b/i;
 function isBam(t){const n=norm(t);if(BMW.test(t)||BMW.test(n))return true;return Object.values(BMK).some(r=>r.test(n))&&!SVC.some(x=>x.k.test(t))}
-function askBam(){if(lang==='bm'||sessionStorage.getItem('kk-bm-non'))return;const b=$('bmask');if(!b.hidden)return;b.hidden=false;play(SN['T125-notification-douce.mp3'],1.2);
- $('bmyes').onclick=()=>{b.hidden=true;let k=0;while(lang!=='bm'&&k++<3)$('lang').click();st('Bamanankan : appli bɛ bamanankan na sisan. (Bambara activé.)')};
- $('bmno').onclick=()=>{b.hidden=true;try{sessionStorage.setItem('kk-bm-non','1')}catch(e){}}}
-const heardNow=t=>{t=(t||'').trim();if(!t||R)return;$('q').value=t;if(isBam(t))askBam();
+/* Langue parlée différente de la langue d'utilisation : pas de recherche, on demande d'abord de changer la langue. */
+function spokenLang(t){if(isBam(t))return 'bm';const n=' '+norm(t).replace(/[^a-z' ]/g,' ')+' ';
+ const en=(n.match(/ (i|i'm|im|looking|need|find|search|within|near|me|the|an|for|please|kilometers|kilometres|miles) /g)||[]).length;
+ const fr=(n.match(/ (je|j|cherche|besoin|un|une|dans|rayon|de|du|des|le|la|les|mon|pour|moi|veux|trouve|trouver|kilometres) /g)||[]).length;
+ if(en>=2&&en>fr)return 'en';if(fr>=1&&fr>=en)return 'fr';return ''}
+const LNAME={fr:'français',en:'English',bm:'bamanankan'};
+const LASK={bm:['Aw ye aw ka kan sugandi bamanankan na.','Veuillez mettre votre langue d’utilisation en bambara.','Bamanankan sugandi'],
+ fr:['Veuillez mettre votre langue d’utilisation en français.','Aw ye kan sugandi tubabukan (français) na.','Passer en français'],
+ en:['Please set your app language to English.','Veuillez mettre votre langue d’utilisation en anglais.','Switch to English']};
+function askLang(to,heardTxt){const b=$('bmask'),L=LASK[to];$('bmt').textContent=L[0];$('bms').textContent=L[1];$('bmyes').textContent=L[2];$('bmno').textContent=lang==='en'?'Cancel':lang==='bm'?'Ayi':'Annuler';b.hidden=false;
+ st((lang==='en'?'Heard in ':'Entendu en ')+LNAME[to]+' : « '+heardTxt+' ». '+(to==='bm'?L[1]:L[0]));play(SN['T125-notification-douce.mp3'],1.4);
+ try{say(to==='bm'?L[1]:L[0],to==='bm'?'fr':to)}catch(e){}
+ $('bmyes').onclick=()=>{b.hidden=true;let k=0;while(lang!==to&&k++<3)$('lang').click();st(to==='bm'?'Bamanankan sugandira. I ka i ka ɲinini fɔ tugun. (Bambara activé : redis ta demande.)':to==='en'?'English selected. Please say your request again.':'Français activé. Redis ta demande.')};
+ $('bmno').onclick=()=>{b.hidden=true;st(lang==='en'?'Language unchanged. Say your request in English.':lang==='bm'?'Kan ma yɛlɛma.':'Langue inchangée. Redis ta demande en français.')}}
+const heardNow=t=>{t=(t||'').trim();if(!t||R)return;$('q').value=t;{const sl=spokenLang(t);if(sl&&sl!==lang){askLang(sl,t);return}}
  const nt=norm(t);if(/(etend|elargi|agrandi|augmente|reduis|reduire|diminue|rayon)/.test(nt)&&!trouveSvc(t)){let r2=rayonDe(t);if(!r2)r2=/(reduis|reduire|diminue)/.test(nt)?Math.max(1,Math.round(ray/2)):Math.min(200,ray*2);ray=r2;$('r').value=ray;$('rl').textContent=tx('ray')+' : '+ray+' km';
   if(lastQ){search(lastQ.replace(/\d{1,3}\s*(km|kilo\S*)/gi,''),false)}else st('Rayon : '+ray+' km. Dis le service que tu cherches.');return}
  const tt=t.replace(/\b(recherche[rz]?|lance|search)\s*[.!]?$/i,'');if(awaitSvc||trouveSvc(tt)){search(tt)}
