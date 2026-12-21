@@ -632,20 +632,25 @@ const testUser=n=>{n=n.toLowerCase();let m=/^presta(\d{1,3})$/.exec(n);if(m){con
 function seedAuth(){const db=authDb();let ch=false;for(const k of Object.keys(db))if(db[k]&&db[k].test){delete db[k];ch=true}if(ch)write(AUTHK,db)}
 async function hashPw(u,pw){try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.toLowerCase()+'|'+pw));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return 'x'+pw.length}}
 void seedAuth();
-function enterAs(pseudo,r,isNew){void window.kkSon?.(isNew?'signup':'login');directDemo=false;role=r;const acc=(!isNew&&r==='prestataire')?{...previewAccount('prestataire'),pseudo}:account(pseudo,r);store(acc);(r==='prestataire'&&isNew)?migration():dashboard()}
+function enterAs(pseudo,r,isNew){try{sessionStorage.removeItem('kk-essais-connexion')}catch{}void window.kkSon?.(isNew?'signup':'login');directDemo=false;role=r;const acc=(!isNew&&r==='prestataire')?{...previewAccount('prestataire'),pseudo}:account(pseudo,r);store(acc);(r==='prestataire'&&isNew)?migration():dashboard()}
 function googleBtn(r,msg){const g=btn('',()=>{msg.textContent=L('Simulation : la vraie connexion Google sera branchée dans l’application. Ici, un compte Google fictif est utilisé.',null,'Simulation: real Google sign-in will be added in the app. A made-up Google account is used here.');msg.classList.add('sim-note');setTimeout(()=>enterAs('google-demo',r,!authDb()['google-demo']),1400)},'google-btn');
  const gi=mk('span','G','g-mark');g.append(gi,mk('span',L('Continuer avec Google',null,'Continue with Google')),mk('small',L('(simulé)',null,'(simulated)')));return g}
 function authFields(f){
  const l1=mk('label',L('Nom d’utilisateur (pseudo)',null,'Username (nickname)'));const u=mk('input');u.required=true;u.autocomplete='username';u.pattern='[a-zA-Z0-9_.-]{3,24}';u.placeholder='awa-demo';l1.append(u);
- const l2=mk('label',L('Mot de passe',null,'Password'));const pw=mk('input');pw.type='password';pw.required=true;pw.autocomplete='current-password';l2.append(pw);
+ const l2=mk('label',L('Mot de passe',null,'Password'));const pw=mk('input');pw.type='password';pw.required=true;pw.autocomplete='current-password';
+ /* 22:01 Sam, écran 12 A : l'œil pour voir le mot de passe. */
+ const pwrow=mk('span',null,'pw-row');const eye=mk('button',null,'pw-eye');eye.type='button';const eyeSet=on=>{pw.type=on?'text':'password';eye.setAttribute('aria-pressed',String(on));eye.setAttribute('aria-label',on?L('Cacher le mot de passe',null,'Hide password'):L('Voir le mot de passe',null,'Show password'));eye.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>'+(on?'':'<path d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>')+'</svg>'};eyeSet(false);eye.onclick=()=>eyeSet(pw.type==='password');
+ pwrow.append(pw,eye);l2.append(pwrow);
  f.append(l1,l2);return [u,pw]}
 function auth(r,mode='login',flash='',keep=''){
  const signup=mode==='signup', who=r==='prestataire'?L('Prestataire',null,'Provider'):L('Demandeur',null,'Requester');
  const m=show(signup?L('Créer un compte',null,'Create an account')+' · '+who:L('Se connecter',null,'Sign in')+' · '+who,L('Aperçu : comptes de test gardés seulement sur ce téléphone.',null,'Preview: test accounts are kept on this phone only.'));
  document.documentElement.dataset.entry='welcome';m.classList.add('welcome-only');
  const msg=mk('p',null,'auth-msg');msg.setAttribute('role','status');
- const f=mk('form',null,'stack');const [u,pw]=authFields(f);
+ const f=mk('form',null,'stack auth-big');const [u,pw]=authFields(f);
  if(keep)u.value=keep;
+ /* 22:01 Sam, écran 12 A : à la connexion, l'anti-robot ne sort qu'en cas de doute (après 2 essais ratés sur ce téléphone). La création de compte le garde. */
+ const ESS='kk-essais-connexion',essais=()=>+(sessionStorage.getItem(ESS)||0);const doute=signup||essais()>=2;
  let invite=null;try{invite=JSON.parse(sessionStorage.getItem('kk-invite')||'null')}catch{}
  if(signup&&invite)m.insertBefore(mk('p',L('Invitation reçue pour le service : ',null,'Invitation for the service: ')+invite.service,'auth-hint'),f);if(signup)pw.minLength=6;
  let pw2=null;if(signup){pw.autocomplete='new-password';const l3=mk('label',L('Confirmer le mot de passe',null,'Confirm password'));pw2=mk('input');pw2.type='password';pw2.required=true;pw2.autocomplete='new-password';l3.append(pw2);f.append(l3)}
@@ -653,10 +658,11 @@ function auth(r,mode='login',flash='',keep=''){
  const cap=mk('fieldset',null,'captcha');cap.append(mk('legend',L('Vérification anti-robot (maquette)',null,'Anti-robot check (mockup)')));
  const l4=mk('label',L('Combien font ',null,'What is ')+x1+' + '+x2+' ?');const ci=mk('input');ci.required=true;ci.inputMode='numeric';ci.autocomplete='off';l4.append(ci);
  const nb=mk('label',null,'captcha-box');const cb=mk('input');cb.type='checkbox';cb.required=true;nb.append(cb,mk('span',L('Je ne suis pas un robot',null,'I am not a robot')));
- cap.append(l4,nb);f.append(cap);
+ cap.append(l4,nb);if(doute)f.append(cap);else{ci.required=false;cb.required=false}
  const sb=mk('button',signup?L('Créer mon compte',null,'Create my account'):L('Se connecter',null,'Sign in'),'primary');sb.type='submit';f.append(sb,msg);if(flash)msg.textContent=flash;
  f.onsubmit=async e=>{e.preventDefault();const name=u.value.trim(),db=authDb(),k=name.toLowerCase();
-  if(+ci.value.trim()!==x1+x2||!cb.checked){void window.kkSon?.('err');msg.textContent=L('Vérification anti-robot incorrecte. Réessaie.',null,'Anti-robot check failed. Try again.');return auth(r,mode,msg.textContent,name)}
+  if(!signup)try{sessionStorage.setItem(ESS,String(essais()+1))}catch{}
+  if(doute&&(+ci.value.trim()!==x1+x2||!cb.checked)){void window.kkSon?.('err');msg.textContent=L('Vérification anti-robot incorrecte. Réessaie.',null,'Anti-robot check failed. Try again.');return auth(r,mode,msg.textContent,name)}
   const kdb=window.kkDb;let offline=false;
   if(kdb){sb.disabled=true;msg.textContent=L('Connexion à la base…',null,'Contacting the database…');
    try{
@@ -674,6 +680,33 @@ function auth(r,mode='login',flash='',keep=''){
   if(!db[k]){void window.kkSon?.('err');msg.textContent=L('Aucun compte avec ce nom d’utilisateur. Crée un compte.',null,'No account with this username. Create one.');return}
   if(db[k].h!==await hashPw(name,pw.value)){void window.kkSon?.('err');msg.textContent=L('Mot de passe incorrect.',null,'Wrong password.');return}
   guard(()=>enterAs(db[k].u,db[k].r||r,false))};
+ if(signup){/* 22:02 Sam, écran 13 : A (3 étapes avec barre) + C (« Maintiens pour répondre » : on peut créer son compte à la voix). */
+  const lq=mk('label',L('Ton quartier',null,'Your neighbourhood'));const qi=mk('input');qi.required=true;qi.autocomplete='address-level3';qi.placeholder='Faladié';qi.maxLength=40;lq.append(qi);f.insertBefore(lq,cap);
+  const l1=u.closest('label'),l2=pw.closest('label'),l3=pw2.closest('label');const steps=[[l1],[l2,l3],[lq,cap]];
+  const Q=[L('Quel pseudo veux-tu ?',null,'Which username do you want?'),L('Choisis un mot de passe (6 signes au moins).',null,'Choose a password (6 characters or more).'),L('Dans quel quartier habites-tu ?',null,'Which neighbourhood do you live in?')];
+  const lab=mk('p',null,'su-step');const bar=mk('div',null,'su-bar');const fill=mk('i');bar.append(fill);f.prepend(lab,bar);
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const mic=mk('button',null,'su-mic');mic.type='button';mic.append(photo('mode-vocal-bogolan.svg'),mk('span',L('Maintiens pour répondre',null,'Hold to answer')));
+  const said=mk('p',null,'su-said');said.setAttribute('role','status');
+  const nav=mk('div',null,'su-nav');const prev=mk('button',L('Retour',null,'Back'),'secondary');prev.type='button';const next=mk('button',L('Suivant',null,'Next'),'primary');next.type='button';nav.append(prev,next);
+  f.insertBefore(mic,sb);f.insertBefore(said,sb);f.insertBefore(nav,sb);
+  let step=0,dic=null;
+  const paint=()=>{steps.forEach((g,i)=>g.forEach(x=>{x.hidden=i!==step}));lab.textContent=L('Étape ',null,'Step ')+(step+1)+L(' sur 3 · ',null,' of 3 · ')+Q[step];fill.style.width=((step+1)/3*100)+'%';prev.hidden=step===0;next.hidden=step===2;sb.hidden=step!==2;said.textContent='';msg.textContent=''};
+  const ok=()=>{if(step===0&&!/^[a-zA-Z0-9_.-]{3,24}$/.test(u.value.trim())){msg.textContent=L('Le pseudo doit avoir 3 à 24 lettres ou chiffres, sans espace.',null,'Username: 3 to 24 letters or digits, no spaces.');return false}
+   if(step===1&&pw.value.length<6){msg.textContent=L('Le mot de passe doit avoir 6 signes au moins.',null,'Password must have 6 characters or more.');return false}
+   if(step===1&&pw.value!==pw2.value){msg.textContent=L('Les deux mots de passe ne sont pas pareils.',null,'The two passwords do not match.');return false}return true};
+  next.onclick=()=>{if(ok()){step++;paint();try{steps[step][0].querySelector('input')?.focus()}catch{}}};prev.onclick=()=>{if(step>0){step--;paint()}};
+  const clean=t=>step===0?t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'').replace(/[^a-zA-Z0-9_.-]/g,'').slice(0,24):step===1?t.replace(/\s+/g,''):t.trim().slice(0,40);
+  const start=e=>{e?.preventDefault?.();if(!R){said.textContent=L('La dictée n’est pas disponible sur ce téléphone : écris la réponse.',null,'Dictation is not available on this phone: type the answer.');return}if(dic)return;
+   dic=makeBrowserDictation(R,{language:pref.lang==='en'?'en-US':'fr-FR',onStart:()=>{mic.classList.add('on');said.textContent=L('Je t’écoute…',null,'I’m listening…')},
+    onText:t=>{mic.classList.remove('on');dic=null;const v=clean(t);(step===0?[u]:step===1?[pw,pw2]:[qi]).forEach(x=>x.value=v);said.textContent=step===1?L('Mot de passe dicté, caché. Touche l’œil pour le vérifier.',null,'Password dictated, hidden. Tap the eye to check it.'):L('Compris : ',null,'Got it: ')+v},
+    onError:()=>{mic.classList.remove('on');dic=null;said.textContent=L('Je n’ai pas entendu. Réessaie ou écris la réponse.',null,'I didn’t hear you. Try again or type the answer.')}});dic.start()};
+  const stop=()=>{dic?.stop()};
+  mic.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(k=>mic.addEventListener(k,stop));
+  mic.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});mic.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+  const go0=f.onsubmit;f.onsubmit=e=>{if(step<2){e.preventDefault();next.click();return}try{localStorage.setItem('kk-quartier',qi.value.trim())}catch{}return go0(e)};
+  paint()}
+ {const go=f.onsubmit;f.onsubmit=async e=>{await go(e);if(!signup&&!doute&&f.isConnected&&essais()>=2)auth(r,mode,(msg.textContent?msg.textContent+' ':'')+L('Par sécurité, une petite vérification anti-robot est ajoutée.',null,'For safety, a small anti-robot check is added.'),u.value.trim())}}
  if(!signup)f.append(mk('p',L('Comptes de test, mot de passe 1234 : demandeurs Sidi1 à Sidi10, prestataires presta1 à presta300.',null,'Test accounts, password 1234: requesters Sidi1–Sidi10, providers presta1–presta300.'),'auth-hint'));
  m.append(f,btn(signup?L('J’ai déjà un compte : se connecter',null,'I have an account: sign in'):L('Créer un compte',null,'Create an account'),()=>auth(r,signup?'login':'signup'),'secondary auth-switch'),btn(L('Retour',null,'Back'),()=>choose(),'auth-back'));
 }

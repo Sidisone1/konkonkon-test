@@ -516,3 +516,21 @@ html[data-entry=welcome] main{min-height:100svh;display:grid;align-items:center}
 .door-vista{background:#c98a4b repeating-linear-gradient(0deg,transparent 0 11px,#b37638 11px 12px)!important;border:6px solid #5a3a1c!important;border-radius:10px 10px 6px 6px!important;box-shadow:0 14px 30px #0006}
 .door-leaf{background:#3b2412}
 @media (prefers-reduced-motion:no-preference){.door-leaf{transition:transform 650ms cubic-bezier(.2,.7,.3,1)!important}}
+
+/* 22:01 Sam, écran 12 A : connexion en gros avec l'œil */
+.auth-big label{font-size:17px;font-weight:700}
+.auth-big input:not([type=checkbox]){font-size:20px;min-height:54px;padding:10px 14px;border-radius:14px;box-sizing:border-box;width:100%}
+.auth-big button.primary{font-size:20px;min-height:58px;border-radius:16px}
+.pw-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.pw-row input{flex:1;min-width:0}
+.pw-eye{flex:none;width:54px;height:54px;border-radius:14px;border:2px solid #d6e3d9;background:#fff;color:#0f3d2e;display:grid;place-items:center;cursor:pointer;padding:0}
+.pw-eye[aria-pressed=true]{background:#fff3d9;border-color:#f39a1e}
+
+/* 22:02 Sam, écran 13 : création de compte en 3 étapes + maintiens pour répondre */
+.su-step{font-weight:800;font-size:17px;margin:0;color:#0f3d2e}
+.su-bar{height:10px;border-radius:5px;background:#d6e3d9;overflow:hidden}.su-bar i{display:block;height:100%;width:33%;background:#f39a1e;transition:width .3s}
+.su-mic{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border-radius:32px;border:2px dashed #1f8f4e;background:#fff3d9;font-size:18px;font-weight:800;color:#0f3d2e;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.su-mic img{width:40px;height:40px}.su-mic.on{background:#1f8f4e;color:#fff;border-style:solid}
+.su-said{margin:0;min-height:20px;text-align:center;font-weight:700;color:#1f6b4a}
+.su-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}.su-nav [hidden]{display:none}
+.auth-big [hidden]{display:none!important}
