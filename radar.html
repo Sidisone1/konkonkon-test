@@ -111,6 +111,8 @@ html.simple body{font-size:21px}html.simple .mgrid{grid-template-columns:1fr 1fr
 #cbtns,#cin{position:absolute;bottom:34px;display:flex;gap:14px}#call button{min-width:64px;min-height:64px;border-radius:32px;border:0;font-size:22px;font-weight:800;background:#ffffff33;color:#fff;padding:0 18px}#call .red{background:#d63b2b;font-size:16px}#call .green{background:#2e9e5b;font-size:16px}#call button.off{background:#fff;color:#0b2a20}
 #newreq{position:fixed;left:12px;right:12px;bottom:16px;z-index:40;min-height:54px;border-radius:16px;border:0;background:#f39a1e;color:#0f2a20;font-weight:800;box-shadow:0 6px 18px #0004}#newreq[hidden]{display:none}
 .chip.wait{background:#fde3b8;color:#3b2600}
+#bmask{position:fixed;left:12px;right:12px;top:70px;z-index:45;background:#0f3d2e;color:#fff;border-radius:18px;padding:14px;display:grid;gap:6px;box-shadow:0 8px 24px #0005;max-width:520px;margin:auto}#bmask[hidden]{display:none}#bmask b{font-size:19px}#bmask div{display:flex;gap:8px;margin-top:6px}#bmask button{flex:1;min-height:48px;border-radius:14px;border:0;font-weight:800}#bmyes{background:#f39a1e;color:#0f2a20}#bmno{background:#ffffff26;color:#fff}
+.rquick{display:flex;gap:6px;padding:6px 12px 0}.rquick button{flex:1;min-height:46px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink)}#rgmap{flex:1.6;background:#0f3d2e;color:#fff;border-color:#0f3d2e}
 </style>
 </head>
 <body>
@@ -134,11 +136,13 @@ html.simple body{font-size:21px}html.simple .mgrid{grid-template-columns:1fr 1fr
 <div class="state" id="inv" hidden><button type="button" id="invb" style="width:100%;min-height:48px;border-radius:14px;border:0;background:#0f3d2e;color:#fff;font-weight:800;font-size:17px">Inviter un prestataire</button><p id="invl" style="margin:8px 0 0;word-break:break-all;font-size:13px"></p></div>
 <p class="note" id="src" style="text-align:center">Données : chargement…</p>
 <section class="sheet"><div class="grip"></div><h2><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6zM15 20c0-2-.6-3.6-1.7-4.8 3.6-.6 8.7.6 8.7 4.8z"/></svg><span id="ct">Prestataires trouvés (0)</span><button id="fold" aria-label="Replier la liste">⌃</button></h2><div class="list" id="list"><p class="empty">Lance une recherche pour voir les prestataires.</p></div></section>
+<div id="bmask" hidden role="dialog" aria-label="Bambara"><b>Tu parles bambara ?</b><span>I bɛ bamanankan fɔ wa ?</span><div><button type="button" id="bmyes">Oui, passer en bambara</button><button type="button" id="bmno">Non</button></div></div>
 <section id="rdv" hidden>
  <div class="rtop"><button type="button" id="rback" aria-label="Retour">‹</button><div><b id="rname"></b><span id="rmeta"></span></div><strong id="rdist">– km</strong>
   <button type="button" class="rc" id="raud" aria-label="Appel audio"><img src="./assets/menu-telephone.svg" alt=""></button><button type="button" class="rc" id="rvid" aria-label="Appel vidéo"><img src="./assets/lot-77-2-videographie.svg" alt=""></button><button type="button" class="rc" id="rmapb" aria-label="Carte"><img src="./assets/gps-bogolan.svg" alt=""></button></div>
  <div id="rwait" role="status"><span id="rwt"></span><button type="button" id="racc" hidden>Accepter</button><button type="button" id="rref" hidden>Refuser</button></div>
- <div id="rmap" hidden><div id="lmap"></div><div class="rwrap" id="rcvw"><canvas id="rcv"></canvas></div><p class="note" id="rnote" style="text-align:center;margin:4px 8px"></p><div class="rmini"><a id="riti" target="_blank" rel="noopener">🧭 Itinéraire</a><button type="button" id="rask">📍 Demander sa position</button></div></div>
+ <div class="rquick"><button type="button" id="rgmap">🧭 Y aller avec Google Maps</button><button type="button" id="rmapin">Carte dans l’appli</button></div>
+ <div id="rmap" hidden><div id="lmap"></div><div class="rwrap" id="rcvw"><canvas id="rcv"></canvas></div><p class="note" id="rnote" style="text-align:center;margin:4px 8px"></p><div class="rmini"><a id="riti" target="_blank" rel="noopener">🧭 Google Maps</a><button type="button" id="rask">📍 Demander sa position</button></div></div>
  <div class="rmsg"><div id="rlog"></div>
   <div class="rsend"><input id="rtxt" placeholder="Écris un message…" aria-label="Message écrit"><button type="button" id="rrec" aria-label="Message vocal">🎙</button><button type="button" id="rgo" aria-label="Envoyer">➤</button></div>
   <p class="note" id="rst" role="status"></p><p class="note" style="text-align:center;margin:0">Les vocaux sont conservés pour la sécurité.</p></div>
@@ -364,12 +368,25 @@ $('gps').onclick=()=>{ctx();if(lang==='bm')bam('gpsAsk');st('Demande de la posit
  try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);usePos(p);if(lang==='bm')bam('gpsReady')},e=>{if(done)return;done=true;clearTimeout(to);gpsFail(e&&e.code)},{enableHighAccuracy:true,timeout:11000,maximumAge:60000})}catch(e){done=true;clearTimeout(to);gpsFail(1)}};
 /* ---- micro : écoute continue ---- */
 let D=null,cont=false,native=null,awaitSvc=false,running=false;
-const heard=t=>{t=(t||'').trim();if(!t||R)return;$('q').value=t;
+/* La recherche vocale attend 3 secondes de silence après la fin de la phrase avant de lancer le radar. */
+let hBuf='',hT=0,hTick=0;const SIL=3000;
+function holdOn(){clearTimeout(hT);clearInterval(hTick)}
+function heard(t){t=(t||'').trim();if(!t||R)return;hBuf=hBuf&&!t.toLowerCase().startsWith(hBuf.toLowerCase())?hBuf+' '+t:t;$('q').value=hBuf;holdOn();const t0=Date.now();
+ const show=()=>{const left=Math.max(0,Math.ceil((SIL-(Date.now()-t0))/1000));st((lang==='en'?'Heard: “':'Entendu : « ')+hBuf+(lang==='en'?'” · searching in '+left+' s…':' » · je lance dans '+left+' s…'))};show();hTick=setInterval(show,500);
+ hT=setTimeout(()=>{holdOn();const q=hBuf;hBuf='';heardNow(q)},SIL)}
+function speaking(text){if(text){$('q').value=hBuf?hBuf+' '+text:text;if(hT){holdOn();st(lang==='en'?'Listening… I’ll search 3 s after you stop.':'J’écoute… je lance 3 s après la fin de ta phrase.')}}}
+/* Bambara entendu alors que l'appli est en français ou en anglais : on propose de passer en bambara tout de suite. */
+const BMW=/[ɛɔɲŋƐƆƝŊ]|\b(n\s*b[eɛ]|ne\s*b[eɛ]|a\s*b[eɛ]|i\s*ni\s*c[eɛ]|aw\s*ni\s*c[eɛ]|ɲini|nyini|baarak[eɛ]la|kilom[eɛ]tiri|bamanankan|bamana|n\s*mago\s*b[eɛ])\b/i;
+function isBam(t){const n=norm(t);if(BMW.test(t)||BMW.test(n))return true;return Object.values(BMK).some(r=>r.test(n))&&!SVC.some(x=>x.k.test(t))}
+function askBam(){if(lang==='bm'||sessionStorage.getItem('kk-bm-non'))return;const b=$('bmask');if(!b.hidden)return;b.hidden=false;play(SN['T125-notification-douce.mp3'],1.2);
+ $('bmyes').onclick=()=>{b.hidden=true;let k=0;while(lang!=='bm'&&k++<3)$('lang').click();st('Bamanankan : appli bɛ bamanankan na sisan. (Bambara activé.)')};
+ $('bmno').onclick=()=>{b.hidden=true;try{sessionStorage.setItem('kk-bm-non','1')}catch(e){}}}
+const heardNow=t=>{t=(t||'').trim();if(!t||R)return;$('q').value=t;if(isBam(t))askBam();
  const nt=norm(t);if(/(etend|elargi|agrandi|augmente|reduis|reduire|diminue|rayon)/.test(nt)&&!trouveSvc(t)){let r2=rayonDe(t);if(!r2)r2=/(reduis|reduire|diminue)/.test(nt)?Math.max(1,Math.round(ray/2)):Math.min(200,ray*2);ray=r2;$('r').value=ray;$('rl').textContent=tx('ray')+' : '+ray+' km';
   if(lastQ){search(lastQ.replace(/\d{1,3}\s*(km|kilo\S*)/gi,''),false)}else st('Rayon : '+ray+' km. Dis le service que tu cherches.');return}
  const tt=t.replace(/\b(recherche[rz]?|lance|search)\s*[.!]?$/i,'');if(awaitSvc||trouveSvc(tt)){search(tt)}
  else st((lang==='en'?'Heard: “':'Entendu : « ')+t+(lang==='en'?'”. Tap Search.':' ». Tape Rechercher.'))};
-window.claude?.use?.('dictation').then(d=>{if(!d)return;D=d;d.onFinal(({text})=>heard(text));d.onPartial(({text})=>{if(text)$('q').value=text});d.onState(({state})=>{if(state==='idle'){running=false;again()}})}).catch(()=>{});
+window.claude?.use?.('dictation').then(d=>{if(!d)return;D=d;d.onFinal(({text})=>heard(text));d.onPartial(({text})=>speaking(text));d.onState(({state})=>{if(state==='idle'){running=false;again()}})}).catch(()=>{});
 window.claude?.use?.('tts').then(t=>{TTS=t}).catch(()=>{});
 let retries=0;
 const again=()=>{if(cont)setTimeout(()=>{if(cont&&!running)startListen()},350);else $('mic').classList.remove('listen')};
@@ -380,7 +397,7 @@ function startListen(){if(running)return;
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!R){fail('L’écoute n’est pas disponible dans cette vue. Ouvre la page dans Chrome, ou écris ta recherche.');return false}
  try{native=new R();native.lang=lang==='en'?'en-US':'fr-FR';native.continuous=true;native.interimResults=true;
-  native.onresult=e=>{const r=e.results[e.results.length-1];$('q').value=r[0].transcript;if(r.isFinal)heard(r[0].transcript)};
+  native.onresult=e=>{const r=e.results[e.results.length-1];if(r.isFinal)heard(r[0].transcript);else speaking(r[0].transcript)};
   native.onerror=e=>{if(e&&/not-allowed|service-not-allowed/.test(e.error))fail('Micro refusé. Tu peux écrire ta recherche.')};
   native.onend=()=>{running=false;again()};native.start();running=true;$('mic').classList.add('listen');return true}catch(e){fail('Micro indisponible ici. Tu peux écrire ta recherche.');return false}}
 function bamSim(){st('Simulation : la reconnaissance du bambara n’existe dans aucun navigateur. Exemple joué : « je cherche un plombier ».',true);bam('searchPlumb').then(d=>setTimeout(()=>{$('q').value='plomberie';if(awaitSvc)search('plomberie',true);else st('Simulation bambara : « plomberie ». Tape Rechercher.',true)},(d||2)*1000+200))}
@@ -409,7 +426,7 @@ function rdraw(){if(!R||$('rcv').hidden)return;const cv=$('rcv'),rect=cv.getBoun
  const pinAt=(ll,col,lab)=>{const q=P(ll);x.fillStyle=col;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(q[0],q[1],11,0,7);x.fill();x.stroke();x.fillStyle='#0f2a20';x.font='bold 13px system-ui';x.fillText(lab,q[0],q[1]-17)};
  if(R.other)pinAt(R.other,'#2e9e5b',R.oname);if(R.mine)pinAt(R.mine,'#f39a1e','Moi');x.restore()}
 function rloop(){if(!R)return;rdraw();R.raf=requestAnimationFrame(rloop)}
-function rdist(){if(R.mine&&R.other){const d=kmBetween(R.mine,R.other);$('rdist').textContent=(d<1?Math.round(d*1000)+' m':d.toFixed(1).replace('.',',')+' km');$('riti').href='https://www.google.com/maps/dir/?api=1&origin='+R.mine.join(',')+'&destination='+R.other.join(',')+'&travelmode=walking'}else $('rdist').textContent='– km';updMap()}
+function rdist(){if(R.mine&&R.other){const d=kmBetween(R.mine,R.other);$('rdist').textContent=(d<1?Math.round(d*1000)+' m':d.toFixed(1).replace('.',',')+' km');$('riti').href=gmapsUrl()}else $('rdist').textContent='– km';updMap()}
 /* ---- vraie carte OpenStreetMap (hors app Claude) ---- */
 let LMAP=null,LMe=null,LOt=null,LLn=null,LFit=false,LP=null;
 function leaflet(){if(window.L&&L.map)return Promise.resolve(L);if(LP)return LP;LP=new Promise((ok,ko)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(c);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>ok(window.L);s.onerror=()=>{LP=null;ko(new Error('carte'))};document.head.append(s)});return LP}
@@ -481,7 +498,7 @@ async function setStatut(stt){if(!R||!R.id||!window.kkDb)return;try{await kkDb.s
 async function openRdv(pr,existing,mode){const m=me();stopMic();if(scanning)finish();endCall('',true);
  R={pr,oname:pr.u||pr.n,oid:existing?existing.oid:pr.cid,other:llOf(pr),mine:myLL(),id:existing?existing.id:null,nmsg:-1,raf:0,iAmD:existing?existing.iAmD!==false:true,mode:mode||(existing?'chat':'demande'),acc:!!(existing&&existing.acc),ref:false};
  R.delai=R.iAmD?delaiOf(+R.oid):delaiOf(m?+m.id:0);R.t0=Date.now()-(existing&&existing.age?existing.age*1000:0);if(existing&&existing.iAmD&&!existing.acc)R.mode='demande';
- $('rname').textContent=R.oname;$('rmeta').textContent=pr.m?pr.m+(pr.q?' · '+pr.q:''):'Rencontre';$('rlog').replaceChildren();$('rst').textContent='';$('rdv').hidden=false;$('rcount').hidden=true;resetMap();$('rmap').hidden=true;$('rmapb').classList.remove('on');play(SN['T094-clic-souris.mp3'],1.2);
+ $('rname').textContent=R.oname;$('rmeta').textContent=pr.m?pr.m+(pr.q?' · '+pr.q:''):'Rencontre';$('rlog').replaceChildren();$('rst').textContent='';$('rdv').hidden=false;$('rcount').hidden=true;resetMap();$('rmap').hidden=true;$('rmapin').textContent='Carte dans l’appli';play(SN['T094-clic-souris.mp3'],1.2);
  $('rnote').textContent=R.mine?(DIRECT()?'':'Plan simplifié : les cartes en ligne sont bloquées dans l’app Claude.'):'Définis ta position (GPS ou quartier) pour voir la distance.';rdist();rloop();
  if(!R.id&&m&&window.kkDb&&R.oid){try{const r=await kkDb.sql('insert into public.rencontres(demandeur_id,prestataire_id) values ('+(+m.id|0)+','+(+R.oid|0)+') returning id');R.id=r[0]&&r[0].id;R.t0=Date.now();
    if(R.id){await sendMsg('📩 Demande : '+(pr.m||'service')+(R.mode==='demande'?'. Merci de répondre dans les '+R.delai+' minutes.':'. Je voudrais discuter avec vous.'));sig(R.oid,{k:'req',rid:R.id,svc:pr.m||''})}$('rst').textContent=R.mode==='demande'?'Demande envoyée à '+R.oname+'.':'Discussion ouverte avec '+R.oname+'.'}catch(e){$('rst').textContent=e.offline?'Base injoignable ici : aperçu local.':'Rencontre non créée.'}}
@@ -493,7 +510,10 @@ function closeRdv(silent){if(R)cancelAnimationFrame(R.raf);R=null;clearInterval(
 $('rback').onclick=()=>{const prov=me()&&me().role==='prestataire';closeRdv();if(location.hash==='#rencontres'||prov)openList()};
 $('rask').onclick=()=>{$('rst').textContent='Position demandée à '+(R?R.oname:'')+'…';if(R)sig(R.oid,{k:'askpos',rid:R.id});pullRdv(true)};
 $('rrec').onclick=toggleRec;$('rgo').onclick=()=>{const t=$('rtxt').value.trim();if(t){$('rtxt').value='';sendMsg(t)}};$('rtxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('rgo').click()}};
-$('rmapb').onclick=()=>{const h=!$('rmap').hidden;$('rmap').hidden=h;$('rmapb').classList.toggle('on',!h);if(!h)initMap()};
+function gmapsUrl(){return R&&R.other?'https://www.google.com/maps/dir/?api=1&destination='+(+R.other[0]).toFixed(6)+','+(+R.other[1]).toFixed(6)+'&travelmode=driving&dir_action=navigate':'https://www.google.com/maps'}
+function openGmaps(){if(!R)return;if(!R.other){$('rst').textContent='Position de '+R.oname+' pas encore reçue : touche « Demander sa position ».';return}pullRdv(false);const u=gmapsUrl();const w=window.open(u,'_blank','noopener');if(!w)location.href=u;$('rst').textContent='Google Maps s’ouvre avec le guidage vocal jusqu’à '+R.oname+'.'}
+$('rmapb').onclick=openGmaps;$('rgmap').onclick=openGmaps;
+$('rmapin').onclick=()=>{const h=!$('rmap').hidden;$('rmap').hidden=h;$('rmapin').textContent=h?'Carte dans l’appli':'Cacher la carte';if(!h)initMap()};
 $('racc').onclick=async()=>{if(!R)return;R.acc=true;waitTick();await sendMsg('✅ J’accepte la demande. J’arrive.');sig(R.oid,{k:'acc',rid:R.id});play(SN['T012-interrupteur.mp3'],1.2);pushPos(true)};
 $('rref').onclick=async()=>{if(!R)return;R.ref=true;R.closing=true;await sendMsg('❌ Je refuse la demande.');await setStatut('annulee');sig(R.oid,{k:'ref',rid:R.id});play(SN['T045-contacteur.mp3'],1.2);closeRdv(true);openList()};
 $('rcancel').onclick=async()=>{if(!R)return;R.closing=true;await sendMsg('Demande annulée.');await setStatut('annulee');sig(R.oid,{k:'msg',rid:R.id});closeRdv();st('Demande annulée.')};
