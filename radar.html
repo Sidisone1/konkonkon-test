@@ -276,7 +276,6 @@ html.client .sheet h2 .ctri{margin-left:auto;font-size:12px;font-weight:500;colo
 .rbigmic{display:grid;justify-items:center;gap:4px;margin:4px auto 8px;border:0;background:none;color:var(--ink);font:700 13px system-ui;touch-action:none;user-select:none;-webkit-user-select:none}
 .rbigmic img{width:72px;height:72px;border-radius:50%;background:#fff3d9;border:3px solid #f39a1e;padding:6px;box-sizing:border-box;pointer-events:none}
 .rbigmic.rec img{border-color:#c0392b;box-shadow:0 0 0 6px #c0392b33}
-.rsend #rrec{display:none}
 .rsend input{min-height:38px;font-size:14px}
 .rsend button{min-height:38px;min-width:38px;font-size:16px}
 /* 21:18 : appel A — un seul Prendre, un seul Raccrocher ; maintenir 1 s ou glisser vers le haut */
@@ -314,16 +313,61 @@ html.client.kk-res body{padding-bottom:34vh}
 .kkrec{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:80;background:#c0392b;color:#fff;border-radius:22px;padding:10px 16px;font:700 14px system-ui;box-shadow:0 6px 18px #0005}
 .kkrec[hidden]{display:none}
 
-/* 21:22 Sam : fiche du prestataire B — page entière avec petite carte du trajet en haut */
-#fiche.open{backdrop-filter:none}
-#fiche nav.sheet{position:fixed!important;inset:0!important;margin:0 auto!important;width:100%!important;max-width:520px!important;height:100%!important;max-height:100vh!important;border-radius:0!important;padding:0 16px 22px!important;box-shadow:none!important;background:var(--bg)!important;color:var(--ink)}
-#fiche nav.sheet .grab{display:none}
-#fiche .shtop{position:sticky;top:0;z-index:3;background:#0f3d2e;margin:0 -16px;padding:8px 12px;align-items:center}
-#fiche .shtop .ib{background:#ffffff1f;border-color:#ffffff55;color:#fff}
-.fmap{height:180px;margin:0 -16px 12px;background:#e4efe5;position:relative;overflow:hidden}
-.fmap svg{position:absolute;inset:0;width:100%;height:100%}
-.fmap .lf{position:absolute;inset:0}
-.fmap .fdist{position:absolute;right:10px;bottom:8px;z-index:500;background:#0f3d2e;color:#fff;border-radius:12px;padding:3px 10px;font:700 13px system-ui}
+/* 21:42 Sam : choix finaux */
+/* Après recherche C : radar grand, Rechercher, liste juste en dessous (pas de volet) */
+html.client.kk-res .sheet{position:static!important;left:auto;right:auto;bottom:auto;margin:0 16px 110px!important;max-width:none;z-index:auto;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0}
+html.client.kk-res .sheet .grip{display:none!important}
+html.client.kk-res .sheet .list,html.client.kk-res .sheet.up .list{max-height:none}
+html.client.kk-res body{padding-bottom:0}
+/* Fiche A : volet en bas sur le radar */
+#fiche .fst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:8px 0}
+#fiche .fst span{background:#f3efe4;border-radius:12px;padding:8px 4px;font-size:12px;color:#4d6b5f}#fiche .fst b{display:block;font-size:17px;color:#0f3d2e}
+#fiche #fd,#fiche #fdelai{display:none}
+#fiche nav.sheet{display:flex;flex-direction:column}
+#fiche #fchoose{order:5;background:#1f8f4e!important;color:#fff!important;border-radius:18px!important;min-height:50px;font-size:17px;font-weight:900;justify-content:center}
+#fiche #fchoose img{display:none}
+#fiche .acts{order:6;display:flex!important;justify-content:space-around;gap:4px;margin-top:10px}
+#fiche .acts .act{background:none!important;border:0!important;display:grid;justify-items:center;gap:4px;font-weight:800;font-size:13px;color:var(--ink);padding:0;min-height:0}
+#fiche .acts .ai{width:56px;height:56px;border-radius:50%;background:#fff3d9;display:grid;place-items:center}
+#fiche .acts .ai img{width:36px;height:36px}
+#fiche #fcontact{order:7}
+/* Messagerie A : bande « temps restant » en haut, champ, micro, envoyer */
+#rwait{gap:8px}
+#rwait::before{content:"";width:24px;height:24px;flex:none;background:url(./assets/menu-historique.svg) center/contain no-repeat}
+#rwait.ok::before{background-image:url(./assets/menu-demandes.svg)}
+/* Notifications A */
+.ntf{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:6px 0}
+.ntf img{width:40px;height:40px;border-radius:50%;background:#fff3d9;padding:3px;box-sizing:border-box}
+.ntf b{display:block;font-size:14px}.ntf small{font-size:12px;color:var(--sub)}
+.ntf.new{border-left:5px solid #f39a1e}
+/* Profil C */
+.pcard{background:#0f3d2e;color:#fff;border-radius:20px;padding:14px;display:grid;gap:12px;margin:8px 0}
+.pav2{width:46px;height:46px;border-radius:50%;background:#f39a1e;color:#0f3d2e;display:grid;place-items:center;font-weight:900;flex:none}
+.prech{background:#f39a1e!important;color:#0f3d2e!important;border:0!important;border-radius:12px!important;font-weight:900;min-height:38px!important;padding:0 14px!important}
+.pgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.pgrid2 button{display:grid;justify-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;font:700 12px system-ui;color:var(--ink)}
+.pgrid2 img{width:36px;height:36px}
+/* Appel B : rails à glisser */
+.cgest .rail{width:72px;height:170px;border-radius:36px;background:#ffffff14;border:1px dashed #ffffff55;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding-top:10px;box-sizing:border-box;touch-action:none}
+.cgest .rail .ar{color:#ffffffaa;font-size:20px}
+.cgest .rail button{transition:transform .15s}
+.cgest .up,.cgest small{display:none}
+/* Le prestataire arrive A */
+.trk{margin:8px 12px;display:grid;gap:8px}
+.trk .eta{display:flex;justify-content:space-between;align-items:center;background:#0f3d2e;color:#fff;border-radius:16px;padding:10px 14px}
+.trk .eta b{font-size:24px}.trk .eta small{display:block;font-size:12px;color:#cfe8d6}
+.trk .stp{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;text-align:center;color:var(--sub)}
+.trk .stp span{border-top:5px solid #d6e3d9;padding-top:4px}.trk .stp span.ok{border-color:#1f8f4e;color:var(--ink);font-weight:800}
+.trk .fin{border:0;background:#f39a1e;color:#0f3d2e;border-radius:14px;min-height:44px;font-weight:900}
+/* Fin du service et note A */
+#kknote{position:fixed;inset:0;z-index:70;background:#0008;display:grid;place-items:end center}
+#kknote[hidden]{display:none}
+#kknote .bx{width:100%;max-width:520px;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:16px;display:grid;gap:10px;text-align:center}
+#kknote .st{display:flex;justify-content:center;gap:6px}#kknote .st button{font-size:38px;border:0;background:none;color:#d6e3d9;min-width:44px;min-height:44px;padding:0}#kknote .st button.on{color:#f39a1e}
+#kknote .ch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#kknote .ch button{border:0;background:#e4efe5;color:#0f3d2e;border-radius:14px;padding:6px 12px;font:600 13px system-ui;min-height:34px}#kknote .ch button.on{background:#0f3d2e;color:#fff}
+#kknote .vo{display:flex;align-items:center;gap:8px;justify-content:center;border:0;background:#fff3d9;border-radius:14px;padding:6px 10px;font:700 13px system-ui;color:#0f3d2e}#kknote .vo img{width:40px;height:40px}
+#kknote .go{border:0;background:#1f8f4e;color:#fff;border-radius:16px;min-height:48px;font-weight:900;font-size:16px}
+#kknote .skip{border:0;background:none;color:var(--sub);text-decoration:underline}
 </style>
 <script>window.KK_APP=(function(){try{return sessionStorage.getItem('kk-app')}catch(e){return null}})();window.KK_HOME=window.KK_APP?'./'+window.KK_APP+'/':'./index.html';if(window.KK_APP==='client'){document.documentElement.classList.add('client');/* 20:42 Sam : cet écran seulement après connexion */try{if(!sessionStorage.getItem('kk-compte')&&!(window.claude&&window.claude.use))location.replace(window.KK_HOME)}catch(e){}}</script>
 <script>/* 20:15 Sam : côté prestataire, pas de radar. */window.KK_PRESTA=(function(){try{var c=JSON.parse(sessionStorage.getItem('kk-compte')||'null');return !!(c&&c.role==='prestataire')}catch(e){return false}})();if(window.KK_PRESTA)document.documentElement.classList.add('presta');</script>
@@ -935,14 +979,14 @@ function panel(title,build){$('mset').hidden=true;const p=MP();p.hidden=false;p.
 const closeMenu=()=>$('menu').classList.remove('open');
 const isProv=()=>{const m=me();return !!(m&&m.role==='prestataire')};
 const P={
- profil(p){const m=me();p.append(el('p','Pseudo : '+(m?m.nom:'(compte local, non connecté à la base)')),el('p','Espace : '+(isProv()?'Prestataire':'Demandeur')),el('p','Le pseudo est affiché, jamais le nom légal ni le téléphone.','font-size:13px'));const s=el('p','…');p.append(s);
+ profil(p){const m=me();/* 21:42 Sam : profil C — carte verte avec solde + Recharger, puis rubriques en grille */{const nm=m?m.nom:'Invité';const card=el('div',null,'');card.className='pcard';const top=el('div',null,'display:flex;gap:10px;align-items:center');const av=el('span',(nm.replace(/[^A-Za-z]/g,'').slice(0,1)+(nm.match(/\d+/)||[''])[0].slice(0,2)).toUpperCase()||'?','');av.className='pav2';const nn=el('span',null,'');nn.append(el('b',nm,'display:block;font-size:17px'),el('small',(isProv()?'Prestataire':'Demandeur')+' · Bamako','opacity:.85'));top.append(av,nn);let so=0;try{so=wallet().solde}catch(e){}const bot=el('div',null,'display:flex;justify-content:space-between;align-items:end');const sl=el('span',null,'');sl.append(el('small','Solde','display:block;opacity:.85'),el('b',so+' K','font-size:24px'));const go=(re)=>{const b=[...document.querySelectorAll('#menu button')].find(x=>re.test(x.textContent));if(b)b.click()};const rc=bt('Recharger',()=>go(/portefeuille/i));rc.className='prech';bot.append(sl,rc);card.append(top,bot);p.append(card);const g=el('div',null,'');g.className='pgrid2';[['menu-portefeuille','Portefeuille',/portefeuille/i],['menu-favoris','Favoris',/favori/i],['menu-historique','Historique',/historique/i],['menu-avis','Mes avis',/avis/i],['menu-securite','Sécurité',/sécurité|securite/i],['menu-parametres','Réglages',/réglage|paramètre/i]].forEach(([ic,l,re])=>{const b=document.createElement('button');b.type='button';const im=document.createElement('img');im.src='./assets/'+ic+'.svg';im.alt='';b.append(im,document.createTextNode(l));b.onclick=()=>go(re);g.append(b)});p.append(g)}p.append(el('p','Pseudo : '+(m?m.nom:'(compte local, non connecté à la base)')),el('p','Espace : '+(isProv()?'Prestataire':'Demandeur')),el('p','Le pseudo est affiché, jamais le nom légal ni le téléphone.','font-size:13px'));const s=el('p','…');p.append(s);
   if(m&&window.kkDb)kkDb.sql('select count(*) n from public.rencontres where '+(isProv()?'prestataire_id='+(+m.id|0):'demandeur_id='+(+m.id|0))).then(r=>{s.textContent='Rencontres enregistrées : '+(r[0]?r[0].n:0)+' (base Supabase)'}).catch(()=>{s.textContent='Base injoignable ici.'});else s.textContent='Rencontres : base non disponible (aperçu local).'},
  historique(p){const m=me();const box=el('div','Chargement…');p.append(box);
   if(!m||!window.kkDb){box.textContent='Connecte-toi avec un compte de test pour voir l’historique de la base.';return}
   const w=isProv()?'r.prestataire_id='+(+m.id|0):'r.demandeur_id='+(+m.id|0);
   kkDb.sql("select r.statut,to_char(r.created_at,'DD/MM HH24:MI') h,p.nom_affiche,p.metier,c.nom_utilisateur dn from public.rencontres r join public.prestataires p on p.compte_id=r.prestataire_id join public.comptes c on c.id=r.demandeur_id where "+w+" order by r.created_at desc limit 30").then(rows=>{box.replaceChildren();if(!rows.length)box.textContent='Aucune rencontre pour l’instant.';rows.forEach(r=>box.append(el('p',r.h+' · '+(isProv()?r.dn:r.nom_affiche)+' · '+r.metier+' · '+({ouverte:'en cours',terminee:'terminée',annulee:'annulée'}[r.statut]||r.statut),'margin:4px 0;border-bottom:1px solid var(--line);padding-bottom:4px')))}).catch(()=>{box.textContent='Base injoignable ici.'})},
  notifs(p){const n=LS.get('notifs',[]);const on=el('label',null,'display:flex;gap:8px;align-items:center');const c=el('input');c.type='checkbox';c.checked=LS.get('notifs-on',true);c.style.cssText='width:26px;height:26px';c.onchange=()=>LS.set('notifs-on',c.checked);on.append(c,el('span','Son des notifications'));p.append(on);
-  if(!n.length)p.append(el('p','Aucune notification.'));n.forEach(x=>p.append(el('p',x.h+' · '+x.t,'margin:4px 0'+(x.lu?';opacity:.7':';font-weight:700'))));
+  if(!n.length)p.append(el('p','Aucune notification.'));/* 21:42 Sam : notifications A — liste, icône Bogolan par type, nouvelles en orange */const ICN=s=>/demande|accept|refus/i.test(s)?'menu-demandes':/message|vocal/i.test(s)?'menu-messages':/appel/i.test(s)?'menu-telephone':/portefeuille|K-?coin|recharge|retrait/i.test(s)?'menu-portefeuille':/note|avis/i.test(s)?'menu-avis':/arriv|position|route/i.test(s)?'gps-bogolan':'lot-02-2-notifications';n.forEach(x=>{const r=el('div',null,'');r.className='ntf'+(x.lu?'':' new');const im=document.createElement('img');im.src='./assets/'+ICN(x.t)+'.svg';im.alt='';const tx=el('span',null,'');tx.append(el('b',x.t,''),el('small',x.h,''));r.append(im,tx);p.append(r)});
   n.forEach(x=>x.lu=true);LS.set('notifs',n);badge();p.append(bt('Tout effacer',()=>{LS.set('notifs',[]);badge();panel('Notifications',P.notifs)}))},
  wallet(p){/* 20:36 Sam : vrai portefeuille (maquette A) : carte du solde, Recharger / Retirer avec icônes animées, main qui dépose ou retire pièces et billets. */
   const w=wallet();const root=el('div',null,'display:grid;gap:12px');
@@ -1145,31 +1189,17 @@ window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;
 <script>
 /* 21:18 Sam : messagerie C et appel A */
 (function(){const $=i=>document.getElementById(i);const en=()=>typeof lang!=='undefined'&&lang==='en';
- /* Messagerie C : phrases prêtes + gros micro Bogolan « Maintiens pour parler », clavier en petit */
- const rs=document.querySelector('#rdv .rsend');
- if(rs&&$('rrec')){
-  const q=document.createElement('div');q.className='rquick2';
-  const PH=window.KK_PRESTA?['J’arrive','Je suis devant','Quel est le problème ?','C’est combien ?','Merci']:['Vous êtes où ?','C’est combien ?','Venez vite','Merci'];
-  PH.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p;b.onclick=()=>{$('rtxt').value=p;$('rgo').click()};q.append(b)});
-  const m=document.createElement('button');m.type='button';m.className='rbigmic';m.innerHTML='<img src="./assets/mode-vocal-bogolan.svg" alt=""><span>Maintiens pour parler</span>';m.setAttribute('aria-label','Message vocal : maintiens pour parler');
-  let on=false;const start=()=>{if(on)return;on=true;m.classList.add('rec');m.lastChild.textContent='Je t’écoute… relâche pour envoyer';$('rrec').click()};
-  const stop=()=>{if(!on)return;on=false;m.classList.remove('rec');m.lastChild.textContent='Maintiens pour parler';$('rrec').click()};
-  m.addEventListener('pointerdown',e=>{e.preventDefault();try{m.setPointerCapture(e.pointerId)}catch(x){}start()});
-  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>m.addEventListener(t,stop));
-  m.addEventListener('click',e=>{if(e.detail===0){on?stop():start()}});
-  rs.before(q,m);$('rtxt').placeholder='Écrire…';
- }
  /* Appel A : maintien 1 s ou glisser vers le haut */
  function gesture(btn,label){if(!btn)return;const fn=btn.onclick;if(!fn)return;
   btn.onclick=e=>{if(e&&e.detail===0)fn.call(btn,e)};
   let t0=0,y0=0,raf=0,done=false;
   const fire=()=>{if(done)return;done=true;cancel();fn.call(btn)};
-  const cancel=()=>{cancelAnimationFrame(raf);btn.classList.remove('hold');btn.style.removeProperty('--p')};
+  const cancel=()=>{cancelAnimationFrame(raf);btn.classList.remove('hold');btn.style.removeProperty('--p');btn.style.transform=''};
   const tick=()=>{const p=Math.min(1,(performance.now()-t0)/900);btn.style.setProperty('--p',Math.round(p*100)+'%');if(p>=1)fire();else raf=requestAnimationFrame(tick)};
   btn.addEventListener('pointerdown',e=>{done=false;t0=performance.now();y0=e.clientY;btn.classList.add('hold');try{btn.setPointerCapture(e.pointerId)}catch(x){}raf=requestAnimationFrame(tick)});
-  btn.addEventListener('pointermove',e=>{if(!done&&y0-e.clientY>60)fire()});
-  ['pointerup','pointercancel'].forEach(t=>btn.addEventListener(t,()=>{if(!done)cancel()}));
-  const w=document.createElement('span');w.className='cgest';btn.before(w);const up=document.createElement('span');up.className='up';up.textContent='↑';const l=document.createElement('span');l.textContent=label;const s=document.createElement('small');s.textContent='maintenir ou glisser ↑';w.append(up,btn,l,s)}
+  btn.addEventListener('pointermove',e=>{if(done||!btn.classList.contains('hold'))return;const dy=Math.max(0,Math.min(96,y0-e.clientY));btn.style.transform='translateY('+(-dy)+'px)';if(dy>=90)fire()});
+  ['pointerup','pointercancel'].forEach(t=>btn.addEventListener(t,()=>{btn.style.transform='';if(!done)cancel()}));
+  const w=document.createElement('span');w.className='cgest';btn.before(w);const up=document.createElement('span');up.className='up';up.textContent='↑';const l=document.createElement('span');l.textContent=label;const s=document.createElement('small');s.textContent='maintenir ou glisser ↑';/* 21:42 Sam : appel B — rail à glisser */const rail=document.createElement('span');rail.className='rail';const ar=document.createElement('span');ar.className='ar';ar.textContent='↑';rail.append(ar,btn);w.append(up,rail,l,s)}
  gesture($('cacc'),'Prendre');gesture($('cdec'),'Raccrocher');gesture($('chang'),'Raccrocher');
 })();
 </script>
@@ -1181,7 +1211,7 @@ window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;
   const sh=document.querySelector('section.sheet'),h2=sh&&sh.querySelector('h2'),gr=sh&&sh.querySelector('.grip');
   if(sh&&h2){const tog=v=>sh.classList.toggle('up',v);let y0=null;
    [h2,gr].forEach(el=>{if(!el)return;el.addEventListener('pointerdown',e=>{y0=e.clientY});el.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy<-25)tog(true);else if(dy>25)tog(false);else tog(!sh.classList.contains('up'))})});
-   const tri=h2.querySelector('.ctri');if(tri)tri.textContent='Tire vers le haut ↑';
+   
    new MutationObserver(()=>{if(!document.documentElement.classList.contains('kk-res'))tog(false)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});}
   /* barre du bas : Accueil, Notifications, gros Radar, Profil */
   const nav=document.querySelector('.cnav');
@@ -1189,30 +1219,50 @@ window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;
    if(a&&n&&r&&p){nav.append(a,n,r,p);nav.classList.add('cbig');r.classList.add('big');r.setAttribute('aria-label','Radar')}}
  }
  /* appel C : libellés « Maintiens pour … » */
- document.querySelectorAll('.cgest').forEach(w=>{const b=w.querySelector('button');const l=w.children[2];if(!b||!l)return;l.textContent=b.id==='cacc'?'Maintiens pour prendre':'Maintiens pour raccrocher'});
+ document.querySelectorAll('.cgest').forEach(w=>{const b=w.querySelector('button');const l=w.children[2];/* B */if(!b||!l)return;l.textContent=b.id==='cacc'?'Prendre':'Raccrocher'});
 })();
 </script>
 <script>
-/* 21:22 Sam : fiche B — petite carte du trajet (toi, le prestataire) en haut de la page */
-(function(){const $=i=>document.getElementById(i);const top=document.querySelector('#fiche .shtop');if(!top)return;
- const box=document.createElement('div');box.className='fmap';box.setAttribute('aria-label','Carte du trajet');top.after(box);let map=null;
- const draw=()=>{const pr=window.KK_FPR;if(!pr)return;box.replaceChildren();
-  const ll=typeof myLL==='function'?myLL():null;let la=pr.lat,lo=pr.lon;
-  if(!(la&&lo)&&ll){const r=(pr.b||0)*Math.PI/180;la=ll[0]+pr.d/111*Math.cos(r);lo=ll[1]+pr.d/(111*Math.cos(ll[0]*Math.PI/180))*Math.sin(r)}
-  const d=document.createElement('span');d.className='fdist';d.textContent=(+pr.d||0).toFixed(1).replace('.',',')+' km';
-  /* dessin simple : toi en vert, le prestataire en orange, trajet en pointillé */
-  const b=(pr.b||45)*Math.PI/180,x2=50+38*Math.sin(b),y2=50-38*Math.cos(b);
-  box.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h100M0 70h100M30 0v100M70 0v100" stroke="#cfe3d4" stroke-width="1.2"/><path d="M50 50L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="#1f8f4e" stroke-width="1.6" stroke-dasharray="3 2" fill="none" vector-effect="non-scaling-stroke"/></svg>';
-  const dot=(x,y,c,l)=>{const s=document.createElement('span');s.style.cssText='position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%);display:grid;justify-items:center;font:700 11px system-ui;color:#0f3d2e';s.innerHTML='<i style="width:14px;height:14px;border-radius:50%;background:'+c+';border:3px solid #fff;box-shadow:0 1px 4px #0005"></i>';const t=document.createElement('span');t.textContent=l;s.append(t);box.append(s)};
-  dot(50,50,'#1f8f4e','Toi');dot(x2,y2,'#f39a1e',pr.u||pr.n);box.append(d);
-  /* vraie carte si possible */
-  if(ll&&la&&lo&&typeof leaflet==='function'){leaflet().then(L=>{if(window.KK_FPR!==pr)return;const div=document.createElement('div');div.className='lf';box.prepend(div);
-   try{if(map){map.remove();map=null}map=L.map(div,{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
-    L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#1f8f4e',fillOpacity:1}).addTo(map);L.circleMarker([la,lo],{radius:8,color:'#fff',weight:3,fillColor:'#f39a1e',fillOpacity:1}).addTo(map);
-    L.polyline([ll,[la,lo]],{color:'#1f8f4e',weight:3,dashArray:'6 6'}).addTo(map);map.fitBounds([ll,[la,lo]],{padding:[28,28]});
-    box.querySelectorAll('svg,span').forEach(e=>{if(!e.classList.contains('fdist')&&!e.closest('.lf'))e.remove()})}catch(e){div.remove()}}).catch(()=>{})}
- };
- document.addEventListener('kk:fiche',()=>setTimeout(draw,30));
+/* 21:42 Sam : choix finaux — fiche A, le prestataire arrive A, fin du service et note A */
+(function(){const $=i=>document.getElementById(i);const mk=(tg,c,tx)=>{const e=document.createElement(tg);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e};
+ /* Fiche A : 3 chiffres (distance, note, délai) */
+ const fic=document.querySelector('#fiche nav.sheet');
+ if(fic){const fst=mk('div','fst');const pid=fic.querySelector('.pid');if(pid)pid.after(fst);
+  const fill=()=>{const pr=window.KK_FPR;if(!pr)return;fst.replaceChildren();const c=(v,l)=>{const s=mk('span');s.append(mk('b',null,v),document.createTextNode(l));fst.append(s)};
+   c((+pr.d||0).toFixed(1).replace('.',',')+' km','distance');c(pr.note?'◆ '+String(pr.note).replace('.',','):'—','note');c(($('fdl')&&$('fdl').textContent)||'—','pour répondre')};
+  document.addEventListener('kk:fiche',()=>setTimeout(fill,20));
+  const fc=$('fchoose');if(fc&&fc.lastChild&&fc.lastChild.nodeType===3)fc.lastChild.textContent='Envoyer la demande';
+  const lab={fchat2:'Écrire',fcall:'Appeler',fvid:'Vidéo',fmap:'Itinéraire'};const order=['fchat2','fcall','fvid','fmap'];const acts=fic.querySelector('.acts');if(acts)order.forEach(id=>{const b=$(id);if(!b)return;acts.append(b);if(b.lastChild&&b.lastChild.nodeType===3)b.lastChild.textContent=lab[id]});}
+ /* Le prestataire arrive A + fin du service */
+ const rdv=$('rdv'),rw=$('rwait');if(!rdv||!rw||window.KK_PRESTA)return;
+ const trk=mk('div','trk');trk.hidden=true;const eta=mk('div','eta');const e1=mk('span'),e2=mk('span');e2.style.textAlign='right';eta.append(e1,e2);const stp=mk('div','stp');const S=['Acceptée','En route','Arrivé','Terminé'].map(x=>{const s=mk('span',null,x);stp.append(s);return s});
+ const fin=mk('button','fin','Service terminé : noter le prestataire');fin.type='button';trk.append(eta,stp,fin);rw.after(trk);
+ let stage=0,opened=false,curName='';
+ const km=()=>{const m=/([\d,.]+)\s*(km|m)\b/.exec(($('rdist')||{}).textContent||'');if(!m)return null;const v=parseFloat(m[1].replace(',','.'));return m[2]==='m'?v/1000:v};
+ const paint=()=>{const acc=rw.classList.contains('ok')||/a accepté/.test(($('rwt')||{}).textContent||'');if(rdv.hidden||!acc){trk.hidden=true;opened=false;return}
+  curName=(($('rname')||{}).textContent||'le prestataire');trk.hidden=false;const d=km();
+  if(stage<1)stage=1;if(d!=null&&d<0.15&&stage<2)stage=2;
+  const min=d==null?null:Math.max(1,Math.ceil(d/20*60));/* moto ou voiture en ville : environ 20 km/h */
+  e1.replaceChildren(mk('small',null,stage>=2?curName+' est':curName+' arrive dans'),mk('b',null,stage>=2?'arrivé':(min==null?'…':min+' min')));
+  e2.replaceChildren(mk('small',null,'distance'),mk('b',null,d==null?'–':(d<1?Math.round(d*1000)+' m':d.toFixed(1).replace('.',',')+' km')));e2.lastChild.style.fontSize='16px';
+  S.forEach((s,i)=>s.classList.toggle('ok',i<=stage));
+  if(!opened){opened=true;const mi=$('rmapin');if(mi&&$('rmap')&&$('rmap').hidden)try{mi.click()}catch(e){}}};
+ setInterval(paint,1000);new MutationObserver(paint).observe(rw,{attributes:true,childList:true,subtree:true,characterData:true});
+ /* Fin du service et note A : étoiles, mots tout prêts, avis vocal, envoi dans la conversation */
+ const ov=mk('div');ov.id='kknote';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Noter le service');const bx=mk('div','bx');ov.append(bx);document.body.append(ov);
+ const open=()=>{let n=0;const sel=new Set();bx.replaceChildren();bx.append(mk('b',null,'Comment s’est passé le service ?'),mk('small',null,curName));
+  const st=mk('div','st');const SB=[1,2,3,4,5].map(i=>{const b=mk('button',null,'★');b.type='button';b.setAttribute('aria-label',i+' étoile'+(i>1?'s':''));b.onclick=()=>{n=i;SB.forEach((x,k)=>x.classList.toggle('on',k<i))};st.append(b);return b});
+  const ch=mk('div','ch');['À l’heure','Bon travail','Poli','Prix correct','Propre'].forEach(w=>{const b=mk('button',null,w);b.type='button';b.onclick=()=>{b.classList.toggle('on');sel.has(w)?sel.delete(w):sel.add(w)};ch.append(b)});
+  const vo=mk('button','vo');vo.type='button';const im=mk('img');im.src='./assets/mode-vocal-bogolan.svg';im.alt='';vo.append(im,document.createTextNode('Maintiens pour un avis vocal'));let rec=false;
+  vo.addEventListener('pointerdown',e=>{e.preventDefault();if(!rec&&$('rrec')){rec=true;vo.lastChild.textContent='Je t’écoute… relâche pour envoyer';$('rrec').click()}});
+  const stop=()=>{if(rec){rec=false;vo.lastChild.textContent='Avis vocal envoyé';$('rrec').click()}};addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
+  const msg=mk('p');msg.setAttribute('role','status');msg.style.margin='0';
+  const go=mk('button','go','Envoyer la note');go.type='button';go.onclick=()=>{if(!n){msg.textContent='Touche les étoiles pour noter.';return}
+   const txt='⭐ Note : '+n+'/5'+(sel.size?' · '+[...sel].join(', '):'');try{const A=JSON.parse(localStorage.getItem('kk-avis')||'[]');A.unshift({nom:curName,n,mots:[...sel],h:new Date().toISOString()});localStorage.setItem('kk-avis',JSON.stringify(A.slice(0,100)))}catch(e){}
+   const tx=$('rtxt'),g=$('rgo');if(tx&&g){tx.value=txt;g.click()}stage=3;paint();ov.hidden=true};
+  const sk=mk('button','skip','Passer');sk.type='button';sk.onclick=()=>{ov.hidden=true};
+  bx.append(st,ch,vo,go,msg,sk);ov.hidden=false};
+ fin.onclick=open;
 })();
 </script>
 </body>
