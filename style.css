@@ -485,3 +485,8 @@ html[data-entry=welcome] main{min-height:100svh;display:grid;align-items:center}
 .entry-lang{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px auto 12px}
 .entry-lang button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #0f3d2e;background:#fff;color:#0f3d2e;font-weight:800}
 .entry-lang button.primary,.entry-lang button[aria-pressed="true"]{background:#0f3d2e;color:#fff;border-color:#f39a1e}
+
+/* Fenêtres : croix de fermeture en haut à droite (au lieu du bouton « Fermer ») */
+#panel{position:relative}
+#panel .panel-x{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1}
+#panel h2{padding-right:48px}

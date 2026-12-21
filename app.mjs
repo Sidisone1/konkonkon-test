@@ -110,7 +110,7 @@ const key='kk-v3-recette-v1'+(scenario==='inscription'?'-inscription':guestScena
 browserDictationChoice=get(key+'-voice-mode',null);
 let a=guestScenario?null:get(key,null), muted=get(key+'-muted',false), simple=true, role='demandeur', turn=0, page=1, radius=get(key+'-radius',60), query='', runSearch=false;
 let modeConfigured=!!get(key+'-mode-v7',null), pref=preferences(get(key+'-mode-v7',get(key+'-mode-v6',null))||{lang:/^(bm|bam)(-|$)/i.test(navigator.language)?'bm':guestScenario?'bm':'fr',mode:'vocal'}), handsFree=false, replayArmed=false, frConsent=false, bmConsent=false;
-const LANGUAGES=[['fr','Français','FR'],['en','English','EN'],['bm','Bamanankan','BM']];
+const LANGUAGES=[['fr','Français','Fr'],['en','English','En'],['bm','Bamanankan','Bm']];
 const L=(fr,bm,en)=>pref.lang==='bm'?(bm||fr):pref.lang==='en'?(en||fr):fr;
 function routeEntryRole(r){
  if(a||scenario==='inscription'||guestScenario)return accessRole(r);
@@ -816,7 +816,7 @@ function mountDirectoryPublisher(m){
 function dashboard(profileReturn){
  if(!a&&!guestScenario)return start();
  const guest=!a,demandeur=guest||a.active==='demandeur',m=show(demandeur?'Radar · Demandeur':'Demandes reçues · Prestataire',guest?'Visiteur · aucun compte KonKonKon actif':a.pseudo+' · un seul rôle actif');
- if(!demandeur){return providerDashboard(m)}
+ if(!demandeur){{let skip=false;try{skip=sessionStorage.getItem('kk-skip-radar')==='1';sessionStorage.removeItem('kk-skip-radar')}catch{}if(!skip&&!guest){location.href='./radar.html#rencontres';return}}return providerDashboard(m)}
  {let skip=false;try{skip=sessionStorage.getItem('kk-skip-radar')==='1';sessionStorage.removeItem('kk-skip-radar')}catch{}if(!skip){location.href='./radar.html';return}}
  if(realDirectory&&demandLinkPending&&!guest){demandLinkPending=false;const stamp=turn;queueMicrotask(()=>{if(turn===stamp)showRealDemands();});}
  providerBadge();
@@ -1891,7 +1891,7 @@ function popup(title,content){
  popupGuideStop?.();popupGuideStop=null;
  panel.replaceChildren(mk('h2',title));panel.firstChild.id='panel-title';
  const close=content.some(x=>x.classList?.contains('menu-board'))?labelledIconButton(L('Fermer','Datugu','Close'),()=>panel.close(),'menu-fermer.svg','menu-close'):btn(L('Fermer','Datugu','Close'),()=>panel.close());
- panel.append(...content,close);
+ if(!content.some(x=>x.classList?.contains('menu-board'))){close.classList.add('panel-x');close.textContent='✕';close.setAttribute('aria-label',L('Fermer','Datugu','Close'));panel.append(close,...content);}else panel.append(...content,close);
  if(!panel.open)panel.showModal();
 }
 const micAuthorized=()=>pref.lang==='bm'?bmConsent:frConsent;
