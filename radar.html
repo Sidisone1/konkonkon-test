@@ -141,9 +141,11 @@ html.simple body{font-size:21px}html.simple .mgrid{grid-template-columns:1fr 1fr
 .chip.wait{background:#fde3b8;color:#3b2600}
 #bmask{position:fixed;left:12px;right:12px;top:70px;z-index:45;background:#0f3d2e;color:#fff;border-radius:18px;padding:14px;display:grid;gap:6px;box-shadow:0 8px 24px #0005;max-width:520px;margin:auto}#bmask[hidden]{display:none}#bmask b{font-size:19px}#bmask div{display:flex;gap:8px;margin-top:6px}#bmask button{flex:1;min-height:48px;border-radius:14px;border:0;font-weight:800}#bmyes{background:#f39a1e;color:#0f2a20}#bmno{background:#ffffff26;color:#fff}
 .rquick{display:flex;gap:6px;padding:6px 12px 0}.rquick button{flex:1;min-height:46px;border-radius:14px;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink)}#rgmap{flex:1.6;background:#0f3d2e;color:#fff;border-color:#0f3d2e}
-html.presta .title,html.presta #wrap,html.presta .ctrl,html.presta #entry,html.presta #bmbadge,html.presta #rlback{display:none!important}
+html.presta .title,html.presta #wrap,html.presta .ctrl,html.presta .ray,html.presta #st,html.presta #qbox,html.presta #inv,html.presta #src,html.presta section.sheet,html.presta #fiche,html.presta #entry,html.presta #bmbadge,html.presta #rlback{display:none!important}
+html.presta #rlist[hidden]{display:block!important}
 html.presta #rlist{position:static!important;inset:auto!important;min-height:calc(100vh - 70px)}
 </style>
+<script>window.KK_APP=(function(){try{return sessionStorage.getItem('kk-app')}catch(e){return null}})();window.KK_HOME=window.KK_APP?'./'+window.KK_APP+'/':'./index.html';</script>
 <script>/* 20:15 Sam : côté prestataire, pas de radar. */window.KK_PRESTA=(function(){try{var c=JSON.parse(sessionStorage.getItem('kk-compte')||'null');return !!(c&&c.role==='prestataire')}catch(e){return false}})();if(window.KK_PRESTA)document.documentElement.classList.add('presta');</script>
 </head>
 <body>
@@ -726,7 +728,7 @@ async function openList(){$('rlist').hidden=false;if(window.KK_PRESTA&&$('rltitl
  catch(e){p0.textContent=e.offline?'Base injoignable ici.':'Lecture impossible.'}
  clearInterval(LTIMER);LTIMER=setInterval(()=>{if($('rlist').hidden){clearInterval(LTIMER);return}watchNew(true)},6000)}
 async function watchNew(refresh){const m=me();if(!m||m.role!=='prestataire'||!window.kkDb)return;try{const rows=await fetchList();const nw=rows.filter(r=>r.prestataire_id==m.id&&!SEEN.has(r.id)&&!r.acc);if(nw.length){nw.forEach(r=>SEEN.add(r.id));try{sessionStorage.setItem('kk-seen',JSON.stringify([...SEEN]))}catch(e){}notif('Nouvelle demande de '+(nw[0].dn||'un demandeur'));if(refresh&&!$('rlist').hidden)openList();else showNew({fname:nw[0].dn,svc:nw[0].metier})}}catch(e){}}
-$('rlback').onclick=()=>{$('rlist').hidden=true;clearInterval(LTIMER);if(me()&&me().role==='prestataire')location.href='./index.html'};
+$('rlback').onclick=()=>{$('rlist').hidden=true;clearInterval(LTIMER);if(me()&&me().role==='prestataire')location.href=window.KK_HOME};
 if(location.hash==='#rencontres'||window.KK_PRESTA)setTimeout(openList,600);
 setTimeout(async()=>{if(DIRECT()&&me()){const ss=await kkDb.session();if(!ss){try{sessionStorage.removeItem('kk-compte')}catch(e){}st('Ta session a expiré : reconnecte-toi (Menu → Déconnexion, puis Se connecter).')}}listenMe();const m=me();if(m&&m.role==='prestataire')setInterval(()=>{if(!R&&$('rlist').hidden)watchNew(false)},15000)},1200);
 /* ---- menu complet : cahier des charges MAJ 4 (onglets Radar/Messages/Profil, Profil, Paramètres) + menu V3 ---- */
@@ -797,7 +799,7 @@ function buildMenu(){const m=me(),prov=isProv();$('mwho').textContent=m?m.nom:'M
  if(prov)g2.append(mbtn('lot-02-2-notifications','Délai d’attente',pan('Délai d’attente','delai')),mbtn('gps-bogolan','Zone d’intervention',pan('Zone d’intervention','zone')));
  g3.append(mbtn('menu-parametres','Paramètres et sons',()=>{MP().hidden=true;$('mset').hidden=false;$('mset').scrollIntoView({block:'nearest'})}),mbtn('langue-bogolan','Langue : '+LCODE[lang],()=>{closeMenu();openLangPick()}),mbtn(night?'menu-jour':'menu-nuit','Jour / Nuit',()=>{$('theme').click();buildMenu()}),mbtn('menu-securite','Sécurité',()=>{MP().hidden=true;$('mset').hidden=false;$('tfa').focus();$('mset').scrollIntoView({block:'nearest'})}),mbtn('menu-aide','Autorisations',pan('Autorisations','autor')),mbtn('menu-kcoin','Devise',pan('Devise','devise')),mbtn('menu-services','Mode simple',pan('Mode simple','simple')),mbtn('menu-roles','Changer d’espace',()=>logout()),mbtn('menu-deconnexion','Déconnexion',()=>logout()));
  g4.append(mbtn('menu-aide','Aide',pan('Aide','aide')),mbtn('menu-support','Support',pan('Support','sup')),mbtn('menu-conditions','Conditions',pan('Conditions','cond')),mbtn('menu-confidentialite','Confidentialité',pan('Confidentialité','conf')),mbtn('menu-aide','À propos',pan('À propos','apropos')))}
-function logout(){try{window.kkDb&&kkDb.logout&&kkDb.logout()}catch(e){}try{sessionStorage.removeItem('kk-compte');sessionStorage.removeItem('kk-skip-radar')}catch(e){}play(SN['T093-signal-numerique.mp3'],1.2);setTimeout(()=>{location.href='./index.html'},300)}
+function logout(){try{window.kkDb&&kkDb.logout&&kkDb.logout()}catch(e){}try{sessionStorage.removeItem('kk-compte');sessionStorage.removeItem('kk-skip-radar')}catch(e){}play(SN['T093-signal-numerique.mp3'],1.2);setTimeout(()=>{location.href=window.KK_HOME},300)}
 if(LS.get('simple',false))document.documentElement.classList.add('simple');badge();
 /* ---- reste ---- */
 $('f').onsubmit=e=>{e.preventDefault();search($('q').value)};

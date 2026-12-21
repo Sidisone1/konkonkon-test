@@ -502,3 +502,6 @@ html[data-entry=welcome] main{min-height:100svh;display:grid;align-items:center}
 .entry-lang-c{min-width:28px}
 .entry-lang-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#0f3d2e14;color:#0f3d2e;font-size:20px;font-weight:800}
 .entry-lang-word{text-align:center;font-weight:800;font-size:20px;color:#1f8f4e;min-height:26px;margin:4px 0 0}
+
+/* 20:25 une appli = un seul rôle */
+.role-grid:has(.role-tile:only-child){grid-template-columns:1fr;max-width:360px;margin-inline:auto}

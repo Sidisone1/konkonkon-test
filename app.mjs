@@ -112,7 +112,7 @@ let a=guestScenario?null:get(key,null), muted=get(key+'-muted',false), simple=tr
 /* 19:57 Sam : à chaque ouverture de l'appli, redemander la connexion (pas de session gardée).
    On garde la session seulement en revenant du radar dans le même onglet (pas sur un rechargement). */
 {let garder=false;try{const nav=performance.getEntriesByType?.('navigation')?.[0]?.type;const ref=document.referrer||'';
-  garder=sessionStorage.getItem('kk-skip-radar')==='1'||(nav!=='reload'&&ref.startsWith(location.origin)&&/\/radar\.html/.test(ref)&&!!sessionStorage.getItem('kk-compte'));}catch{}
+  garder=sessionStorage.getItem('kk-skip-radar')==='1'||(nav!=='reload'&&ref.startsWith(location.origin)&&/\/(radar|espace)\.html/.test(ref)&&!!sessionStorage.getItem('kk-compte'));}catch{}
  if(!garder&&!guestScenario){a=null;try{localStorage.removeItem(key);sessionStorage.removeItem('kk-compte');for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k);}catch{}}}
 let modeConfigured=!!get(key+'-mode-v7',null), pref=preferences(get(key+'-mode-v7',get(key+'-mode-v6',null))||{lang:/^(bm|bam)(-|$)/i.test(navigator.language)?'bm':guestScenario?'bm':'fr',mode:'vocal'}), handsFree=false, replayArmed=false, frConsent=false, bmConsent=false;
 const LANGUAGES=[['fr','Français','Fr'],['en','English','En'],['bm','Bamanankan','Bm']];
@@ -564,7 +564,7 @@ function choose(){
  m.querySelector('h1')?.classList.add('kk-visually-hidden');
  const logo=mk('div',null,'welcome-logo');const wm=mk('strong',null,'welcome-word');wm.append(mk('span','Kon','w1'),mk('span','Kon','w2'),mk('span','Kon','w1'));logo.append(wm);m.prepend(logo);
  const row=mk('div',null,'role-grid');
- for(const [label,subtitle,id,r] of [['Demandeur','Je recherche un service ou un prestataire.','MAHdkCRi_nY','demandeur'],['Prestataire','Je propose un service ou une expertise.','MAHdkDQiPoU','prestataire']]){
+ for(const [label,subtitle,id,r] of [['Demandeur','Je recherche un service ou un prestataire.','MAHdkCRi_nY','demandeur'],['Prestataire','Je propose un service ou une expertise.','MAHdkDQiPoU','prestataire']].filter(x=>!APP_ROLE||x[3]===APP_ROLE)){
   const b=btn('',()=>r==='prestataire'?auth(r):micStep(r),'role-tile');
   b.append(photo(id),mk('strong',L(label,r==='demandeur'?'Ɲinikɛla':'Baarakɛla')),mk('span',L(subtitle,r==='demandeur'?'N bɛ baara ɲini.':'N bɛ baara kɛ.')));row.append(b);
  }
@@ -609,6 +609,9 @@ function micStep(r){
 }
 /* ---- connexion / inscription (aperçu) ---- */
 const AUTHK='kk-auth-v1';
+/* 20:25 Sam : deux applis (client / prestataire) ; chacune n'accepte que son type de compte. */
+const APP_ROLE=window.KK_APP==='client'?'demandeur':window.KK_APP==='prestataire'?'prestataire':null;
+const wrongApp=role=>APP_ROLE&&role&&role!==APP_ROLE?(role==='prestataire'?L('Ce compte est un compte prestataire : ouvre l’appli KonKonKon Prestataire.',null,'This is a provider account: open the KonKonKon Provider app.'):L('Ce compte est un compte demandeur : ouvre l’appli KonKonKon Client.',null,'This is a requester account: open the KonKonKon Client app.')):'';
 const saveCompte=c=>{try{sessionStorage.setItem('kk-compte',JSON.stringify({id:c.id,nom:c.nom_utilisateur,role:c.role}))}catch{}};
 const authDb=()=>get(AUTHK,{});
 /* Comptes de test : prestataire1…prestataire300 et demandeur1…demandeur20, mot de passe = nom d'utilisateur. */
@@ -646,7 +649,7 @@ function auth(r,mode='login',flash='',keep=''){
    try{
     if(signup){if(pw.value!==pw2.value){sb.disabled=false;msg.textContent=L('Les deux mots de passe ne sont pas pareils.',null,'The two passwords do not match.');return}
      const rows=await kdb.signup(name,pw.value,r);if(rows[0]){saveCompte(rows[0]);guard(()=>enterAs(rows[0].nom_utilisateur,rows[0].role,true));return}}
-    else{const rows=await kdb.login(name,pw.value);if(rows[0]){saveCompte(rows[0]);guard(()=>enterAs(rows[0].nom_utilisateur,rows[0].role,false));return}
+    else{const rows=await kdb.login(name,pw.value);if(rows[0]&&wrongApp(rows[0].role)){try{await kdb.logout?.()}catch{}try{await window.kkDb?.logout?.()}catch{}sb.disabled=false;void window.kkSon?.('err');msg.textContent=wrongApp(rows[0].role);return}if(rows[0]){saveCompte(rows[0]);guard(()=>enterAs(rows[0].nom_utilisateur,rows[0].role,false));return}
      sb.disabled=false;void window.kkSon?.('err');msg.textContent=L('Nom d’utilisateur ou mot de passe incorrect.',null,'Wrong username or password.');return}
    }catch(x){sb.disabled=false;if(!x.offline){void window.kkSon?.('err');msg.textContent=signup?L('Inscription refusée : ce nom est peut-être déjà pris, ou trop court (3 lettres, mot de passe 4 au moins).',null,'Sign-up refused: name taken or too short.'):L('La base a refusé la demande. Réessaie.',null,'The database refused. Try again.');return}offline=true}
    sb.disabled=false}
@@ -654,7 +657,7 @@ function auth(r,mode='login',flash='',keep=''){
   if(signup){if(db[k]||testUser(name)){msg.textContent=L('Ce nom d’utilisateur existe déjà. Connecte-toi.',null,'This username already exists. Sign in.');return}
    if(pw.value!==pw2.value){msg.textContent=L('Les deux mots de passe ne sont pas pareils.',null,'The two passwords do not match.');return}
    db[k]={u:name,h:await hashPw(name,pw.value),r};write(AUTHK,db);guard(()=>enterAs(name,r,true));return}
-  const tu=testUser(name);if(!db[k]&&tu){if(pw.value===(tu.pw||tu.u)){guard(()=>enterAs(tu.u,tu.r,false));return}void window.kkSon?.('err');msg.textContent=L('Mot de passe incorrect.',null,'Wrong password.');return}
+  const tu=testUser(name);if(!db[k]&&tu&&wrongApp(tu.r)){void window.kkSon?.('err');msg.textContent=wrongApp(tu.r);return}if(!db[k]&&tu){if(pw.value===(tu.pw||tu.u)){guard(()=>enterAs(tu.u,tu.r,false));return}void window.kkSon?.('err');msg.textContent=L('Mot de passe incorrect.',null,'Wrong password.');return}
   if(!db[k]){void window.kkSon?.('err');msg.textContent=L('Aucun compte avec ce nom d’utilisateur. Crée un compte.',null,'No account with this username. Create one.');return}
   if(db[k].h!==await hashPw(name,pw.value)){void window.kkSon?.('err');msg.textContent=L('Mot de passe incorrect.',null,'Wrong password.');return}
   guard(()=>enterAs(db[k].u,db[k].r||r,false))};
@@ -837,8 +840,8 @@ function mountDirectoryPublisher(m){
 function dashboard(profileReturn){
  if(!a&&!guestScenario)return start();
  const guest=!a,demandeur=guest||a.active==='demandeur',m=show(demandeur?'Radar · Demandeur':'Demandes reçues · Prestataire',guest?'Visiteur · aucun compte KonKonKon actif':a.pseudo+' · un seul rôle actif');
- if(!demandeur){{let skip=false;try{skip=sessionStorage.getItem('kk-skip-radar')==='1';sessionStorage.removeItem('kk-skip-radar')}catch{}if(!skip&&!guest){location.href='./radar.html#rencontres';return}}return providerDashboard(m)}
- {let skip=false;try{skip=sessionStorage.getItem('kk-skip-radar')==='1';sessionStorage.removeItem('kk-skip-radar')}catch{}if(!skip){location.href='./radar.html';return}}
+ if(!demandeur){{let skip=false;try{skip=sessionStorage.getItem('kk-skip-radar')==='1';sessionStorage.removeItem('kk-skip-radar')}catch{}if(!skip&&!guest){location.href=window.KK_APP==='prestataire'?'./prestataire/espace.html#rencontres':'./radar.html#rencontres';return}}return providerDashboard(m)}
+ {let skip=false;try{skip=sessionStorage.getItem('kk-skip-radar')==='1';sessionStorage.removeItem('kk-skip-radar')}catch{}if(!skip){location.href=window.KK_APP==='client'?'./client/radar.html':'./radar.html';return}}
  if(realDirectory&&demandLinkPending&&!guest){demandLinkPending=false;const stamp=turn;queueMicrotask(()=>{if(turn===stamp)showRealDemands();});}
  providerBadge();
  if(simple&&!guest){m.classList.add('voice-radar');}
