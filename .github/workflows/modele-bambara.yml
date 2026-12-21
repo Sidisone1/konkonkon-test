@@ -1,0 +1,34 @@
+# Ajoute une seule fois le modèle bambara RobotsMali (gratuit, CC BY 4.0) au site.
+# GitHub Actions est gratuit pour un dépôt public. Rien de payant, aucune clé.
+name: Modèle bambara RobotsMali
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  modele:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: deja
+        run: |
+          if [ -s assets/asr/quartz-bm-w8.onnx ] && [ -s assets/asr/quartz-bm.json ]; then echo present=1 >> "$GITHUB_OUTPUT"; fi
+      - if: steps.deja.outputs.present != '1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - if: steps.deja.outputs.present != '1'
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy pyyaml onnx
+      - if: steps.deja.outputs.present != '1'
+        run: bash scripts/preparer-modele-bambara.sh
+      - if: steps.deja.outputs.present != '1'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add assets/asr/quartz-bm-w8.onnx assets/asr/quartz-bm.json
+          git commit -m "Modèle bambara RobotsMali QuartzNet (CC BY 4.0), converti pour le navigateur"
+          git push

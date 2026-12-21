@@ -116,6 +116,7 @@ function routeEntryRole(r){
  if(a||scenario==='inscription'||guestScenario)return accessRole(r);
  directDemo=true;
  if(!modeConfigured)pref={...pref,mode:'vocal'};
+{const kl=get('kk-lang',null);if(['fr','bm','en'].includes(kl)&&kl!==pref.lang){pref={...pref,lang:kl};}}
  a=previewAccount(r);
  runSearch=false;dashboard();
 }
@@ -562,7 +563,12 @@ function choose(){
   const b=btn('',()=>micStep(r),'role-tile');
   b.append(photo(id),mk('strong',L(label,r==='demandeur'?'Ɲinikɛla':'Baarakɛla')),mk('span',L(subtitle,r==='demandeur'?'N bɛ baara ɲini.':'N bɛ baara kɛ.')));row.append(b);
  }
- m.append(row);
+  m.append(row);
+ {const bar=mk('div',null,'entry-lang');bar.setAttribute('role','group');bar.setAttribute('aria-label',L('Langue','Kan','Language'));
+  for(const [code,label] of [['fr','Français'],['bm','Bamanankan'],['en','English']]){
+   const b=btn(label,()=>{pref=preferences({...pref,lang:code,mode:'vocal'});modeConfigured=true;write(key+'-mode-v7',pref);write('kk-lang',code);document.documentElement.lang=code;try{refreshPreferences()}catch{}choose();},code===pref.lang?'primary':'');
+   b.setAttribute('aria-pressed',String(code===pref.lang));bar.append(b);}
+  m.prepend(bar);}
 }
 /* ---- autorisation du micro à l'entrée ---- */
 function micStep(r){

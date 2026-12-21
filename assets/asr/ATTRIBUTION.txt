@@ -1,2 +1,2 @@
-RobotsMali QuartzNet : https://huggingface.co/RobotsMali/stt-bm-quartznet15x5-v1 (CC BY 4.0). Adaptation W8 ONNX, 15 décembre 2026.
-ONNX Runtime Web : Copyright Microsoft Corporation. MIT : https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE
+Reconnaissance vocale bambara : modèle RobotsMali QuartzNet 15x5 v1, https://huggingface.co/RobotsMali/stt-bm-quartznet15x5-v1, licence CC BY 4.0 (crédit : RobotsMali AI4D Lab). Adaptation ONNX quantifiée W8 pour navigateur (scripts/exporter-quartz-bambara.py). Les fichiers quartz-bm-w8.onnx et quartz-bm.json sont générés par .github/workflows/modele-bambara.yml.
+ONNX Runtime Web 1.22.0 : Copyright Microsoft Corporation. Licence MIT : https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE
