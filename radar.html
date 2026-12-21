@@ -33,7 +33,8 @@ canvas{width:100%;height:100%;display:block}
 .search input{flex:1;border:0;background:none;color:var(--ink);font-size:17px;padding:12px 14px;min-height:48px}
 .search button{border:0;border-left:1px solid var(--line);background:none;width:52px;height:48px}
 .sq{width:56px;height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center}
-.sq.on{border-color:var(--or)}
+.sq.on{border-color:var(--or)}.sq.off{opacity:.5;border-color:#c0392b;background:repeating-linear-gradient(135deg,transparent 0 10px,#c0392b22 10px 12px)}
+#entry{position:fixed;inset:0;z-index:66;background:#0008;display:grid;place-items:end center}.enbox{position:relative;width:100%;max-width:520px;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 18px 26px;display:grid;gap:14px;text-align:center}.enic{display:flex;justify-content:center;gap:18px}.enic img{width:58px;height:58px;padding:10px;border-radius:50%;background:var(--mint);border:2px solid var(--g)}#entt{margin:0;font:700 18px system-ui}#enok{min-height:58px;border:0;border-radius:18px;background:var(--g);color:#fff;font:800 18px system-ui;box-shadow:0 4px 0 var(--or)}.enlater{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .mic{background:#fde3b8;border-color:#f3c98a}
 .mic.listen{background:var(--or);animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px #f39a1e44}}
@@ -126,6 +127,7 @@ html.simple body{font-size:21px}html.simple .mgrid{grid-template-columns:1fr 1fr
 #gps.pulse:not(.on){animation:gpsp 1.4s infinite}@keyframes gpsp{0%{box-shadow:0 0 0 0 #f39a1ecc}70%{box-shadow:0 0 0 14px #f39a1e00}100%{box-shadow:0 0 0 0 #f39a1e00}}
 #lpick{position:fixed;inset:0;z-index:70;background:#0007;display:grid;place-items:center}#lpick[hidden]{display:none}.lpbox{position:relative;background:var(--card);color:var(--ink);border-radius:22px;padding:18px;display:grid;gap:10px;width:min(86vw,320px);box-shadow:0 10px 30px #0006}.lpbox b{text-align:center}.lpbox button{min-height:52px;border-radius:16px;border:2px solid var(--g);background:var(--card);color:var(--ink);font:800 18px system-ui}.lpbox button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--or)}.lpbox .lpx{position:absolute;top:8px;right:8px;min-height:36px;width:36px;border:0;font-size:18px}
 .welc{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:71;background:var(--g);color:#fff;font:900 34px system-ui;padding:18px 30px;border-radius:24px;box-shadow:0 0 0 6px var(--or);pointer-events:none}
+#bmbadge{position:fixed;left:8px;bottom:8px;z-index:65;font:700 12px system-ui;padding:6px 10px;border-radius:12px;background:#0f3d2e;color:#fff;opacity:.92;max-width:70vw}#bmbadge.off{background:#7a2a20}#bmbadge.tap,#bmbadge.load{background:#f39a1e;color:#0f2a20}#bmbadge[hidden]{display:none}
 .delai{background:#fde3b8;color:#3b2600;border-radius:12px;padding:10px;text-align:center;margin:6px 0}
 #fiche.open nav{margin:auto 0 0!important;width:100%!important;max-width:520px;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px #0004}#fiche.open{align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
 #call{position:fixed;inset:0;z-index:60;background:#0b2a20;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}#call[hidden]{display:none}
@@ -291,10 +293,11 @@ let OUT=null;const ctx=()=>{if(!AC){try{AC=new (window.AudioContext||window.webk
 const dest=()=>AC.__in||AC.destination;
 ['pointerdown','touchstart'].forEach(t=>addEventListener(t,()=>{const c=ctx();if(c){try{const n=c.createBufferSource();n.buffer=c.createBuffer(1,1,22050);n.connect(c.destination);n.start()}catch(e){}}},{capture:true,passive:true}));
 const load=async f=>{if(BUF[f])return BUF[f];const c=ctx();if(!c)return null;try{const r=await fetch(f.startsWith('data:')?f:'./assets/'+f);if(!r.ok)return null;BUF[f]=await c.decodeAudioData(await r.arrayBuffer());return BUF[f]}catch(e){return null}};
-let VOX=null,SAY=false;
+let VOX=null,SAY=false,VRES=0;
 /* File unique : un son ou une phrase attend que l'assistant ait fini de parler. */
 const waitVoice=(max=15000)=>new Promise(r=>{const t0=Date.now();const k=()=>{if(!voiceBusy()||Date.now()-t0>max)r();else setTimeout(k,120)};k()});
-const play=async(f,g=1,vx)=>{if(voiceBusy())await waitVoice();const c=ctx(),b=await load(f);if(!c||!b)return 0;const s=c.createBufferSource(),v=c.createGain();s.buffer=b;v.gain.value=g;s.connect(v).connect(dest());s.start();if(vx){VOX=s;s.onended=()=>{if(VOX===s)VOX=null}}return b.duration};
+let SND=0;const waitFree=()=>new Promise(r=>{const t0=Date.now();const k=()=>{if((!voiceBusy()&&SND<=0)||Date.now()-t0>15000)r();else setTimeout(k,90)};k()});
+const play=async(f,g=1,vx)=>{if(vx){while(voiceBusy()||SND>0)await waitFree();VRES++}else{while(voiceBusy())await waitVoice();SND++}let b,c,dur=0;try{c=ctx();b=await load(f);if(!vx)while(voiceBusy())await waitVoice()}finally{if(vx)VRES--;else{dur=b&&b.duration||0;setTimeout(()=>{SND--},dur*1000+60)}}if(!c||!b)return 0;const s=c.createBufferSource(),v=c.createGain();s.buffer=b;v.gain.value=g;s.connect(v).connect(dest());s.start();if(vx){if(c.state!=='running')return 0;VOX=s;s.onended=()=>{if(VOX===s)VOX=null};setTimeout(()=>{if(VOX===s)VOX=null},b.duration*1000+400)}return b.duration};
 const startBed=async()=>{const c=ctx(),b=await load(SONAR);if(!c||!b||!scanning)return;stopBed();bed=c.createBufferSource();bed.buffer=b;bed.loop=true;bedG=c.createGain();bedG.gain.value=rvol/100*1.5;bed.connect(bedG).connect(dest());bed.start()};
 const stopBed=()=>{try{bed&&bed.stop()}catch(e){}bed=null};
 let q=[],busy=false;
@@ -322,7 +325,7 @@ const bam=k=>Promise.resolve(0);
 const bamF=k=>scanning?Promise.resolve(0):play('bam/'+k+'.mp3',1.6,1);
 /* Aucune voix d'assistant pendant que le radar tourne. */
 function hush(){try{VOX&&VOX.stop()}catch(e){}VOX=null;SAY=false;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
-const voiceBusy=()=>!!VOX||SAY||!!(window.speechSynthesis&&speechSynthesis.speaking);
+const voiceBusy=()=>!!VOX||SAY||VRES>0||!!(window.speechSynthesis&&speechSynthesis.speaking);
 /* ---- radar ---- */
 const cv=$('cv'),wrap=$('wrap');
 function size(){const r=wrap.getBoundingClientRect(),p=devicePixelRatio||1;cv.width=r.width*p;cv.height=r.height*p;draw(performance.now())}
@@ -371,6 +374,8 @@ function search(text,silent){ctx();text=(text||'').trim();
  if(!sv){st('Service non reconnu : « '+text+' ». Essaie par exemple plombier, électricien, blanchisserie, mécanicien, coiffure ou menuisier.');if(!silent)say(lang==='en'?'I did not recognise this service.':'Je n’ai pas reconnu ce service.');return}
  regeo();const words=PROS.filter(p=>p.m===sv.nom);
  if(!words.length){st(sv.nom+' : '+sv.msg);if(!silent)say(sv.msg,lang==='bm'?'fr':lang);showInvite(sv);return}
+ if(gpsOff){lastQ=text;st(OFFTX.gps[lang]||OFFTX.gps.fr);return}
+ if(micOffNow()){st(OFFTX.mic[lang]||OFFTX.mic.fr);return}
  if(!pos||!pos.coords){lastQ=text;askGps(gpsKo,silent);if(gpsKo)$('qbox').hidden=false;return}
  lastQ=text;
  if(voiceBusy()){if(!search.wait){search.wait=1;st(lang==='en'?'One moment…':lang==='bm'?'Makɔnɔ dɔɔnin…':'Un instant…');waitVoice().then(()=>{search.wait=0;if(!scanning)search(text,true)})}return}
@@ -406,7 +411,14 @@ function askGps(ko,silent){const a=GPSASK[lang]||GPSASK.fr;st(a+(ko?(lang==='en'
 {let kl=null;try{kl=JSON.parse(localStorage.getItem('kk-lang'))}catch(e){}if(['fr','bm','en'].includes(kl)){setTimeout(()=>setLang(kl),0)}}
 const ENTRY={fr:'Activez votre micro et votre position, puis commencez la recherche.',en:'Turn on your microphone and your location, then start your search.',bm:'Mikoro taamasiyɛn ni GPS taamasiyɛn digi ka sɔn, o kɔ i ka ɲinini daminɛ.'};
 function entryPrompt(){const a=ENTRY[lang]||ENTRY.fr;st(a);try{$('gps').classList.add('pulse')}catch(e){}if(lang==='bm')bamF('uiMic').then(()=>bamF('gpsAsk'));else say(a,lang,true)}
-setTimeout(entryPrompt,1200);
+const ENTRYBTN={fr:'Autoriser la position et le micro',en:'Allow location and microphone',bm:'Yɔrɔ ni mikoro sɔn'};
+function entryCard(){if($('entry'))return;const c=document.createElement('div');c.id='entry';c.setAttribute('role','dialog');
+ c.innerHTML='<div class="enbox"><div class="enic"><img src="./assets/gps-bogolan.svg" alt=""><img src="./assets/mode-vocal-bogolan.svg" alt=""></div><p id="entt"></p><button type="button" id="enok"></button><button type="button" id="enlater" class="enlater">✕</button></div>';document.body.append(c);
+ $('entt').textContent=ENTRY[lang]||ENTRY.fr;$('enok').textContent=ENTRYBTN[lang]||ENTRYBTN.fr;$('enlater').setAttribute('aria-label',lang==='en'?'Later':'Plus tard');
+ $('enok').onclick=()=>{c.remove();try{const a=ctx();a&&a.resume&&a.resume()}catch(e){}try{sessionStorage.removeItem('kk-mic-off')}catch(e){}$('mic').classList.remove('off');if(!(pos&&pos.coords))$('gps').click();else play(SN['T012-interrupteur.mp3'],1.4);if(!cont)beginCont()};
+ $('enlater').onclick=()=>c.remove()}
+setTimeout(()=>{entryPrompt();const need=!(pos&&pos.coords)||!cont;if(need&&!gpsOff)entryCard()},1200);
+setTimeout(()=>{if(gpsOff)$('gps').classList.add('off');if(micOffNow())$('mic').classList.add('off')},0);
 let lastQ='',gpsKo=false;
 const QUART=[['Bamako centre',12.6392,-8.0029],['Badalabougou',12.625,-7.995],['Hamdallaye',12.639,-8.026],['ACI 2000',12.633,-8.032],['Missira',12.651,-8.002],['Lafiabougou',12.640,-8.048],['Sébénikoro',12.624,-8.073],['Faladié',12.598,-7.960],['Magnambougou',12.607,-7.955],['Sogoniko',12.590,-7.950],['Kalaban Coura',12.577,-7.990],['Banconi',12.675,-7.983]];
 function usePos(p){if(p){pos=p;$('gps').classList.add('on');$('qbox').hidden=true;st(p.manuel?'Position définie à la main : '+p.manuel+' (approximative, choisie dans la liste).':'Position définie par le GPS (± '+Math.round(p.coords.accuracy)+' m). Tu peux chercher.');play('V01.mp3',.8);if(lastQ&&!scanning)setTimeout(()=>search(lastQ,true),600)}
@@ -414,8 +426,14 @@ function usePos(p){if(p){pos=p;$('gps').classList.add('on');$('qbox').hidden=tru
 function gpsFail(code){$('gps').classList.remove('on');pos=null;gpsKo=true;$('qbox').hidden=false;
  st(code===1?'Position refusée ou bloquée. Dans l’app Claude, la position est bloquée par la fenêtre d’aperçu. Choisis ton quartier ci-dessous pour tester (position manuelle), ou ouvre le lien dans Chrome et touche GPS puis « Autoriser ».':code===3?'La position met trop de temps. Vérifie que la localisation du téléphone est allumée, puis réessaie.':'Position indisponible. Allume la localisation du téléphone, puis réessaie.',true)}
 QUART.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q[0];$('quart').append(o)});
-$('quart').onchange=e=>{const q=QUART[+e.target.value];if(!q)return;usePos({manuel:q[0],coords:{latitude:q[1],longitude:q[2],accuracy:1500}})};
-$('gps').onclick=()=>{ctx();if(lang==='bm')bam('gpsAsk');st('Demande de la position…');
+$('quart').onchange=e=>{const q=QUART[+e.target.value];if(!q)return;gpsOff=false;try{sessionStorage.removeItem('kk-gps-off')}catch(x){}$('gps').classList.remove('off');usePos({manuel:q[0],coords:{latitude:q[1],longitude:q[2],accuracy:1500}})};
+/* GPS et micro sont des interrupteurs : son T045 en désactivant, T012 en activant (19:03 Sam). Éteint = pas de recherche ni de radar. */
+let gpsOff=false;try{gpsOff=sessionStorage.getItem('kk-gps-off')==='1'}catch(e){}
+const OFFTX={gps:{fr:'Position désactivée : pas de recherche tant que tu ne la réactives pas.',en:'Location turned off: no search until you turn it back on.',bm:'GPS datugura. A yɛlɛ tugun walasa ka ɲinini kɛ.'},mic:{fr:'Micro désactivé : pas de recherche tant que tu ne le réactives pas.',en:'Microphone turned off: no search until you turn it back on.',bm:'Mikoro datugura. A yɛlɛ tugun walasa ka ɲinini kɛ.'}};
+const micOffNow=()=>{try{return sessionStorage.getItem('kk-mic-off')==='1'}catch(e){return false}};
+function gpsDisable(){gpsOff=true;try{sessionStorage.setItem('kk-gps-off','1')}catch(e){}pos=null;try{if(watchId!=null)navigator.geolocation.clearWatch(watchId)}catch(e){}watchId=null;$('gps').classList.remove('on','pulse');$('gps').classList.add('off');play(SN['T045-contacteur.mp3'],1.4);st(OFFTX.gps[lang]||OFFTX.gps.fr)}
+$('gps').onclick=()=>{ctx();if(pos&&pos.coords&&!gpsOff){gpsDisable();return}
+ gpsOff=false;try{sessionStorage.removeItem('kk-gps-off')}catch(e){}$('gps').classList.remove('off');play(SN['T012-interrupteur.mp3'],1.4);st('Demande de la position…');
  if(!navigator.geolocation){gpsFail(2);return}
  let done=false;const to=setTimeout(()=>{if(!done){done=true;gpsFail(3)}},12000);
  try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);usePos(p);if(lang==='bm')bam('gpsReady')},e=>{if(done)return;done=true;clearTimeout(to);gpsFail(e&&e.code)},{enableHighAccuracy:true,timeout:11000,maximumAge:60000})}catch(e){done=true;clearTimeout(to);gpsFail(1)}};
@@ -458,24 +476,29 @@ let retries=0;
 const again=()=>{if(cont)setTimeout(()=>{if(cont&&!running)startListen()},350);else $('mic').classList.remove('listen')};
 /* Bambara reconnu dans le téléphone : modèle RobotsMali QuartzNet (CC BY 4.0), si ses fichiers sont présents avec le site.
    Écoute continue : enregistre dès que la voix commence, s'arrête après 3 s de silence, analyse localement, puis lance la recherche. Sinon : mots-clés. */
-let BMOK=false,BMS=null,bmLoaded=false;
+let BMOK=false,BMS=null,bmLoaded=false,bmState='check';
+function bmBadge(t){bmState=t;let b=$('bmbadge');if(!b){b=document.createElement('div');b.id='bmbadge';b.setAttribute('role','status');document.body.append(b)}
+ const M={check:'Modèle bambara : vérification…',load:'Modèle bambara : chargement… (≈ 20 Mo, une seule fois)',ready:'Modèle bambara : prêt ✓',listen:'Modèle bambara : j’écoute…',work:'Modèle bambara : analyse…',tap:'Modèle bambara : touche l’écran une fois pour activer l’écoute',off:'Modèle bambara : indisponible → mots-clés'};
+ b.textContent=M[t]||t;b.className='bmb '+t;b.hidden=lang!=='bm'}
+let bmWarmP=null;async function bmWarm(){if(bmLoaded||bmWarmP||!window.kkBmModel||!window.kkBmModel.warm)return;bmBadge('load');try{bmWarmP=window.kkBmModel.warm();await bmWarmP;bmLoaded=true;bmBadge('ready')}catch(e){BMOK=false;bmBadge('off');console.warn('Modèle bambara',e)}}
+document.addEventListener('pointerdown',()=>{try{const c=ctx();if(c&&c.state!=='running')c.resume()}catch(e){}if(bmState==='tap')bmBadge(bmLoaded?'listen':'ready')},{capture:true});
 function bmStop(){if(!BMS)return;const b=BMS;BMS=null;clearTimeout(b.timer);try{b.rec&&b.rec.state!=='inactive'&&(b.rec.onstop=null,b.rec.stop())}catch(e){}try{b.src.disconnect()}catch(e){}try{b.stream.getTracks().forEach(t=>t.stop())}catch(e){}running=false}
 function bmListen(){if(BMS)return;running=true;$('mic').classList.add('listen');
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(stream=>{
   if(!running||scanning||!cont||lang!=='bm'){stream.getTracks().forEach(t=>t.stop());running=false;again();return}
-  micOkSave();const ac=ctx();const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);
+  micOkSave();const ac=ctx();if(ac.state!=='running')bmBadge('tap');else bmBadge(bmLoaded?'listen':'ready');const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);let floor=.006;
   const buf=new Float32Array(an.fftSize);const b=BMS={stream,src,an,rec:null,timer:0};let last=0,t0=0,chunks=[];
   if(!bmBusy)st(BMTX.ask);
-  const tick=()=>{if(BMS!==b)return;an.getFloatTimeDomainData(buf);let e=0;for(let i=0;i<buf.length;i++)e+=buf[i]*buf[i];const loud=Math.sqrt(e/buf.length)>.02&&!voiceBusy()&&!scanning&&!R;const now=performance.now();
+  const tick=()=>{if(BMS!==b)return;an.getFloatTimeDomainData(buf);let e=0;for(let i=0;i<buf.length;i++)e+=buf[i]*buf[i];const rms=Math.sqrt(e/buf.length);if(!b.rec)floor=floor*.97+Math.min(rms,.05)*.03;const loud=rms>Math.max(.012,floor*3)&&!voiceBusy()&&!scanning&&!R;const now=performance.now();
    if(loud){last=now;if(!b.rec){chunks=[];t0=now;try{b.rec=new MediaRecorder(stream);b.rec.ondataavailable=x=>{if(x.data&&x.data.size)chunks.push(x.data)};b.rec.onstop=()=>{const type=b.rec&&b.rec.mimeType||'audio/webm';b.rec=null;bmDone(new Blob(chunks,{type}))};b.rec.start()}catch(x){b.rec=null}}}
    if(b.rec&&b.rec.state==='recording'){const sil=now-last;if(sil>SIL||now-t0>10000){b.rec.stop()}else if(sil>600){st('Entendu en bambara · j’analyse dans '+Math.max(1,Math.ceil((SIL-sil)/1000))+' s…')}}
    b.timer=setTimeout(tick,80)};tick();
  }).catch(e=>{running=false;if(e&&/NotAllowed|Security/.test(e.name))fail('Micro refusé. Tu peux écrire ta recherche.');else{BMOK=false;again()}})}
-async function bmDone(blob){if(!BMS||scanning)return;if(!bmLoaded)st('Chargement du modèle bambara dans le téléphone (une seule fois, environ 30 Mo)…');else st('Analyse du bambara dans le téléphone…');
- try{const text=await window.kkBmModel.recognize(blob,{trim:true});bmLoaded=true;if(!BMS)return;
-  if(text&&text.trim()){$('q').value=text;heardNow(text,true)}else st('Je n’ai pas compris. Redis ta demande en bambara.')}
- catch(e){st('Analyse bambara indisponible sur ce téléphone ('+(e&&e.message||'erreur')+'). J’utilise les mots-clés.');BMOK=false;bmStop();again()}}
-addEventListener('load',()=>{setTimeout(()=>{if(!window.kkBmModel)return;window.kkBmModel.check().then(v=>{BMOK=!!v;if(BMOK&&lang==='bm'&&cont){micPause();setTimeout(()=>{if(cont&&!running)startListen()},500)}})},50)});
+async function bmDone(blob){if(!BMS||scanning)return;if(bmWarmP){bmBadge('load');try{await bmWarmP}catch(e){}}bmBadge(bmLoaded?'work':'load');if(!bmLoaded)st('Chargement du modèle bambara dans le téléphone (une seule fois, environ 20 Mo)…');else st('Analyse du bambara dans le téléphone…');
+ try{const text=await window.kkBmModel.recognize(blob,{trim:true});bmLoaded=true;bmBadge('listen');if(!BMS)return;
+  if(text&&text.trim()){$('q').value=text;st('Modèle bambara : « '+text+' »');heardNow(text,true)}else st('N ma faamu. A fɔ tuguni. (Le modèle n’a rien reconnu.)')}
+ catch(e){st('Analyse bambara indisponible sur ce téléphone ('+(e&&e.message||'erreur')+'). J’utilise les mots-clés.');BMOK=false;bmBadge('off');bmStop();again()}}
+addEventListener('load',()=>{setTimeout(()=>{if(!window.kkBmModel)return;window.kkBmModel.check().then(v=>{BMOK=!!v;bmBadge(BMOK?(bmLoaded?'ready':'check'):'off');if(BMOK&&lang==='bm')bmWarm();if(BMOK&&lang==='bm'&&cont){micPause();setTimeout(()=>{if(cont&&!running)startListen()},500)}})},50)});
 /* Mode bambara : consigne avant le radar ; le radar ne part que si la phrase est comprise (métier reconnu),
    après « N y'a faamu, sɛgɛsɛgɛliw bɛ sen na. » (phrase de Sam, affichée avec un son de confirmation : pas de voix bambara enregistrée pour ces mots). Sinon l'appli redemande. */
 const BMTX={ask:'I bɛ baara dɔ min ɲini? Baara tɔgɔ, a gɛlɛya ani janɲa fɔ. Misali : « n bɛ plonbiye ɲini kilomɛtiri duuru la ».',ok:'N y\'a faamu, sɛgɛsɛgɛliw bɛ sen na.',retry:'N ma faamu. I bɛ baara dɔ min ɲini? A fɔ tuguni.'};
@@ -504,9 +527,9 @@ function startListen(){if(running||scanning)return;
   native.onstart=micOkSave;native.onend=()=>{running=false;again()};native.start();running=true;$('mic').classList.add('listen');return true}catch(e){fail('Micro indisponible ici. Tu peux écrire ta recherche.');return false}}
 function bamSim(){st('Simulation : la reconnaissance du bambara n’existe dans aucun navigateur. Exemple joué : « je cherche un plombier ».',true);bam('searchPlumb').then(d=>setTimeout(()=>{$('q').value='plomberie';if(awaitSvc)search('plomberie',true);else st('Simulation bambara : « plomberie ». Tape Rechercher.',true)},(d||2)*1000+200))}
 function beginCont(){if(cont)return;cont=true;if(lang==='bm'){if(startListen()!==false)setTimeout(bmGuide,300);return}if(startListen()!==false)st(lang==='en'?'Listening… say for example “I’m looking for a plumber”.':'J’écoute… dis par exemple « je cherche un plombier ».')}
-$('mic').onclick=e=>{e.stopPropagation();ctx();try{sessionStorage.setItem('kk-mic-off',cont?'1':'0')}catch(x){}if(cont){stopMic();st(lang==='en'?'Microphone off.':'Micro coupé.')}else beginCont()};
+$('mic').onclick=e=>{e.stopPropagation();ctx();try{sessionStorage.setItem('kk-mic-off',cont?'1':'0')}catch(x){}$('mic').classList.toggle('off',cont);play(SN[cont?'T045-contacteur.mp3':'T012-interrupteur.mp3'],1.4);if(cont){stopMic();st(OFFTX.mic[lang]||OFFTX.mic.fr);return;st(lang==='en'?'Microphone off.':'Micro coupé.')}else beginCont()};
 setTimeout(()=>{if(!cont&&micWanted())beginCont()},1500);
-let first=true;addEventListener('pointerdown',e=>{if(!first)return;first=false;if(e.target.closest&&e.target.closest('#mic,#menu,#burger,#gps,#q'))return;setTimeout(beginCont,0)},{capture:true});
+let first=true;addEventListener('pointerdown',e=>{if(!first)return;first=false;if(e.target.closest&&e.target.closest('#mic,#menu,#burger,#gps,#q,#entry'))return;if(!micOffNow())setTimeout(beginCont,0)},{capture:true});
 /* ---- rencontre : radar plein écran avec plan, distance en direct, messages vocaux ---- */
 const RIV=[[12.668,-8.12],[12.648,-8.06],[12.636,-8.02],[12.627,-7.995],[12.616,-7.96],[12.602,-7.90]];
 const me=()=>{try{return JSON.parse(sessionStorage.getItem('kk-compte')||'null')}catch(e){return null}};
@@ -755,6 +778,7 @@ $('theme').onclick=()=>{night=!night;document.documentElement.classList.toggle('
 const LG=['fr','en','bm'];
 $('lang').onclick=()=>{setTimeout(()=>{if(lang==='bm'&&cont)setTimeout(bmGuide,600);try{localStorage.setItem('kk-lang',JSON.stringify(lang))}catch(e){}$('lang').classList.remove('pulse')},0);setTimeout(()=>{if(cont){micPause();setTimeout(()=>{if(cont&&!running)startListen()},500)}},0);lang=LG[(LG.indexOf(lang)+1)%3];$('lang').textContent=LCODE[lang];document.documentElement.lang=lang==='bm'?'bm':lang;$('t1').textContent=tx('t1');$('t2').textContent=tx('t2');$('q').placeholder=tx('ph');$('rl').textContent=tx('ray')+' : '+ray+' km';list();};
 const cycleLang=$('lang').onclick;
+setInterval(()=>{const b=$('bmbadge');if(b)b.hidden=lang!=='bm';if(lang==='bm'&&BMOK&&!bmLoaded&&bmState!=='load')bmWarm()},1000);
 function setLang(to){let k=0;while(lang!==to&&k++<3)cycleLang()}
 const WELCOME={fr:'Bienvenue',en:'Welcome',bm:'Aw bisimila'};
 function openLangPick(){let b=$('lpick');if(!b){b=document.createElement('div');b.id='lpick';b.setAttribute('role','dialog');b.setAttribute('aria-label','Langue');
@@ -788,9 +812,9 @@ function start(){mo.observe(document.documentElement,{attributes:true,attributeF
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);window.kkBm={tr:tr,walk:walk};})();
 </script>
 <script type="module">
-import {recognizeBm} from './bambara-local.mjs';
+import {recognizeBm,recognizeBmPcm} from './bambara-local.mjs';
 let chk=null;
-window.kkBmModel={check(){if(window.claude&&window.claude.use)return Promise.resolve(false);return chk??=fetch('./assets/asr/quartz-bm-w8.onnx',{method:'HEAD'}).then(r=>r.ok).catch(()=>false)},recognize:recognizeBm};
+window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;i++)n[i]=(Math.random()-.5)*.02;return recognizeBmPcm(n)},check(){if(window.claude&&window.claude.use)return Promise.resolve(false);return chk??=fetch('./assets/asr/quartz-bm-w8.onnx',{method:'HEAD'}).then(r=>r.ok).catch(()=>false)},recognize:recognizeBm};
 </script>
 </body>
 </html>
