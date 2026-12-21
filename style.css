@@ -490,3 +490,15 @@ html[data-entry=welcome] main{min-height:100svh;display:grid;align-items:center}
 #panel{position:relative}
 #panel .panel-x{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1}
 #panel h2{padding-right:48px}
+
+/* 20:05 icône de langue unique sur l'accueil */
+.entry-lang-btn{position:fixed;top:12px;right:12px;z-index:3;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:14px;border:2px solid #0f3d2e;background:#fff;color:#0f3d2e;font-weight:800}
+.entry-lang-btn::before{content:"";width:24px;height:24px;background:url(./assets/langue-bogolan.svg) center/contain no-repeat}
+.entry-lang-pop{position:fixed;inset:0;z-index:80;background:#0007;display:grid;place-items:center}
+.entry-lang-box{position:relative;background:#fff;color:#0f3d2e;border-radius:20px;padding:44px 18px 16px;width:min(320px,88vw);display:grid;gap:10px}
+.entry-lang-title{text-align:center;font-size:18px}
+.entry-lang-box>button:not(.entry-lang-x){display:flex;gap:10px;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;border:2px solid #0f3d2e;background:#fff;color:#0f3d2e;font-weight:700;font-size:16px}
+.entry-lang-box>button.primary{background:#0f3d2e;color:#fff;border-color:#f39a1e}
+.entry-lang-c{min-width:28px}
+.entry-lang-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#0f3d2e14;color:#0f3d2e;font-size:20px;font-weight:800}
+.entry-lang-word{text-align:center;font-weight:800;font-size:20px;color:#1f8f4e;min-height:26px;margin:4px 0 0}

@@ -569,11 +569,27 @@ function choose(){
   b.append(photo(id),mk('strong',L(label,r==='demandeur'?'Ɲinikɛla':'Baarakɛla')),mk('span',L(subtitle,r==='demandeur'?'N bɛ baara ɲini.':'N bɛ baara kɛ.')));row.append(b);
  }
   m.append(row);
- {const bar=mk('div',null,'entry-lang');bar.setAttribute('role','group');bar.setAttribute('aria-label',L('Langue','Kan','Language'));
-  for(const [code,label] of [['fr','Français'],['bm','Bamanankan'],['en','English']]){
-   const b=btn(label,()=>{pref=preferences({...pref,lang:code,mode:'vocal'});modeConfigured=true;write(key+'-mode-v7',pref);write('kk-lang',code);document.documentElement.lang=code;try{refreshPreferences()}catch{}choose();},code===pref.lang?'primary':'');
-   b.setAttribute('aria-pressed',String(code===pref.lang));bar.append(b);}
-  m.prepend(bar);}
+ /* 20:05 Sam : une seule icône de langue (Bogolan) ; les choix Fr / Bm / En s'affichent seulement quand on la touche. */
+ {const code={fr:'Fr',en:'En',bm:'Bm'}[pref.lang]||'Fr';
+  const ic=btn('',()=>openLangPop(),'entry-lang-btn');ic.setAttribute('aria-label',L('Changer de langue','Kan yɛlɛma','Change language'));ic.setAttribute('aria-haspopup','dialog');
+  ic.append(mk('span',code,'entry-lang-code'));m.prepend(ic);}
+}
+function openLangPop(){
+ document.querySelector('.entry-lang-pop')?.remove();
+ const ov=mk('div',null,'entry-lang-pop');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',L('Langue','Kan','Language'));
+ const box=mk('div',null,'entry-lang-box');
+ const x=btn('✕',()=>{void window.kkSon?.('close');ov.remove()},'entry-lang-x');x.setAttribute('aria-label',L('Fermer','Datugu','Close'));
+ const word=mk('p','', 'entry-lang-word');word.setAttribute('role','status');
+ box.append(x,mk('strong',L('Langue','Kan','Language'),'entry-lang-title'));
+ for(const [code,c,label,hello] of [['fr','Fr','Français','Bienvenue'],['bm','Bm','Bamanankan','Aw bisimila'],['en','En','English','Welcome']]){
+  const b=btn('',()=>{pref=preferences({...pref,lang:code,mode:'vocal'});modeConfigured=true;write(key+'-mode-v7',pref);write('kk-lang',code);document.documentElement.lang=code;try{refreshPreferences()}catch{}
+    word.textContent=hello;
+    try{if(code==='bm'){void window.kkPlay?.('T125-notification-douce.mp3',1)}else if(window.speechSynthesis&&window.SpeechSynthesisUtterance){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hello);u.lang=code==='en'?'en-US':'fr-FR';speechSynthesis.speak(u)}}catch{}
+    setTimeout(()=>{ov.remove();choose()},1100)},code===pref.lang?'primary':'');
+  b.append(mk('b',c,'entry-lang-c'),mk('span',label));b.setAttribute('aria-pressed',String(code===pref.lang));box.append(b);
+ }
+ box.append(word);ov.append(box);ov.addEventListener('click',e=>{if(e.target===ov)ov.remove()});document.body.append(ov);void window.kkSon?.('open');
+
 }
 /* ---- autorisation du micro à l'entrée ---- */
 function micStep(r){
