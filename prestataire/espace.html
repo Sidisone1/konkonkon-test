@@ -191,6 +191,76 @@ html.presta #rlist .rtop{background:transparent;color:#0f3d2e}
 .pdispo input:focus-visible{outline:3px solid #f39a1e;outline-offset:2px}
 .pnums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pnum{background:#e4efe5;border-radius:16px;padding:12px 14px;border:0;text-align:left;color:#0f3d2e;font:inherit;cursor:pointer}.pnum b{display:block;font-size:26px;font-weight:900}.pnum span{font-size:13px}
+
+/* 21:02 Sam : tout un peu plus petit, aucun chevauchement (vérifié à 360 px de large) */
+html.client header,html.presta header{padding:6px 10px;gap:4px}
+html.client header button,html.presta header button{min-width:36px;height:36px}
+html.client header svg,html.presta header svg{width:24px;height:24px}
+html.client .lang,html.presta .lang{font-size:12px;padding:1px 5px}
+html.client .lang img,html.presta .lang img{width:18px;height:18px}
+.cbrand{gap:8px}.cbrand .ck{width:34px;height:34px;font-size:17px}.cbrand b{font-size:16px}.cbrand small{font-size:11px}
+html.client .ctrl{gap:6px}
+html.client .ctrl .sq{width:44px;height:44px;border-radius:12px;flex:none}
+html.client .ctrl .sq img{width:24px;height:24px}
+html.client .search{border-radius:12px;min-width:0}
+html.client .search input{font-size:15px;padding:8px 10px;min-height:40px;min-width:0}
+html.client .search button{width:40px;height:40px}
+html.client .search button svg{width:20px;height:20px}
+.cgo{min-height:44px;border-radius:22px;font-size:16px}
+.ccard{padding:34px 18px 26px;border-radius:22px}
+.ccard .ctit{font-size:13px}.ccard .cbadge{font-size:12px;padding:3px 9px}
+html.client .sheet h2{font-size:16px}
+html.client #list .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"av name voir" "av chip voir" "av meta voir";column-gap:10px;row-gap:3px;align-items:center;padding:8px 10px}
+html.client #list .row>div:nth-child(2){display:contents}
+html.client #list .row .av{grid-area:av;width:40px;height:40px;border-radius:12px;font-size:13px;align-self:center}
+html.client #list .row b{grid-area:name;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.client #list .row .chip{grid-area:chip;justify-self:start;max-width:100%;margin:0;font-size:12px;padding:2px 8px;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.client #list .row .chip img{width:14px;height:14px;flex:none}
+html.client #list .row .meta{grid-area:meta;margin:0;text-align:left;font-size:12px;display:flex;gap:10px;min-width:0}
+html.client #list .row .voir{grid-area:voir;min-height:32px;padding:0 12px;font-size:13px;border-radius:16px}
+.cnav{left:10px;right:10px;bottom:8px;border-radius:20px;padding:4px}
+.cnav button{min-height:44px;font-size:11px;gap:2px;border-radius:16px}
+.cnav svg{width:20px;height:20px}
+html.client .sheet{margin-bottom:76px}html.presta #rlist{padding-bottom:76px}
+.pnum b{font-size:20px}.pdispo{padding:10px 12px}
+/* écran du rendez-vous : en-tête sur une ligne */
+#rdv .rtop{flex-wrap:nowrap;gap:6px;padding:8px 8px;min-height:58px;box-sizing:border-box}
+#rdv .rtop>div{min-width:0}
+#rdv .rtop b,#rdv .rtop span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rdv .rtop button#rback{width:32px;height:36px;font-size:28px;flex:none}
+#rdv .rtop strong{font-size:14px;white-space:nowrap;flex:none}
+#rdv .rtop .rc{width:34px;height:34px;flex:none}#rdv .rtop .rc img{width:20px;height:20px}
+/* attente de réponse : icônes Bogolan + petite phrase au lieu des longs boutons */
+#rcount .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px}
+#rcount .tiles button{min-height:0;display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:16px;font-size:13px;line-height:1.2;background:var(--card);color:#0f3d2e;border:1px solid var(--line)}
+#rcount .tiles button img{width:34px;height:34px}
+#rcount .tiles button.b1{background:#0f3d2e;color:#fff;border-color:#0f3d2e}#rcount .tiles button.b1 img{filter:brightness(0) invert(1)}
+#rcount .tiles button.b3{color:#8a2a1a}
+#rcount .ringcd{transform:scale(.82)}
+/* 21:03 Sam : radar et fenêtre d'autorisation sans chevauchement */
+.ccard{padding:52px 22px 30px;box-sizing:border-box}
+.ccard .wrap{width:100%!important;max-width:440px;height:auto}
+.ccard .cnsew{font-size:12px}
+.ccard .n{top:32px}.ccard .s{bottom:8px}.ccard .e{right:6px}.ccard .o{left:6px}
+.ccard .ccount{bottom:8px;font-size:12px}
+.enbox{box-sizing:border-box;padding:18px 16px calc(20px + env(safe-area-inset-bottom));gap:10px}
+.enic{gap:22px}
+.enic img{width:36px;height:36px;padding:8px}
+.enic button{font-size:12px}
+#entt{font-size:15px;line-height:1.3;padding:0 6px}
+#enok{font-size:14px;min-height:42px;margin-bottom:4px}
+.enlater{width:34px;height:34px;top:8px;right:8px}
+
+/* 21:04 Sam : après une recherche, le radar se réduit et les prestataires sortent dessous, en petites cartes dans une liste qui défile */
+.ccard .wrap{transition:max-width .35s ease}
+html.client.kk-res .ccard{padding:46px 18px 28px}
+html.client.kk-res .ccard .wrap{max-width:260px}
+html.client.kk-res .sheet .list{max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#1f8f4e #e4efe5}
+html.client.kk-res .sheet .list::-webkit-scrollbar{width:6px}
+html.client.kk-res .sheet .list::-webkit-scrollbar-track{background:#e4efe5;border-radius:3px}
+html.client.kk-res .sheet .list::-webkit-scrollbar-thumb{background:#1f8f4e;border-radius:3px}
+html.client #list .row .meta .nt{color:#c2581a;font-weight:700}
+html.client .sheet h2 .ctri{margin-left:auto;font-size:12px;font-weight:500;color:var(--sub)}
 </style>
 <script>window.KK_APP=(function(){try{return sessionStorage.getItem('kk-app')}catch(e){return null}})();window.KK_HOME=window.KK_APP?'./'+window.KK_APP+'/':'./index.html';if(window.KK_APP==='client'){document.documentElement.classList.add('client');/* 20:42 Sam : cet écran seulement après connexion */try{if(!sessionStorage.getItem('kk-compte')&&!(window.claude&&window.claude.use))location.replace(window.KK_HOME)}catch(e){}}</script>
 <script>/* 20:15 Sam : côté prestataire, pas de radar. */window.KK_PRESTA=(function(){try{var c=JSON.parse(sessionStorage.getItem('kk-compte')||'null');return !!(c&&c.role==='prestataire')}catch(e){return false}})();if(window.KK_PRESTA)document.documentElement.classList.add('presta');</script>
@@ -408,8 +478,8 @@ function clearPins(){wrap.querySelectorAll('.pin').forEach(e=>e.remove())}
 function list(){const L=$('list');$('ct').textContent=tx('found')+' ('+found.length+')';L.replaceChildren();
  if(!found.length){const p=document.createElement('p');p.className='empty';p.textContent=scanning?'…':(targets.length?tx('start'):tx('empty'));L.append(p);return}
  [...found].sort((a,b)=>a.d-b.d).forEach(pr=>{const r=document.createElement('div');r.className='row';r.tabIndex=0;r.setAttribute('role','button');r.onclick=()=>fiche(pr);r.onkeydown=e=>{if(e.key==='Enter')fiche(pr)};const who=pr.u||pr.n;const av=document.createElement('div');av.className='av';av.textContent=who.replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase()+(who.match(/\d+/)||[''])[0].slice(0,3);
-  const mid=document.createElement('div');const n=document.createElement('b');n.textContent=who;const ch=document.createElement('span');ch.className='chip';const im=document.createElement('img');im.src='./assets/'+pr.ic+'.svg';im.alt='';ch.append(im,document.createTextNode(pr.m));mid.append(n,ch);
-  const me=document.createElement('div');me.className='meta';const d1=document.createElement('div');d1.textContent='📍 '+km(pr.d);const d2=document.createElement('div');d2.className=pr.dispo?'ok':'no';d2.textContent=pr.dispo?tx('dispo'):tx('occ');me.append(d1,d2);const vo=document.createElement('button');vo.type='button';vo.className='voir';vo.textContent='Voir';vo.setAttribute('aria-label','Voir '+who);vo.onclick=e=>{e.stopPropagation();fiche(pr)};r.append(av,mid,me,vo);L.append(r)})}
+  const mid=document.createElement('div');const n=document.createElement('b');n.textContent=who;const ch=document.createElement('span');ch.className='chip';const im=document.createElement('img');im.src='./assets/'+pr.ic+'.svg';im.alt='';ch.append(im,document.createTextNode(pr.m+(pr.q?' · '+pr.q:'')));mid.append(n,ch);
+  const me=document.createElement('div');me.className='meta';const d1=document.createElement('div');d1.textContent='📍 '+km(pr.d);const d2=document.createElement('div');d2.className=pr.dispo?'ok':'no';d2.textContent=pr.dispo?tx('dispo'):tx('occ');me.append(d1,d2);if(pr.note){const d0=document.createElement('div');d0.className='nt';d0.textContent='◆ '+String(pr.note).replace('.',',');me.prepend(d0)}const vo=document.createElement('button');vo.type='button';vo.className='voir';vo.textContent='Voir';vo.setAttribute('aria-label','Voir '+who);vo.onclick=e=>{e.stopPropagation();fiche(pr)};r.append(av,mid,me,vo);L.append(r)})}
 function fiche(pr){play(SN['T094-clic-souris.mp3'],1.2);$('fn').textContent=pr.u||pr.n;$('fm').textContent=pr.m;$('fd').textContent=km(pr.d)+(pr.q?' · '+pr.q:'')+' · '+(pr.dispo?tx('dispo'):tx('occ'))+(pr.note?' · note '+pr.note+'/5':'');$('fiche').classList.add('open');
  $('fcontact').hidden=true;$('chat').hidden=true;$('chatlog').replaceChildren();$('callst').textContent='';$('fchoose').hidden=false;
  $('frdv').onclick=()=>{$('fiche').classList.remove('open');openRdv(pr)};
@@ -946,8 +1016,10 @@ window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;
  const nav=document.createElement('nav');nav.className='cnav';nav.setAttribute('aria-label','Navigation');
  const nb=(k,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ic[k];b.append(document.createTextNode(lbl));b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');fn()};return b};
  const home=nb('acc','Accueil',()=>{try{$('rlist').hidden=true}catch(e){}scrollTo({top:0,behavior:'smooth'})});home.setAttribute('aria-current','page');
- nav.append(home,nb('map','Carte',()=>{const ll=typeof myLL==='function'?myLL():null;window.open('https://www.google.com/maps/'+(ll?'@'+ll[0]+','+ll[1]+',15z':'place/Bamako'),'_blank','noopener')}),
-  nb('msg','Messages',()=>menuGo(/mes demandes|rencontres/i)),
+ /* 21:05 Sam : en bas Accueil, Radar, Notifications, Profil ; le Menu reste en haut à droite. */
+ Object.assign(ic,{rad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',not:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',men:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'});
+ nav.append(home,nb('rad','Radar',()=>{try{$('rlist').hidden=true}catch(e){}card.scrollIntoView({behavior:'smooth',block:'start'})}),
+  nb('not','Notifications',()=>{const b=$('bell');if(b)b.click()}),
   nb('pro','Profil',()=>menuGo(/profil/i)));
  function menuGo(re){$('burger').click();setTimeout(()=>{const b=[...document.querySelectorAll('#menu button')].find(x=>re.test(x.textContent));if(b)b.click()},80)}
  document.body.append(nav);
@@ -977,6 +1049,32 @@ window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;
  const it=(k,l,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ic[k];b.append(document.createTextNode(l));b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');fn()};return b};
  const h=it('acc','Accueil',()=>scrollTo({top:0,behavior:'smooth'}));h.setAttribute('aria-current','page');
  nav.append(h,it('dem','Demandes',()=>rows.scrollIntoView({behavior:'smooth',block:'start'})),it('msg','Messages',()=>menuGo(/^\s*messages/i)),it('pro','Profil',()=>menuGo(/profil/i)));document.body.append(nav);
+})();
+</script>
+<script>
+/* 21:02 Sam : écran d'attente avec icônes et petites phrases ; libellés en anglais quand En est choisi. */
+(function(){const $=i=>document.getElementById(i);
+ const T=[['rchat','menu-messages','Écrire','Write'],['rcancel','menu-fermer','Annuler','Cancel'],['rother','menu-radar','Autre prestataire','Other provider'],['rcont','menu-historique','Attendre encore','Keep waiting'],['rclose','menu-deconnexion','Fermer','Close']];
+ const box=id=>{const b=$(id);if(!b)return null;return b};
+ const wrapTiles=(ids)=>{const first=box(ids[0]);if(!first)return;const g=document.createElement('div');g.className='tiles';first.before(g);ids.forEach(i=>{const b=box(i);if(b)g.append(b)})};
+ wrapTiles(['rchat','rcancel']);wrapTiles(['rother','rcont','rclose']);
+ const paintT=()=>{const en=typeof lang!=='undefined'&&lang==='en';T.forEach(([id,ic,fr,enl])=>{const b=$(id);if(!b)return;b.replaceChildren();const im=document.createElement('img');im.src='./assets/'+ic+'.svg';im.alt='';const s=document.createElement('span');s.textContent=en?enl:fr;b.append(im,s);b.setAttribute('aria-label',s.textContent)})};
+ const EN={'Rechercher':'Search','Résultats à proximité':'Nearby results','Radar directionnel':'Directional radar','Rayon de recherche':'Search radius','Accueil':'Home','Carte':'Map','Menu':'Menu','Profil':'Profile','Demandes':'Requests','Voir':'View','Disponible':'Available','Demandes du jour':'Requests today','Solde K-Coins':'K-Coin balance','Nouvelle demande':'New request','Refuser':'Decline','Accepter':'Accept'};
+ const FR={};for(const k in EN)FR[EN[k]]=k;
+ const relabel=()=>{const en=typeof lang!=='undefined'&&lang==='en';const D=en?EN:FR;
+  document.querySelectorAll('.cgo,.ccard .ctit,.crl>span:first-child,.sheet h2>span:first-child,.voir,.cnav button,.pnum span,.dcard button,.dcard .dtit').forEach(el=>{
+   for(const n of el.childNodes){if(n.nodeType===3){const t=n.textContent.trim();if(D[t])n.textContent=n.textContent.replace(t,D[t])}}});
+  const q=$('q');if(q&&window.KK_APP==='client')q.placeholder=en?'I am looking for a provider':'Je cherche un prestataire';paintT()};
+ relabel();const lb=$('lang');if(lb)new MutationObserver(relabel).observe(lb,{childList:true,characterData:true,subtree:true});
+ const L=$('list');if(L)new MutationObserver(()=>{if(typeof lang!=='undefined'&&lang==='en')relabel()}).observe(L,{childList:true});
+})();
+</script>
+<script>
+/* 21:04 Sam : écran après recherche (radar réduit + liste qui défile) */
+(function(){if(window.KK_APP!=='client')return;const ct=document.getElementById('ct');if(!ct)return;
+ const h2=document.querySelector('.sheet h2');if(h2){const s=document.createElement('span');s.className='ctri';s.textContent='Trier : distance';h2.append(s)}
+ const upd=()=>{const n=/\((\d+)\)/.exec(ct.textContent||'');document.documentElement.classList.toggle('kk-res',!!(n&&+n[1]>0));setTimeout(()=>dispatchEvent(new Event('resize')),380)};
+ upd();new MutationObserver(upd).observe(ct,{childList:true,characterData:true,subtree:true});
 })();
 </script>
 </body>
