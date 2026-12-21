@@ -129,7 +129,7 @@ window.kkDb=(function(){
   services:function(){return sql('select id,nom,message_si_vide from public.services order by id')}};
 })();
 </script>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css?v=182">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css?v=183">
 <link rel="stylesheet" href="./carte-rencontre.css?v=166">
 <link rel="stylesheet" href="./gestes-icones.css?v=166">
 <header><div class="topbar"><div class="topbar-start"><button id="navmenu" class="top-icon" aria-label="Menu" aria-haspopup="dialog"><img src="./assets/MAHdkA9AYKY.webp" alt=""></button><button type="button" id="languageBadge" class="top-icon language-badge" aria-label="Changer de langue : Français" aria-haspopup="dialog">FR</button></div><button type="button" id="flow" class="wordmark" aria-label="Accueil KonKonKon"><strong>Kon<span>Kon</span>Kon</strong><small>DES OPPORTUNITÉS PLUS PROCHES</small></button><nav aria-label="Commandes rapides"><button id="notifications" class="top-icon" aria-label="Notifications"><img src="./assets/MAHdkO7t6EA.webp" alt=""></button><button id="theme" class="top-icon" aria-pressed="false" aria-label="Mode nuit"><img src="./assets/MAHdkCiS_m4.webp" alt=""></button></nav></div></header>
@@ -161,4 +161,4 @@ function walk(root){if(busy)return;busy=true;try{var w=document.createTreeWalker
 var mo=new MutationObserver(function(ms){if(busy)return;if(ms.some(function(m){return m.type==='attributes'&&m.target===document.documentElement})){walk(document.body);return}if(!on())return;ms.forEach(function(m){if(m.type==='childList')m.addedNodes.forEach(function(x){if(x.nodeType===1||x.nodeType===3)walk(x.nodeType===3?x.parentNode||document.body:x)});else if(m.type==='characterData'&&m.target.parentNode)walk(m.target.parentNode)})});
 function start(){mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});mo.observe(document.body,{childList:true,subtree:true,characterData:true});walk(document.body)}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);window.kkBm={tr:tr,walk:walk};})();
-</script><script type="module" src="./app.mjs?v=192"></script></html>
+</script><script type="module" src="./app.mjs?v=193"></script></html>

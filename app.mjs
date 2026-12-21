@@ -469,6 +469,8 @@ function start(){
  const indicators=Array.from({length:3},()=>mk('i'));knocks.append(...indicators);vista.append(knocks);
  const status=mk('p',null,'kk-visually-hidden');status.setAttribute('aria-live','polite');
  const play=src=>{
+  /* 20:35 Sam : plus de bruit de porte à l'entrée (FP007 réservé à la notification et à la trouvaille). */
+  return Promise.resolve();
   if(muted)return Promise.resolve();
   if(window.kkPlay&&src==='V01.mp3'){return window.kkPlay('V01.mp3',Math.max(volume,.8)).then(d=>new Promise(r=>setTimeout(r,Math.min(1350,(d||.9)*1000))))}
   const sound=new Audio('./assets/'+src);sound.volume=volume;
@@ -477,6 +479,7 @@ function start(){
  const cachedKnocks=KNOCKS.map(file=>{const x=new Audio('./assets/porte/'+file);x.preload='auto';return x;});
  const hitSequence=createKnockSequence({
   play:file=>{
+   return;/* 20:35 : coups de porte muets */
    if(muted){info(L('Le son est coupé : active-le dans Paramètres.',null,'Sound is off: turn it on in Settings.'));return}
    if(window.kkPlay){void window.kkPlay(file,Math.max(volume,.9));return}const sound=cachedKnocks[KNOCKS.indexOf(file)];sound.volume=volume;sound.play().catch(()=>{});
   },
@@ -568,7 +571,15 @@ function choose(){
   const b=btn('',()=>r==='prestataire'?auth(r):micStep(r),'role-tile');
   b.append(photo(id),mk('strong',L(label,r==='demandeur'?'Ɲinikɛla':'Baarakɛla')),mk('span',L(subtitle,r==='demandeur'?'N bɛ baara ɲini.':'N bɛ baara kɛ.')));row.append(b);
  }
-  m.append(row);
+  /* 20:34 Sam : dans chaque appli, plus de carte de rôle : une phrase qui dit où l'on est. */
+  if(window.KK_APP==='client'||window.KK_APP==='prestataire'){const cl=window.KK_APP==='client',r=cl?'demandeur':'prestataire';
+   const box=mk('div',null,'app-intro');
+   {const h=m.querySelector('h1');if(h)h.textContent=cl?L('Appli demandeur',null,'Requester app'):L('Appli prestataire',null,'Provider app');}
+   box.append(mk('p',cl?L('Vous êtes sur l’appli demandeur.','I bɛ ɲinikɛlaw ka appli kan.','You are on the requester app.'):L('Vous êtes sur l’appli prestataire.','I bɛ baarakɛlaw ka appli kan.','You are on the provider app.'),'app-intro-where'));
+   if(cl)box.append(mk('h2',L('Quel service recherchez-vous ?','Baara jumɛn bɛ i mago la ?','Which service are you looking for?'),'app-intro-ask'));
+   box.append(btn(cl?L('Commencer','Daminɛ','Start'):L('Se connecter','Don','Sign in'),()=>cl?micStep(r):auth(r),'primary account-btn app-intro-go'));
+   m.append(box);
+  } else m.append(row);
  /* 20:05 Sam : une seule icône de langue (Bogolan) ; les choix Fr / Bm / En s'affichent seulement quand on la touche. */
  {const code={fr:'Fr',en:'En',bm:'Bm'}[pref.lang]||'Fr';
   const ic=btn('',()=>openLangPop(),'entry-lang-btn');ic.setAttribute('aria-label',L('Changer de langue','Kan yɛlɛma','Change language'));ic.setAttribute('aria-haspopup','dialog');
