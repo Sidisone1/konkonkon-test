@@ -1,0 +1,2 @@
+RobotsMali QuartzNet : https://huggingface.co/RobotsMali/stt-bm-quartznet15x5-v1 (CC BY 4.0). Adaptation W8 ONNX, 15 décembre 2026.
+ONNX Runtime Web : Copyright Microsoft Corporation. MIT : https://github.com/microsoft/onnxruntime/blob/v1.22.0/LICENSE

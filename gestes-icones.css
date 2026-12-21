@@ -1,0 +1,78 @@
+/* Gesture feedback is independent of audio and leaves layout/transform unchanged. */
+[data-kk-geste="clic"] { --kk-geste-ring: #b65a18; --kk-geste-width: 2px; --kk-geste-offset: 1px; }
+[data-kk-geste="double"] { --kk-geste-ring: #286d52; --kk-geste-width: 3px; --kk-geste-offset: 2px; }
+[data-kk-geste="triple"] { --kk-geste-ring: #93520e; --kk-geste-width: 4px; --kk-geste-offset: 3px; }
+[data-kk-geste="maintien"] { --kk-geste-ring: #307254; --kk-geste-width: 3px; --kk-geste-offset: 4px; }
+
+[data-kk-geste]:not(:focus-visible) {
+  outline: var(--kk-geste-width) solid var(--kk-geste-ring);
+  outline-offset: var(--kk-geste-offset);
+}
+[data-kk-geste="maintien"]:not(:focus-visible) { outline-style: dashed; }
+
+/* Keep the site's existing keyboard focus outline visible. */
+[data-kk-geste]:focus-visible {
+  box-shadow: inset 0 0 0 var(--kk-geste-width) var(--kk-geste-ring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-kk-geste]:not(:focus-visible) { animation: kk-geste-contour 220ms ease-out; }
+  @keyframes kk-geste-contour { from { outline-offset: 0; } to { outline-offset: var(--kk-geste-offset); } }
+}
+@media (forced-colors: active) {
+  [data-kk-geste]:not(:focus-visible) { outline-color: Highlight; }
+}
+[data-theme=nuit] [data-kk-geste="clic"] { --kk-geste-ring: #ffbc75; }
+[data-theme=nuit] [data-kk-geste="double"] { --kk-geste-ring: #8fdfad; }
+[data-theme=nuit] [data-kk-geste="triple"] { --kk-geste-ring: #ffd68e; }
+[data-theme=nuit] [data-kk-geste="maintien"] { --kk-geste-ring: #a7e5c2; }
+
+/* Bogolan Interaction Engine · animations sur propriétés indépendantes du placement. */
+:root{--bogolan-halo:#bf7d30;--bogolan-light:#fff5d7;--bogolan-shadow:#17392c26}
+[data-theme=nuit]{--bogolan-halo:#e6a650;--bogolan-light:#fff2d1;--bogolan-shadow:#0008}
+:where(button,a[href],summary,[role="button"],[role="tab"]):not(.entry-door *,[data-bogolan-native]){
+ transition:scale .16s ease,box-shadow .16s ease,outline-offset .16s ease;
+}
+@media (hover:hover) and (pointer:fine){
+ [data-bogolan-motion="on"] :where(button,a[href],summary,[role="button"],[role="tab"]):not(:disabled,.entry-door *,[data-bogolan-native]):hover{
+  scale:1.035;box-shadow:0 3px 8px var(--bogolan-shadow),0 0 0 1px var(--bogolan-halo);
+ }
+}
+[data-bogolan-motion="on"] [data-kk-geste="clic"]:not(:focus-visible){animation:bogolan-rebond 350ms ease-out}
+[data-bogolan-motion="on"] [data-kk-geste="double"]:not(:focus-visible){animation:bogolan-pulsation 200ms ease-out 2}
+[data-bogolan-motion="on"] [data-kk-geste="triple"]:not(:focus-visible){animation:bogolan-pulsation 140ms ease-out 3}
+[data-bogolan-motion="on"] [data-kk-geste="maintien"]:not(:focus-visible){animation:bogolan-maintien 340ms ease-out}
+[data-bogolan-motion="on"] [data-bogolan-pressed]:not(.entry-door *){scale:.98}
+[data-bogolan-motion="on"] [data-bogolan-ripple]{
+ background-image:radial-gradient(circle at var(--bogolan-x,50%) var(--bogolan-y,50%),transparent 0 30%,color-mix(in srgb,var(--bogolan-halo) 30%,transparent) 31% 47%,transparent 49%);
+ background-position:center;background-repeat:no-repeat;animation:bogolan-ondulation 360ms ease-out both;
+}
+[data-bogolan-motion="on"] [data-bogolan-ripple][data-kk-geste="clic"]:not(:focus-visible){animation:bogolan-rebond 350ms ease-out,bogolan-ondulation 360ms ease-out both}
+@keyframes bogolan-rebond{0%{scale:.96}47%{scale:1.065}100%{scale:1}}
+@keyframes bogolan-pulsation{0%,100%{outline-offset:1px}57%{outline-offset:5px}}
+@keyframes bogolan-maintien{from{outline-offset:0}to{outline-offset:4px}}
+@keyframes bogolan-ondulation{from{background-size:6% 6%}to{background-size:175% 175%}}
+.provider-nav [aria-current="page"],.bogolan-tabs [aria-selected="true"]{
+ border-bottom:3px solid var(--bogolan-halo);font-weight:750;
+}
+[data-bogolan-motion="on"] :is(.provider-nav [aria-current="page"],.bogolan-tabs [aria-selected="true"]){
+ animation:bogolan-tab-in .23s ease-out;
+}
+@keyframes bogolan-tab-in{from{border-bottom-color:transparent}to{border-bottom-color:var(--bogolan-halo)}}
+[data-bogolan-motion="on"] #mount>.card:not(.entry-door,.radar-screen){
+ animation:bogolan-page-in .22s ease-out;
+}
+@keyframes bogolan-page-in{from{opacity:.78;translate:0 4px}to{opacity:1;translate:0 0}}
+[data-bogolan-motion="off"] :is(#mount .radar-area,[data-kk-geste],.bogolan-demo button){animation:none;transition:none}
+@media (prefers-reduced-motion:reduce){
+ #mount>.card,[data-kk-geste],.bogolan-tabs button{animation:none!important;transition:none!important}
+}
+.bogolan-settings{display:grid;gap:.55rem;margin:.65rem 0}
+.bogolan-settings label{display:flex;gap:.5rem;align-items:center;min-height:44px}
+.bogolan-settings input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--brand)}
+.bogolan-demo-controls,.bogolan-demo-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.55rem 0}
+.bogolan-demo-icon{display:inline-flex;align-items:center;gap:.4rem}
+.bogolan-demo-icon img{height:1.7rem;width:1.7rem}
+.bogolan-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.bogolan-effects-list{columns:2 13rem;padding-inline-start:1.4rem}
+.bogolan-effects-list li{break-inside:avoid;margin-bottom:.22rem}

@@ -1,0 +1,53 @@
+{
+  "audioCommit": "3509f801075fc6bb2575bc29d51f917f9c9ba8a6",
+  "interfaceCommit": "4e08957099aca6c114bb2b97c45fe135843d5d23",
+  "balayage": {
+    "id": "R016",
+    "name": "Turbine douce",
+    "status": "son de recette provisoire, pas le son officiel"
+  },
+  "originals": [
+    {
+      "file": "R016-turbine-douce.mp3",
+      "path": "audio/radars-generaux/mp3/R016-turbine-douce.mp3",
+      "sha256": "26e4e8e057b73ad7681f23ddb9e171d3154926ed0b7f2aeb9871e59a3c07ffa9",
+      "seconds": 8.136,
+      "gitBlob": "b8e018b9272c09ad6c6a4eb88770d81bbc8cec5e"
+    },
+    {
+      "file": "T007-tuyau-metallique.mp3",
+      "path": "audio/signatures-personnelles/categories/plombier/mp3/T007-tuyau-metallique.mp3",
+      "sha256": "b7ed356eeed848d8faef2d3131bf32b930b1bdfdb46f23748a99d76d54ddc199",
+      "seconds": 0.744,
+      "gitBlob": "ba4cf85ae2ffae9dd8c44937130bd2a8a8672ea9"
+    },
+    {
+      "file": "T008-cle-sur-raccord.mp3",
+      "path": "audio/signatures-personnelles/categories/plombier/mp3/T008-cle-sur-raccord.mp3",
+      "sha256": "c7d18e8b49833ccfce02694388ba26d661db7c760966a35456043a20d94405d7",
+      "seconds": 0.744,
+      "gitBlob": "a2d26ef6aca302abd2b1b85d2a03ef195565419f"
+    },
+    {
+      "file": "T009-gouttes-deau.mp3",
+      "path": "audio/signatures-personnelles/categories/plombier/mp3/T009-gouttes-deau.mp3",
+      "sha256": "3b094af1086ca9a894270dbd32e2af295c7d70b7db42742447137d344f35cf8c",
+      "seconds": 0.744,
+      "gitBlob": "cce095cf6273bb71fc2572cb5a7b2a1e380c4917"
+    },
+    {
+      "file": "T012-interrupteur.mp3",
+      "path": "audio/signatures-personnelles/categories/electricien/mp3/T012-interrupteur.mp3",
+      "sha256": "f24fe5d12a7e044d01a9a68bc514eac75e929ebe630c87aa69d194e488a2809b",
+      "seconds": 0.744,
+      "gitBlob": "d276de670d5c72f68a02f1cd916b14e9eccfccb6"
+    },
+    {
+      "file": "T063-colis-pose.mp3",
+      "path": "audio/signatures-personnelles/categories/livreur-et-transport/mp3/T063-colis-pose.mp3",
+      "sha256": "66d9ef02c8f23f5aefb3f664ba171d03d2fd171b1d124a7d15b7ab16749d0537",
+      "seconds": 0.744,
+      "gitBlob": "f221eb9a65365460c9c00128c2ac9fc5b78f9e34"
+    }
+  ]
+}
