@@ -511,3 +511,8 @@ html[data-entry=welcome] main{min-height:100svh;display:grid;align-items:center}
 .app-intro-where{margin:0;font-size:clamp(1.05rem,4.2vw,1.35rem);font-weight:800;color:#0f3d2e}
 .app-intro-ask{margin:0;font-size:clamp(1.45rem,6.4vw,2.1rem);font-weight:900;color:#0f3d2e;line-height:1.15}
 .app-intro-go{min-width:220px}
+
+/* 21:30 Sam : entrée A — porte de Tombouctou dans un mur en banco */
+.door-vista{background:#c98a4b repeating-linear-gradient(0deg,transparent 0 11px,#b37638 11px 12px)!important;border:6px solid #5a3a1c!important;border-radius:10px 10px 6px 6px!important;box-shadow:0 14px 30px #0006}
+.door-leaf{background:#3b2412}
+@media (prefers-reduced-motion:no-preference){.door-leaf{transition:transform 650ms cubic-bezier(.2,.7,.3,1)!important}}
