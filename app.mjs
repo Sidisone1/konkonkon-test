@@ -604,6 +604,8 @@ function openLangPop(){
 }
 /* ---- autorisation du micro à l'entrée ---- */
 function micStep(r){
+ /* 21:29 Sam : plus de page « Autoriser le micro » à l'entrée ; l'autorisation Position + Micro se fait sur l'écran radar. */
+ return auth(r);
  let st0=null;try{st0=sessionStorage.getItem('kk-mic')}catch{}
  if(st0)return auth(r);
  const m=show(L('Autoriser le micro',null,'Allow the microphone'),L('Dans KonKonKon, tu peux chercher juste en parlant : dis par exemple « un plombier » et l’application trouve le métier.',null,'In KonKonKon you can search just by speaking: say for example “a plumber”.'));
