@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr" data-entry="door"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103b30"><title>KonKonKon V3 Simple</title><meta name="claude:search" content="Prototype interactif d’une application mobile de mise en relation entre clients et prestataires de services. On frappe trois fois à une porte, on choisit son rôle, on lance un radar sonore qui fait apparaître des prestataires fictifs, puis on ouvre une fiche et une conversation. Interface sombre ou claire avec icônes au style bogolan, menu, langues et mode vocal."><script>
+<!doctype html><html lang="fr" data-entry="door"><meta charset="utf-8"><script src="sons-autorises.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103b30"><title>KonKonKon V3 Simple</title><meta name="claude:search" content="Prototype interactif d’une application mobile de mise en relation entre clients et prestataires de services. On frappe trois fois à une porte, on choisit son rôle, on lance un radar sonore qui fait apparaître des prestataires fictifs, puis on ouvre une fiche et une conversation. Interface sombre ou claire avec icônes au style bogolan, menu, langues et mode vocal."><script>
 /* Aperçu claude.ai : le cadre refuse le micro du navigateur. La dictée passe par la capacité « dictation » de Claude ; l'enregistrement audio brut reste indisponible ici. */
 (function(){
  var D=null;
@@ -45,9 +45,9 @@
  function unlock(){var c=ctx();if(!c)return;try{var o=c.createBuffer(1,1,22050),n=c.createBufferSource();n.buffer=o;n.connect(c.destination);n.start(0)}catch(e){}decodeAll()}
  ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(t){addEventListener(t,unlock,{capture:true,passive:true})});
  function warn(){if(warned)return;warned=true;try{var d=document.createElement('p');d.setAttribute('role','status');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#0f3d2e;color:#fff;padding:10px 12px;border-radius:12px;font:15px system-ui;text-align:center';d.textContent='Cette vue bloque le son. Ouvre le lien dans Chrome pour entendre la porte.';document.body.appendChild(d);setTimeout(function(){d.remove()},7000)}catch(e){}}
- window.kkPlay=function(name,vol){log.push(name);vol=vol==null?1:vol;var c=ctx();
+ window.kkPlay=function(name,vol){log.push(name);if(!(window.KK_SON_OK?KK_SON_OK(name):/^FP007\.mp3$|R003/.test(name)))return Promise.resolve(0);vol=vol==null?1:vol;var c=ctx();
   if(c&&c.state==='running'&&B[name]){try{var n=c.createBufferSource(),g=c.createGain();n.buffer=B[name];g.gain.value=vol;n.connect(g).connect(c.destination);n.start();return Promise.resolve(B[name].duration)}catch(e){}}
-  var a=A[name];if(!a)return Promise.resolve(0);
+  var a=A[name];if(!a)return Promise.resolve(0);a.__kkok=1;
   try{a.pause();a.currentTime=0;a.volume=Math.min(1,vol);var p=a.play();return p&&p.then?p.then(function(){return a.duration||.9}).catch(function(){warn();return 0}):Promise.resolve(.9)}catch(e){warn();return Promise.resolve(0)}};
 })();
 </script><script>
@@ -161,4 +161,4 @@ function walk(root){if(busy)return;busy=true;try{var w=document.createTreeWalker
 var mo=new MutationObserver(function(ms){if(busy)return;if(ms.some(function(m){return m.type==='attributes'&&m.target===document.documentElement})){walk(document.body);return}if(!on())return;ms.forEach(function(m){if(m.type==='childList')m.addedNodes.forEach(function(x){if(x.nodeType===1||x.nodeType===3)walk(x.nodeType===3?x.parentNode||document.body:x)});else if(m.type==='characterData'&&m.target.parentNode)walk(m.target.parentNode)})});
 function start(){mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});mo.observe(document.body,{childList:true,subtree:true,characterData:true});walk(document.body)}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);window.kkBm={tr:tr,walk:walk};})();
-</script><script type="module" src="./app.mjs?v=193"></script></html>
+</script><script type="module" src="./app.mjs?v=194"></script></html>

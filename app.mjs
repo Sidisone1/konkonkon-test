@@ -21,7 +21,7 @@ import {spokenSearch,spokenProfession,matchNeed,needLabels,transcribeSearchClip,
 import {createKnockSequence,KNOCKS,DOOR_GREETING,finishDoorEntry} from './porte-rythme.mjs?v=154';
 import {radarPoint,radarRings,gpsSubscription} from './geometrie-radar.mjs';
 import {preferences,command,endpoint,bindMicroGesture} from './parcours-vocal.mjs';
-import {SWEEP,SIGNATURES,sweepPlan,radarAudio} from './radar-sonore.mjs?v=169';
+import {SWEEP,SIGNATURES,sweepPlan,radarAudio} from './radar-sonore.mjs?v=170';
 import {créerSon} from './retours-sonores.mjs';
 import {bogolanPreferences,installBogolanInteractionEngine} from './bogolan-interaction-engine.mjs?v=155';
 import {createExchange} from './echange-invitation.mjs?v=166';
@@ -594,8 +594,8 @@ function openLangPop(){
  box.append(x,mk('strong',L('Langue','Kan','Language'),'entry-lang-title'));
  for(const [code,c,label,hello] of [['fr','Fr','Français','Bienvenue'],['bm','Bm','Bamanankan','Aw bisimila'],['en','En','English','Welcome']]){
   const b=btn('',()=>{pref=preferences({...pref,lang:code,mode:'vocal'});modeConfigured=true;write(key+'-mode-v7',pref);write('kk-lang',code);document.documentElement.lang=code;try{refreshPreferences()}catch{}
-    word.textContent=hello;
-    try{if(code==='bm'){void window.kkPlay?.('T125-notification-douce.mp3',1)}else if(window.speechSynthesis&&window.SpeechSynthesisUtterance){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hello);u.lang=code==='en'?'en-US':'fr-FR';speechSynthesis.speak(u)}}catch{}
+    word.textContent=hello;box.querySelectorAll('.entry-lang-c').forEach(x=>{const k=x.parentElement;const on=x.textContent===c;k.classList.toggle('primary',on);k.setAttribute('aria-pressed',String(on))});/* 20:53 : la langue touchée devient celle surlignée */
+    try{if(code!=='bm'&&window.speechSynthesis&&window.SpeechSynthesisUtterance){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hello);u.lang=code==='en'?'en-US':'fr-FR';speechSynthesis.speak(u)}}catch{}
     setTimeout(()=>{ov.remove();choose()},1100)},code===pref.lang?'primary':'');
   b.append(mk('b',c,'entry-lang-c'),mk('span',label));b.setAttribute('aria-pressed',String(code===pref.lang));box.append(b);
  }

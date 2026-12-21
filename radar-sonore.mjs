@@ -42,6 +42,7 @@ export function radarAudio({audioHost=globalThis,fetcher=fetch,onEvent=()=>{}}={
   }));
  }
  function source(ref,loop,offset=0){
+  if(!ref||!/^(FP007|R003)$/.test(ref.id))return null;/* 20:48 Sam : seulement radar, trouvaille et notification */
   const b=ref&&clips.get(ref.id);if(!ctx||!b||ctx.state!=='running'||muted||v===0)return null;
   const n=ctx.createBufferSource();n.buffer=b;n.loop=loop;
   const s=ctx.createGain();s.gain.value=loop?.88:.94;n.connect(s);s.connect(gain);

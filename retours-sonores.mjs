@@ -39,6 +39,8 @@ export function créerSon({hôte=globalThis,document:horizon=hôte.document}={})
   function jouer(nom){
     if(!actif||horizon?.hidden||!sons[nom])return false;
     /* 19:48 Sam : un son distinct par action, pris dans la banque du dépôt (plus de petits bips identiques). */
+    /* 20:48 Sam : seulement radar, trouvaille et notification ; tous les autres sons coupés. */
+    if(nom!=='trouvé')return false;
     const fichier=FICHIERS[nom];
     if(fichier){
       try{

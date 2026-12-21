@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script src="sons-autorises.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KonKonKon · Radar d’abord</title>
@@ -172,6 +173,21 @@ html:not(.client) .voir{display:none}
 .cnav{position:fixed;left:12px;right:12px;bottom:10px;z-index:15;max-width:496px;margin:0 auto;background:#0f3d2e;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 8px 24px #0f3d2e44}
 .cnav button{min-height:56px;border:0;border-radius:20px;background:transparent;color:#fff;font-size:12px;font-weight:700;display:grid;justify-items:center;align-content:center;gap:3px;cursor:pointer}
 .cnav button[aria-current="page"]{background:#ffffff1f;color:#f39a1e}.cnav svg{width:24px;height:24px}
+
+/* 20:47 Sam : appli prestataire, proposition A (même style que l'écran demandeur, sans radar) */
+html.presta .logo,html.presta #theme{display:none!important}
+html.presta #burger{order:9}
+html.presta #rlist{margin:0 auto;max-width:520px;padding-bottom:96px}
+html.presta #rlist .rtop{background:transparent;color:#0f3d2e}
+.pstats{display:grid;gap:10px;margin:0 8px 12px}
+.pdispo{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:800}
+.pdispo span{flex:1}.pdispo small{display:block;font-weight:600;font-size:12px;opacity:.75}
+.pdispo input{appearance:none;width:56px;height:32px;border-radius:16px;background:#c9d3cc;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.pdispo input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.pdispo input:checked{background:#1f8f4e}.pdispo input:checked::after{left:27px}
+.pdispo input:focus-visible{outline:3px solid #f39a1e;outline-offset:2px}
+.pnums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pnum{background:#e4efe5;border-radius:16px;padding:12px 14px;border:0;text-align:left;color:#0f3d2e;font:inherit;cursor:pointer}.pnum b{display:block;font-size:26px;font-weight:900}.pnum span{font-size:13px}
 </style>
 <script>window.KK_APP=(function(){try{return sessionStorage.getItem('kk-app')}catch(e){return null}})();window.KK_HOME=window.KK_APP?'./'+window.KK_APP+'/':'./index.html';if(window.KK_APP==='client'){document.documentElement.classList.add('client');/* 20:42 Sam : cet écran seulement après connexion */try{if(!sessionStorage.getItem('kk-compte')&&!(window.claude&&window.claude.use))location.replace(window.KK_HOME)}catch(e){}}</script>
 <script>/* 20:15 Sam : côté prestataire, pas de radar. */window.KK_PRESTA=(function(){try{var c=JSON.parse(sessionStorage.getItem('kk-compte')||'null');return !!(c&&c.role==='prestataire')}catch(e){return false}})();if(window.KK_PRESTA)document.documentElement.classList.add('presta');</script>
@@ -334,7 +350,7 @@ let VOX=null,SAY=false,VRES=0;
 /* File unique : un son ou une phrase attend que l'assistant ait fini de parler. */
 const waitVoice=(max=15000)=>new Promise(r=>{const t0=Date.now();const k=()=>{if(!voiceBusy()||Date.now()-t0>max)r();else setTimeout(k,120)};k()});
 let SND=0;const waitFree=()=>new Promise(r=>{const t0=Date.now();const k=()=>{if((!voiceBusy()&&SND<=0)||Date.now()-t0>15000)r();else setTimeout(k,90)};k()});
-const play=async(f,g=1,vx)=>{if(vx){while(voiceBusy()||SND>0)await waitFree();VRES++}else{while(voiceBusy())await waitVoice();SND++}let b,c,dur=0;try{c=ctx();b=await load(f);if(!vx)while(voiceBusy())await waitVoice()}finally{if(vx)VRES--;else{dur=b&&b.duration||0;setTimeout(()=>{SND--},dur*1000+60)}}if(!c||!b)return 0;const s=c.createBufferSource(),v=c.createGain();s.buffer=b;v.gain.value=g;s.connect(v).connect(dest());s.start();if(vx){if(c.state!=='running')return 0;VOX=s;s.onended=()=>{if(VOX===s)VOX=null};setTimeout(()=>{if(VOX===s)VOX=null},b.duration*1000+400)}return b.duration};
+const play=async(f,g=1,vx)=>{if(!vx&&!/^(FP007\.mp3|bam\/)/.test(String(f)))return 0;/* 20:48 Sam : seulement radar, trouvaille, notification */if(vx){while(voiceBusy()||SND>0)await waitFree();VRES++}else{while(voiceBusy())await waitVoice();SND++}let b,c,dur=0;try{c=ctx();b=await load(f);if(!vx)while(voiceBusy())await waitVoice()}finally{if(vx)VRES--;else{dur=b&&b.duration||0;setTimeout(()=>{SND--},dur*1000+60)}}if(!c||!b)return 0;const s=c.createBufferSource(),v=c.createGain();s.buffer=b;v.gain.value=g;s.connect(v).connect(dest());s.start();if(vx){if(c.state!=='running')return 0;VOX=s;s.onended=()=>{if(VOX===s)VOX=null};setTimeout(()=>{if(VOX===s)VOX=null},b.duration*1000+400)}return b.duration};
 const startBed=async()=>{const c=ctx(),b=await load(SONAR);if(!c||!b||!scanning)return;stopBed();bed=c.createBufferSource();bed.buffer=b;bed.loop=true;bedG=c.createGain();bedG.gain.value=rvol/100*1.5;bed.connect(bedG).connect(dest());bed.start()};
 const stopBed=()=>{try{bed&&bed.stop()}catch(e){}bed=null};
 let q=[],busy=false;
@@ -738,9 +754,9 @@ let LTIMER=0,SEEN=new Set();try{JSON.parse(sessionStorage.getItem('kk-seen')||'[
 async function loadDelais(ids){ids=[...new Set(ids.filter(Boolean).map(Number))];if(!ids.length||!window.kkDb)return;try{const r=await kkDb.sql('select compte_id,delai_min from public.prestataires where compte_id in ('+ids.join(',')+')');window.KK_DELAIS=window.KK_DELAIS||{};r.forEach(x=>{if(x.delai_min!=null)KK_DELAIS[x.compte_id]=+x.delai_min})}catch(e){}}
 async function fetchList(){const m=me();const rows=await kkDb.sql("select r.id,r.demandeur_id,r.prestataire_id,cd.nom_utilisateur dn,cp.nom_utilisateur pn,p.metier,p.quartier,po.latitude,po.longitude,extract(epoch from now()-r.created_at)::int age,exists(select 1 from public.messages_vocaux mv where mv.rencontre_id=r.id and mv.auteur_id=r.prestataire_id and mv.texte like '✅%') acc from public.rencontres r join public.comptes cd on cd.id=r.demandeur_id join public.comptes cp on cp.id=r.prestataire_id left join public.prestataires p on p.compte_id=r.prestataire_id left join public.positions po on po.compte_id=(case when r.demandeur_id="+(+m.id|0)+" then r.prestataire_id else r.demandeur_id end) where r.statut='ouverte' and (r.demandeur_id="+(+m.id|0)+" or r.prestataire_id="+(+m.id|0)+") order by r.created_at desc limit 30");
  await loadDelais(rows.map(r=>r.prestataire_id));return rows}
-async function openList(){$('rlist').hidden=false;if(window.KK_PRESTA&&$('rltitle'))$('rltitle').textContent='Demandes reçues';$('newreq').hidden=true;const L2=$('rlrows');L2.replaceChildren();const m=me();const p0=document.createElement('p');p0.className='empty';L2.append(p0);
+async function openList(){$('rlist').hidden=false;if($('pnew'))$('pnew').replaceChildren();if(window.KK_PRESTA&&$('rltitle'))$('rltitle').textContent='Demandes reçues';$('newreq').hidden=true;const L2=$('rlrows');L2.replaceChildren();const m=me();const p0=document.createElement('p');p0.className='empty';L2.append(p0);
  if(!m||!window.kkDb){p0.textContent='Connecte-toi avec un compte de la base (presta… ou Sidi…) pour voir tes rencontres.';return}p0.textContent='Chargement…';
- try{const rows=await fetchList();L2.replaceChildren();if(!rows.length){p0.textContent=m.role==='prestataire'?'Aucune demande pour le moment. Les nouvelles arrivent ici toutes seules.':'Aucune rencontre ouverte pour le moment.';L2.append(p0)}
+ try{const rows=await fetchList();window.KK_ROWS=rows;try{document.dispatchEvent(new Event('kk:rows'))}catch(e){};L2.replaceChildren();if(!rows.length){p0.textContent=m.role==='prestataire'?'Aucune demande pour le moment. Les nouvelles arrivent ici toutes seules.':'Aucune rencontre ouverte pour le moment.';L2.append(p0)}
   rows.forEach(r=>{SEEN.add(r.id);const iAmD=r.demandeur_id==m.id;const on=iAmD?r.pn:r.dn;const b=document.createElement('div');b.className='row';b.tabIndex=0;b.setAttribute('role','button');const t=document.createElement('b');t.textContent=on||'—';const s2=document.createElement('span');s2.className='chip';s2.textContent=iAmD?(r.metier||'Prestataire'):'Demandeur · '+(r.metier||'');b.append(t,s2);
    const dl=delaiOf(+r.prestataire_id),left=dl*60-(+r.age||0);if(!r.acc){const w=document.createElement('span');w.className='chip wait';w.textContent=iAmD?'en attente':(left>0?'à accepter · '+mmss(left):'délai dépassé');b.append(w)}else{const w=document.createElement('span');w.className='chip';w.textContent='✅ acceptée';b.append(w)}
    const ouvrir=()=>{$('rlist').hidden=true;clearInterval(LTIMER);return openRdv({u:on,m:iAmD?r.metier:'Demandeur',q:iAmD?r.quartier:null,lat:r.latitude!=null?+r.latitude:BKO[0],lon:r.longitude!=null?+r.longitude:BKO[1]},{id:r.id,oid:iAmD?r.prestataire_id:r.demandeur_id,age:r.age,acc:!!r.acc,iAmD},iAmD?'demande':'chat')};
@@ -752,19 +768,19 @@ async function openList(){$('rlist').hidden=false;if(window.KK_PRESTA&&$('rltitl
     const faire=id=>async e=>{e.stopPropagation();ok.disabled=no.disabled=true;await ouvrir();setTimeout(()=>{const x=$(id);if(x)x.click()},60)};
     ok.onclick=faire('racc');no.onclick=faire('rref');act.append(ok,no);b.append(act);
     /* 20:27 Sam : comme Tchi TELIMAN côté chauffeur : grande carte « Nouvelle demande » avec compte à rebours, infos et Refuser / Accepter. */
-    if(window.KK_PRESTA&&left>0&&!L2.querySelector('.dcard')){const c=document.createElement('section');c.className='dcard';c.setAttribute('aria-label','Nouvelle demande');
+    if(window.KK_PRESTA&&left>0&&!document.querySelector('#rlist .dcard')){const c=document.createElement('section');c.className='dcard';c.setAttribute('aria-label','Nouvelle demande');
      const top=document.createElement('div');top.className='dtop';const h=document.createElement('h2');h.textContent='Nouvelle demande';const cd=document.createElement('div');cd.className='dcount';const cv=document.createElement('b');const cu=document.createElement('span');cu.textContent='pour répondre';cd.append(cv,cu);top.append(h,cd);
      const info=(k,v)=>{const d=document.createElement('div');d.className='dinfo';const s1=document.createElement('span');s1.textContent=k;const s3=document.createElement('b');s3.textContent=v;d.append(s1,s3);return d};
      const bt=document.createElement('div');bt.className='dbtns';const rf=document.createElement('button');rf.type='button';rf.className='drefuse';rf.textContent='Refuser';const ac=document.createElement('button');ac.type='button';ac.className='daccept';ac.textContent='Accepter';
      rf.onclick=e=>{rf.disabled=ac.disabled=true;faire('rref')(e)};ac.onclick=e=>{rf.disabled=ac.disabled=true;faire('racc')(e)};bt.append(rf,ac);
      c.append(top,info('Service',r.metier||'—'),info('Demandeur',on||'—'),info('Reçue',(+r.age||0)<60?'à l’instant':'il y a '+Math.floor((+r.age||0)/60)+' min'),bt);
      const t0=Date.now(),tick=()=>{const l=left-(Date.now()-t0)/1000;cv.textContent=mmss(l);if(l<=0){cv.textContent='0:00';cu.textContent='délai dépassé'}};tick();const iv=setInterval(()=>{if(!c.isConnected)return clearInterval(iv);tick()},1000);
-     L2.prepend(c);try{play('FP007.mp3',1.2)}catch(e){}}}
+     ($('pnew')||L2).prepend(c);try{play('FP007.mp3',1.2)}catch(e){}}}
    L2.append(b)});
   try{sessionStorage.setItem('kk-seen',JSON.stringify([...SEEN]))}catch(e){}}
  catch(e){p0.textContent=e.offline?'Base injoignable ici.':'Lecture impossible.'}
  clearInterval(LTIMER);LTIMER=setInterval(()=>{if($('rlist').hidden){clearInterval(LTIMER);return}watchNew(true)},6000)}
-async function watchNew(refresh){const m=me();if(!m||m.role!=='prestataire'||!window.kkDb)return;try{const rows=await fetchList();const nw=rows.filter(r=>r.prestataire_id==m.id&&!SEEN.has(r.id)&&!r.acc);if(nw.length){nw.forEach(r=>SEEN.add(r.id));try{sessionStorage.setItem('kk-seen',JSON.stringify([...SEEN]))}catch(e){}notif('Nouvelle demande de '+(nw[0].dn||'un demandeur'));if(refresh&&!$('rlist').hidden)openList();else showNew({fname:nw[0].dn,svc:nw[0].metier})}}catch(e){}}
+async function watchNew(refresh){const m=me();if(!m||m.role!=='prestataire'||!window.kkDb)return;try{const rows=await fetchList();window.KK_ROWS=rows;try{document.dispatchEvent(new Event('kk:rows'))}catch(e){};const nw=rows.filter(r=>r.prestataire_id==m.id&&!SEEN.has(r.id)&&!r.acc);if(nw.length){nw.forEach(r=>SEEN.add(r.id));try{sessionStorage.setItem('kk-seen',JSON.stringify([...SEEN]))}catch(e){}notif('Nouvelle demande de '+(nw[0].dn||'un demandeur'));if(refresh&&!$('rlist').hidden)openList();else showNew({fname:nw[0].dn,svc:nw[0].metier})}}catch(e){}}
 $('rlback').onclick=()=>{$('rlist').hidden=true;clearInterval(LTIMER);if(me()&&me().role==='prestataire')location.href=window.KK_HOME};
 if(location.hash==='#rencontres'||window.KK_PRESTA)setTimeout(openList,600);
 setTimeout(async()=>{if(DIRECT()&&me()){const ss=await kkDb.session();if(!ss){try{sessionStorage.removeItem('kk-compte')}catch(e){}st('Ta session a expiré : reconnecte-toi (Menu → Déconnexion, puis Se connecter).')}}listenMe();const m=me();if(m&&m.role==='prestataire')setInterval(()=>{if(!R&&$('rlist').hidden)watchNew(false)},15000)},1200);
@@ -778,7 +794,7 @@ function notif(t){const n=LS.get('notifs',[]);n.unshift({t,h:new Date().toLocale
 function badge(){const k=LS.get('notifs',[]).filter(x=>!x.lu).length;$('bell').dataset.n=k||''}
 function wallet(){let w=LS.get('wallet',null);if(!w){w={solde:20,ops:[{t:'Crédit de bienvenue (test)',k:20,h:new Date().toLocaleDateString('fr-FR')}]};LS.set('wallet',w)}return w}
 function walletOp(t,k){const w=wallet();if(w.solde+k<0)return false;w.solde+=k;w.ops.unshift({t,k,h:new Date().toLocaleDateString('fr-FR')});LS.set('wallet',w);return true}
-const MP=()=>$('mpan');const sfx=k=>{try{if(window.kkPlay)kkPlay(k.replace(/-.*$/,''));else if(SN[k])play(SN[k],1.2)}catch(e){}};
+const MP=()=>$('mpan');const sfx=k=>{return;try{if(window.kkPlay)kkPlay(k.replace(/-.*$/,''));else if(SN[k])play(SN[k],1.2)}catch(e){}};
 function panel(title,build){$('mset').hidden=true;const p=MP();p.hidden=false;p.replaceChildren(el('b',title,'font-size:18px'));build(p);p.append(bt('← Retour au menu',()=>{p.hidden=true;$('mnav').scrollTop=0}));p.scrollIntoView({block:'start'})}
 const closeMenu=()=>$('menu').classList.remove('open');
 const isProv=()=>{const m=me();return !!(m&&m.role==='prestataire')};
@@ -922,13 +938,39 @@ window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;
  const h2=document.querySelector('.sheet h2');const rt=sp('','Résultats à proximité');h2.prepend(rt);$('ct').style.display='none';
  const ic={acc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H5z"/><path d="M10 20v-5h4v5"/></svg>',map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21l3-4M8 10h8"/></svg>',pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'};
  const nav=document.createElement('nav');nav.className='cnav';nav.setAttribute('aria-label','Navigation');
- const nb=(k,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ic[k];b.append(document.createTextNode(lbl));b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');try{play(SN['T094-clic-souris.mp3'],1)}catch(e){}fn()};return b};
+ const nb=(k,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ic[k];b.append(document.createTextNode(lbl));b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');fn()};return b};
  const home=nb('acc','Accueil',()=>{try{$('rlist').hidden=true}catch(e){}scrollTo({top:0,behavior:'smooth'})});home.setAttribute('aria-current','page');
  nav.append(home,nb('map','Carte',()=>{const ll=typeof myLL==='function'?myLL():null;window.open('https://www.google.com/maps/'+(ll?'@'+ll[0]+','+ll[1]+',15z':'place/Bamako'),'_blank','noopener')}),
   nb('msg','Messages',()=>menuGo(/mes demandes|rencontres/i)),
   nb('pro','Profil',()=>menuGo(/profil/i)));
  function menuGo(re){$('burger').click();setTimeout(()=>{const b=[...document.querySelectorAll('#menu button')].find(x=>re.test(x.textContent));if(b)b.click()},80)}
  document.body.append(nav);
+})();
+</script>
+<script>
+/* 20:47 Sam : appli prestataire, proposition A : en-tête « KonKonKon Pro », carte Nouvelle demande, Disponible, demandes du jour, solde, barre du bas. */
+(function(){if(!window.KK_PRESTA)return;const $=i=>document.getElementById(i),hd=document.querySelector('header');
+ const br=document.createElement('div');br.className='cbrand';br.innerHTML='<span class="ck" aria-hidden="true">K</span><div><b><span class="a">Kon</span><span class="o">Kon</span><span class="a">Kon</span> Pro</b><small>Bamako, Mali</small></div>';hd.prepend(br);
+ const bg=$('burger');bg.setAttribute('aria-label','Menu');hd.append(bg);
+ const dv=document.createElement('div');dv.className='cdiv';dv.setAttribute('aria-hidden','true');hd.after(dv);
+ const rows=$('rlrows');const pnew=document.createElement('div');pnew.id='pnew';rows.before(pnew);
+ const st=document.createElement('div');st.className='pstats';
+ const lab=document.createElement('label');lab.className='pdispo';const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('role','switch');
+ let on=true;try{on=localStorage.getItem('kk-dispo')!=='0'}catch(e){}sw.checked=on;const tx=document.createElement('span');
+ const paintD=()=>{tx.replaceChildren(document.createTextNode(sw.checked?'Disponible':'Indisponible'));const sm=document.createElement('small');sm.textContent=sw.checked?'Tu reçois les nouvelles demandes.':'En pause (réglage gardé sur ce téléphone).';tx.append(sm)};paintD();
+ sw.onchange=()=>{try{localStorage.setItem('kk-dispo',sw.checked?'1':'0')}catch(e){}paintD();try{window.kkSb&&window.kkSb().then(c=>c.rpc('regler_disponible',{p_dispo:sw.checked})).catch(()=>{})}catch(e){}/* sans effet tant que la migration 2026-12-21-disponible n'est pas appliquée */};lab.append(tx,sw);
+ const nums=document.createElement('div');nums.className='pnums';
+ const nb=lbl=>{const b=document.createElement('button');b.type='button';b.className='pnum';const v=document.createElement('b');v.textContent='…';const s=document.createElement('span');s.textContent=lbl;b.append(v,s);return [b,v]};
+ const [bJ,vJ]=nb('Demandes du jour'),[bK,vK]=nb('Solde K-Coins');nums.append(bJ,bK);st.append(lab,nums);pnew.after(st);
+ const menuGo=re=>{$('burger').click();setTimeout(()=>{const b=[...document.querySelectorAll('#menu button')].find(x=>re.test(x.textContent));if(b)b.click()},80)};
+ bJ.onclick=()=>rows.scrollIntoView({behavior:'smooth',block:'start'});bK.onclick=()=>menuGo(/portefeuille/i);
+ const upd=()=>{const r=window.KK_ROWS||[];vJ.textContent=String(r.filter(x=>(+x.age||0)<86400).length);try{vK.textContent=(typeof wallet==='function'?wallet().solde:0)+' K'}catch(e){vK.textContent='—'}};
+ document.addEventListener('kk:rows',upd);upd();setInterval(upd,15000);
+ const ic={acc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H5z"/><path d="M10 20v-5h4v5"/></svg>',dem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21l3-4M8 10h8"/></svg>',pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'};
+ const nav=document.createElement('nav');nav.className='cnav';nav.setAttribute('aria-label','Navigation');
+ const it=(k,l,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ic[k];b.append(document.createTextNode(l));b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');fn()};return b};
+ const h=it('acc','Accueil',()=>scrollTo({top:0,behavior:'smooth'}));h.setAttribute('aria-current','page');
+ nav.append(h,it('dem','Demandes',()=>rows.scrollIntoView({behavior:'smooth',block:'start'})),it('msg','Messages',()=>menuGo(/^\s*messages/i)),it('pro','Profil',()=>menuGo(/profil/i)));document.body.append(nav);
 })();
 </script>
 </body>
