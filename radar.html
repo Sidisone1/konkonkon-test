@@ -440,7 +440,7 @@ function askLang(to,heardTxt){const b=$('bmask'),L=LASK[to];$('bmt').textContent
 const heardNow=(t,fromBm)=>{t=(t||'').trim();if(!t||R)return;$('q').value=t;if(!fromBm){const sl=spokenLang(t);if(sl&&sl!==lang){askLang(sl,t);return}}
  const nt=norm(t);if(/(etend|elargi|agrandi|augmente|reduis|reduire|diminue|rayon)/.test(nt)&&!trouveSvc(t)){let r2=rayonDe(t);if(!r2)r2=/(reduis|reduire|diminue)/.test(nt)?Math.max(1,Math.round(ray/2)):Math.min(200,ray*2);ray=r2;$('r').value=ray;$('rl').textContent=tx('ray')+' : '+ray+' km';
   if(lastQ){search(lastQ.replace(/\d{1,3}\s*(km|kilo\S*)/gi,''),false)}else st('Rayon : '+ray+' km. Dis le service que tu cherches.');return}
- const tt=t.replace(/\b(recherche[rz]?|lance|search)\s*[.!]?$/i,'');if(awaitSvc||trouveSvc(tt)){search(tt)}
+ const tt=t.replace(/\b(recherche[rz]?|lance|search)\s*[.!]?$/i,'');if(lang==='bm'){bmConfirm(tt);return}if(awaitSvc||trouveSvc(tt)){search(tt)}
  else st((lang==='en'?'Heard: “':'Entendu : « ')+t+(lang==='en'?'”. Tap Search.':' ». Tape Rechercher.'))};
 window.claude?.use?.('dictation').then(d=>{if(!d)return;D=d;d.onFinal(({text})=>heard(text));d.onPartial(({text})=>speaking(text));d.onState(({state})=>{if(state==='idle'){running=false;again()}})}).catch(()=>{});
 window.claude?.use?.('tts').then(t=>{TTS=t}).catch(()=>{});
@@ -455,7 +455,7 @@ function bmListen(){if(BMS)return;running=true;$('mic').classList.add('listen');
   if(!running||scanning||!cont||lang!=='bm'){stream.getTracks().forEach(t=>t.stop());running=false;again();return}
   micOkSave();const ac=ctx();const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);
   const buf=new Float32Array(an.fftSize);const b=BMS={stream,src,an,rec:null,timer:0};let last=0,t0=0,chunks=[];
-  st('Ɲinini fɔ. J’écoute en bambara : dis par exemple « n bɛ plonbiye ɲini kilomɛtiri duuru la ».');
+  if(!bmBusy)st(BMTX.ask);
   const tick=()=>{if(BMS!==b)return;an.getFloatTimeDomainData(buf);let e=0;for(let i=0;i<buf.length;i++)e+=buf[i]*buf[i];const loud=Math.sqrt(e/buf.length)>.02&&!voiceBusy()&&!scanning&&!R;const now=performance.now();
    if(loud){last=now;if(!b.rec){chunks=[];t0=now;try{b.rec=new MediaRecorder(stream);b.rec.ondataavailable=x=>{if(x.data&&x.data.size)chunks.push(x.data)};b.rec.onstop=()=>{const type=b.rec&&b.rec.mimeType||'audio/webm';b.rec=null;bmDone(new Blob(chunks,{type}))};b.rec.start()}catch(x){b.rec=null}}}
    if(b.rec&&b.rec.state==='recording'){const sil=now-last;if(sil>SIL||now-t0>10000){b.rec.stop()}else if(sil>600){st('Entendu en bambara · j’analyse dans '+Math.max(1,Math.ceil((SIL-sil)/1000))+' s…')}}
@@ -466,6 +466,15 @@ async function bmDone(blob){if(!BMS||scanning)return;if(!bmLoaded)st('Chargement
   if(text&&text.trim()){$('q').value=text;heardNow(text,true)}else st('Je n’ai pas compris. Redis ta demande en bambara.')}
  catch(e){st('Analyse bambara indisponible sur ce téléphone ('+(e&&e.message||'erreur')+'). J’utilise les mots-clés.');BMOK=false;bmStop();again()}}
 addEventListener('load',()=>{setTimeout(()=>{if(!window.kkBmModel)return;window.kkBmModel.check().then(v=>{BMOK=!!v;if(BMOK&&lang==='bm'&&cont){micPause();setTimeout(()=>{if(cont&&!running)startListen()},500)}})},50)});
+/* Mode bambara : consigne avant le radar ; le radar ne part que si la phrase est comprise (métier reconnu),
+   après « N y'a faamu, sɛgɛsɛgɛliw bɛ sen na. » (phrase de Sam, affichée avec un son de confirmation : pas de voix bambara enregistrée pour ces mots). Sinon l'appli redemande. */
+const BMTX={ask:'I bɛ baara dɔ min ɲini? Baara tɔgɔ, a gɛlɛya ani janɲa fɔ. Misali : « n bɛ plonbiye ɲini kilomɛtiri duuru la ».',ok:'N y\'a faamu, sɛgɛsɛgɛliw bɛ sen na.',retry:'N ma faamu. I bɛ baara dɔ min ɲini? A fɔ tuguni.'};
+let bmBusy=false;
+function bmGuide(){if(lang!=='bm'||scanning)return;st(BMTX.ask);bam('searchAsk')}
+async function bmConfirm(t){if(bmBusy||scanning)return;const sv=trouveSvc(t);
+ if(!sv){st(BMTX.retry+' (« '+t+' »)');bam('retryJob');return}
+ bmBusy=true;const rk=rayonDe(t)||ray;st(BMTX.ok+' ('+sv.nom+' · '+rk+' km)');let d=0;try{d=await play(SN['T012-interrupteur.mp3'],1.4,1)}catch(e){}
+ setTimeout(()=>{bmBusy=false;if(!R)search(t,true)},((+d||1.2)*1000)+300)}
 /* Écoute permanente : reprend après le radar, la rencontre, un appel ou un retour sur la page, sauf si l'utilisateur a coupé le micro. */
 function micOkSave(){try{sessionStorage.setItem('kk-mic','ok')}catch(e){}}
 function micWanted(){try{return sessionStorage.getItem('kk-mic')==='ok'&&sessionStorage.getItem('kk-mic-off')!=='1'}catch(e){return false}}
@@ -484,7 +493,7 @@ function startListen(){if(running||scanning)return;
   native.onerror=e=>{if(e&&/not-allowed|service-not-allowed/.test(e.error))fail('Micro refusé. Tu peux écrire ta recherche.')};
   native.onstart=micOkSave;native.onend=()=>{running=false;again()};native.start();running=true;$('mic').classList.add('listen');return true}catch(e){fail('Micro indisponible ici. Tu peux écrire ta recherche.');return false}}
 function bamSim(){st('Simulation : la reconnaissance du bambara n’existe dans aucun navigateur. Exemple joué : « je cherche un plombier ».',true);bam('searchPlumb').then(d=>setTimeout(()=>{$('q').value='plomberie';if(awaitSvc)search('plomberie',true);else st('Simulation bambara : « plomberie ». Tape Rechercher.',true)},(d||2)*1000+200))}
-function beginCont(){if(cont)return;cont=true;if(startListen()!==false)st(lang==='en'?'Listening… say for example “I’m looking for a plumber”.':'J’écoute… dis par exemple « je cherche un plombier ».')}
+function beginCont(){if(cont)return;cont=true;if(lang==='bm'){if(startListen()!==false)setTimeout(bmGuide,300);return}if(startListen()!==false)st(lang==='en'?'Listening… say for example “I’m looking for a plumber”.':'J’écoute… dis par exemple « je cherche un plombier ».')}
 $('mic').onclick=e=>{e.stopPropagation();ctx();try{sessionStorage.setItem('kk-mic-off',cont?'1':'0')}catch(x){}if(cont){stopMic();st(lang==='en'?'Microphone off.':'Micro coupé.')}else beginCont()};
 setTimeout(()=>{if(!cont&&micWanted())beginCont()},1500);
 let first=true;addEventListener('pointerdown',e=>{if(!first)return;first=false;if(e.target.closest&&e.target.closest('#mic,#menu,#burger,#gps,#q'))return;setTimeout(beginCont,0)},{capture:true});
@@ -734,7 +743,7 @@ $('r').oninput=e=>{ray=+e.target.value;$('rl').textContent=tx('ray')+' : '+ray+'
 $('r').onchange=()=>{if($('q').value.trim()&&(targets.length||found.length))search($('q').value,true)};
 $('theme').onclick=()=>{night=!night;document.documentElement.classList.toggle('nuit',night);play(night?'sons/T012-interrupteur.mp3':'sons/T012-interrupteur.mp3',.8);if(lang==='bm')bam(night?'uiNight':'uiDay')};
 const LG=['fr','en','bm'];
-$('lang').onclick=()=>{setTimeout(()=>{try{localStorage.setItem('kk-lang',JSON.stringify(lang))}catch(e){}$('lang').classList.remove('pulse')},0);setTimeout(()=>{if(cont){micPause();setTimeout(()=>{if(cont&&!running)startListen()},500)}},0);lang=LG[(LG.indexOf(lang)+1)%3];$('lang').textContent=lang.toUpperCase();document.documentElement.lang=lang==='bm'?'bm':lang;$('t1').textContent=tx('t1');$('t2').textContent=tx('t2');$('q').placeholder=tx('ph');$('rl').textContent=tx('ray')+' : '+ray+' km';list();
+$('lang').onclick=()=>{setTimeout(()=>{if(lang==='bm'&&cont)setTimeout(bmGuide,600);try{localStorage.setItem('kk-lang',JSON.stringify(lang))}catch(e){}$('lang').classList.remove('pulse')},0);setTimeout(()=>{if(cont){micPause();setTimeout(()=>{if(cont&&!running)startListen()},500)}},0);lang=LG[(LG.indexOf(lang)+1)%3];$('lang').textContent=lang.toUpperCase();document.documentElement.lang=lang==='bm'?'bm':lang;$('t1').textContent=tx('t1');$('t2').textContent=tx('t2');$('q').placeholder=tx('ph');$('rl').textContent=tx('ray')+' : '+ray+' km';list();
  if(lang==='bm'){bam('uiLanguage');st('Bambara : voix provisoire du dépôt ; la reconnaissance vocale bambara est simulée.',true)}else say(lang==='en'?'Welcome to KonKonKon. The language has been changed to English.':'Bienvenue sur KonKonKon. La langue a été changée en français.')};
 $('bell').onclick=()=>{play(SN['T125-notification-douce.mp3'],1.2);$('mset').hidden=true;buildMenu();$('menu').classList.add('open');panel('Notifications',P.notifs)};
 $('mrdv').onclick=()=>{$('menu').classList.remove('open');openList()};
