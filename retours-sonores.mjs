@@ -18,6 +18,10 @@ export const sons = Object.freeze({
   alerte:[[415,.08],[280,.11]],
 });
 const clé='konkonkon-effets-sonores-v1';
+const FICHIERS=Object.freeze({clic:'T094-clic-souris.mp3',double:'T094-clic-souris.mp3',triple:'T094-clic-souris.mp3',maintien:'T093-signal-numerique.mp3',
+  microOuvert:'T012-interrupteur.mp3',microFerme:'T045-contacteur.mp3',trouvé:'FP007.mp3',porte:'FP007-coup-1.mp3',
+  message:'sons-ui/R468-signal-destination.mp3',réponse:'sons-ui/R470-signal-reception.mp3',partage:'sons-ui/R468-signal-destination.mp3',commentaire:'sons-ui/R469-vibration-messagerie.mp3',
+  publication:'sons-ui/R559-carillon-validation.mp3',aimer:'T012-interrupteur.mp3',retirer:'T104-tampon.mp3',alerte:'T148-tonalite-profonde.mp3'});
 
 export function créerSon({hôte=globalThis,document:horizon=hôte.document}={}){
   let contexte, sortie, actif=true, intervalle, enCours=false,volume=.5;
@@ -34,6 +38,16 @@ export function créerSon({hôte=globalThis,document:horizon=hôte.document}={})
   };
   function jouer(nom){
     if(!actif||horizon?.hidden||!sons[nom])return false;
+    /* 19:48 Sam : un son distinct par action, pris dans la banque du dépôt (plus de petits bips identiques). */
+    const fichier=FICHIERS[nom];
+    if(fichier){
+      try{
+        if(/^sons-ui\//.test(fichier)||!hôte.kkPlay){const a=new hôte.Audio('./assets/'+fichier);a.volume=Math.min(1,.8*volume/.5);void a.play()?.catch?.(()=>{});}
+        else void hôte.kkPlay(fichier,Math.min(1,.9*volume/.5));
+      }catch{}
+      if(hôte.CustomEvent)horizon?.dispatchEvent(new hôte.CustomEvent('kk:effet-sonore',{detail:nom}));
+      return true;
+    }
     initialiser();
     if(!contexte||!sortie)return false;
     try{

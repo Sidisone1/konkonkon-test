@@ -14,7 +14,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 header{background:var(--g);color:#fff;display:flex;align-items:center;gap:6px;padding:10px 12px;position:sticky;top:0;z-index:5}
 header button{background:none;border:0;min-width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
-.logo{flex:1;text-align:center;font-weight:800;font-size:26px;letter-spacing:.5px}
+.logo{flex:1 1 auto;min-width:0;text-align:center;font-weight:800;font-size:clamp(17px,5.6vw,26px);letter-spacing:.5px;white-space:nowrap;overflow:hidden}
+header>button{flex:none}
+@media (max-width:430px){header{gap:2px;padding:10px 6px}header button{min-width:40px}.logo{letter-spacing:0}}
 .logo .a{color:#6fd08a}.logo .b{color:var(--or)}
 .lang{font-weight:800;display:flex;align-items:center;gap:3px;padding:2px 6px;font-size:14px;flex:none;border-radius:14px;background:#ffffff22;color:#fff;border:2px solid #ffffff55}.lang::before{content:"";width:20px;height:20px;background:url(./assets/langue-bogolan.svg) center/contain no-repeat}.lang.pulse{animation:gpsp 1.2s infinite;border-color:var(--or)}
 .title{display:flex;gap:12px;align-items:center;padding:16px 16px 6px}
@@ -213,6 +215,7 @@ window.kkDb=(function(){
  /* Hors de l'app Claude (GitHub Pages) : accès direct à Supabase avec la clé publique (supabase-js, CDN). Dans l'app Claude : connecteur, inchangé. */
  var SB_URL='https://xnnumqzocuhtajnpcgev.supabase.co',SB_KEY='sb_publishable_1W4587XHTuiXn1W_1da_EA_ppYPN6US',sbP=null;
  function inClaude(){return !!(window.claude&&window.claude.use)}
+ window.kkSb=function(){return sb()};
  function sb(){if(sbP)return sbP;sbP=new Promise(function(ok,ko){if(window.supabase&&window.supabase.createClient)return ok(window.supabase.createClient(SB_URL,SB_KEY));var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=function(){try{ok(window.supabase.createClient(SB_URL,SB_KEY))}catch(e){ko(e)}};s.onerror=function(){sbP=null;var e=new Error('hors ligne');e.offline=true;ko(e)};document.head.appendChild(s)});return sbP}
  function chk(r){if(r.error){var e=new Error(r.error.message||'erreur base');e.base=r.error;throw e}return r.data}
  function nums(t){return (t.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number)}
@@ -359,12 +362,12 @@ function fiche(pr){play(SN['T094-clic-souris.mp3'],1.2);$('fn').textContent=pr.u
  $('fcall').onclick=()=>{play(SN['T094-clic-souris.mp3'],1.2);$('fiche').classList.remove('open');Promise.resolve(openRdv(pr,null,'chat')).then(()=>setTimeout(()=>startCall(false),400))};
  $('fvid').onclick=()=>{play(SN['T094-clic-souris.mp3'],1.2);$('fiche').classList.remove('open');Promise.resolve(openRdv(pr,null,'chat')).then(()=>setTimeout(()=>startCall(true),400))};
  $('fmap').onclick=()=>{play(SN['T094-clic-souris.mp3'],1.2);let la=pr.lat,lo=pr.lon;if(!(la&&lo)&&pos&&pos.coords){const r=pr.b*Math.PI/180;la=pos.coords.latitude+pr.d/111*Math.cos(r);lo=pos.coords.longitude+pr.d/(111*Math.cos(pos.coords.latitude*Math.PI/180))*Math.sin(r)}if(!(la&&lo)){st('Position du prestataire inconnue.');return}const u='https://www.google.com/maps/dir/?api=1&destination='+(+la).toFixed(6)+','+(+lo).toFixed(6)+'&travelmode=driving&dir_action=navigate';try{window.open(u,'_blank','noopener')}catch(e){location.href=u}};
- $('fchoose').onclick=()=>{play('V01.mp3',1);setTimeout(()=>{$('fiche').classList.remove('open');openRdv(pr,null,'demande')},300);st('Demande envoyée à '+(pr.u||pr.n)+' ('+pr.m+', '+km(pr.d)+').')};
+ $('fchoose').onclick=()=>{play('sons-ui/R360-signal-rendez-vous.mp3',1.3);setTimeout(()=>{$('fiche').classList.remove('open');openRdv(pr,null,'demande')},300);st('Demande envoyée à '+(pr.u||pr.n)+' ('+pr.m+', '+km(pr.d)+').')};
  $('fchat2').onclick=()=>{$('fiche').classList.remove('open');openRdv(pr,null,'chat')};
  const who=pr.u||pr.n;let calling=null;
  $('fmsg').onclick=()=>{$('chat').hidden=false;$('chatin').focus()};
  $('chatsend').onclick=()=>{const t=$('chatin').value.trim();if(!t)return;const me=document.createElement('p');me.style.cssText='margin:0;justify-self:end;background:#fde3b8;color:#0f2a20;border-radius:12px;padding:6px 10px;max-width:85%';me.textContent=t;$('chatlog').append(me);$('chatin').value='';play(SN['T094-clic-souris.mp3'],1.2);
-  setTimeout(()=>{const r=document.createElement('p');r.style.cssText='margin:0;justify-self:start;background:var(--mint);border-radius:12px;padding:6px 10px;max-width:85%';r.textContent=who+' (réponse simulée) : Bonjour, je suis disponible. Où êtes-vous ?';$('chatlog').append(r);play(SN['T125-notification-douce.mp3'],1.2)},1200)};
+  setTimeout(()=>{const r=document.createElement('p');r.style.cssText='margin:0;justify-self:start;background:var(--mint);border-radius:12px;padding:6px 10px;max-width:85%';r.textContent=who+' (réponse simulée) : Bonjour, je suis disponible. Où êtes-vous ?';$('chatlog').append(r);play('sons-ui/R470-signal-reception.mp3',1.3)},1200)};
  $('fclose').onclick=()=>{play(SN['T093-signal-numerique.mp3'],1.2);$('fiche').classList.remove('open')}}
 function st(t,sim){const s=$('st');s.textContent=t;s.classList.toggle('sim',!!sim)}
 function search(text,silent){ctx();text=(text||'').trim();
@@ -597,7 +600,7 @@ async function pullRdv(force){if(!R||!R.id||!window.kkDb)return;try{
  const ms=await kkDb.sql("select id,auteur_id,chemin_audio,texte,duree_s,to_char(created_at,'HH24:MI') h from public.messages_vocaux where rencontre_id="+kkDb.q(R.id)+' order by created_at');if(!R)return;
  const pid=R.iAmD?+R.oid:+(me()||{}).id;if(ms.some(x=>+x.auteur_id===pid&&/^✅/.test(x.texte||'')))R.acc=true;
  if(sr[0]&&sr[0].statut==='annulee'){if(ms.some(x=>+x.auteur_id===pid&&/^❌/.test(x.texte||'')))R.ref=true;else if(!R.closing){const w=R.oname;closeRdv(true);st('La demande avec '+w+' a été fermée.');return}}
- const n=ms.length;if(n!==R.nmsg){const m0=me();if(R.nmsg>=0&&n>R.nmsg&&ms[n-1].auteur_id!=(m0&&m0.id))play(SN['T125-notification-douce.mp3'],1.2);R.nmsg=n;renderMsgs(ms)}waitTick()
+ const n=ms.length;if(n!==R.nmsg){const m0=me();if(R.nmsg>=0&&n>R.nmsg&&ms[n-1].auteur_id!=(m0&&m0.id))play('sons-ui/R470-signal-reception.mp3',1.3);R.nmsg=n;renderMsgs(ms)}waitTick()
  }catch(e){if(force)$('rst').textContent='La base ne répond pas : '+(e.offline?'connecteur Supabase indisponible ici.':'réessaie.')}}
 /* ---- messages écrits et vocaux (archivés, non modifiables) ---- */
 function addMsg(mine,txt,audio,h,who){const d=document.createElement('div');d.className='m'+(mine?' me':'');const t=document.createElement('small');t.textContent=(mine?'Moi':who)+(h?' · '+h:'');d.append(t);
@@ -605,7 +608,7 @@ function addMsg(mine,txt,audio,h,who){const d=document.createElement('div');d.cl
  if(txt){const p=document.createElement('div');p.textContent=txt;d.append(p)}$('rlog').append(d);$('rlog').scrollTop=1e9}
 function renderMsgs(ms){$('rlog').replaceChildren();const m=me();ms.forEach(r=>addMsg(m&&r.auteur_id==m.id,r.texte,r.chemin_audio,r.h,R.oname))}
 async function sendMsg(txt,audio,dur){const m=me();if(!txt&&!audio)return;if(!R)return;if(!R.id||!m||!window.kkDb){addMsg(true,txt,audio,'');$('rst').textContent='Aperçu local : connecte-toi avec un compte de la base (ex. Sidi1) pour que l’autre le reçoive.';if(!R.acc&&R.iAmD)setTimeout(()=>{if(!R)return;R.acc=true;waitTick();addMsg(false,'(réponse simulée) ✅ J’accepte, je vous attends.',null,'',R.oname)},1500);return}
- try{await kkDb.sql('insert into public.messages_vocaux(rencontre_id,auteur_id,chemin_audio,texte,duree_s) values ('+kkDb.q(R.id)+','+(+m.id|0)+','+(audio?kkDb.q(audio):'null')+','+(txt?kkDb.q(txt):'null')+','+(dur?+dur:'null')+')');play(SN['T094-clic-souris.mp3'],1.2);$('rst').textContent='Envoyé.';sig(R.oid,{k:'msg',rid:R.id});pullRdv(true)}catch(e){$('rst').textContent='Envoi impossible : '+(e.offline?'base injoignable ici.':'message trop long ?')}}
+ try{await kkDb.sql('insert into public.messages_vocaux(rencontre_id,auteur_id,chemin_audio,texte,duree_s) values ('+kkDb.q(R.id)+','+(+m.id|0)+','+(audio?kkDb.q(audio):'null')+','+(txt?kkDb.q(txt):'null')+','+(dur?+dur:'null')+')');play(audio?'sons-ui/R469-vibration-messagerie.mp3':'sons-ui/R468-signal-destination.mp3',1.3);$('rst').textContent='Envoyé.';sig(R.oid,{k:'msg',rid:R.id});pullRdv(true)}catch(e){$('rst').textContent='Envoi impossible : '+(e.offline?'base injoignable ici.':'message trop long ?')}}
 let recState=null;
 async function toggleRec(){if(recState){recState.stop();return}
  stopMic();let stream=null;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){stream=null}
@@ -641,7 +644,7 @@ async function openRdv(pr,existing,mode){const m=me();stopMic();if(scanning)fini
  clearInterval(wtimer);wtimer=setInterval(waitTick,1000);waitTick();
  await pushPos(true);pullRdv(true);clearInterval(rtimer);rtimer=setInterval(()=>{pushPos();pullRdv(false)},5000);
  try{if(navigator.geolocation&&!pos?.manuel&&watchId==null)watchId=navigator.geolocation.watchPosition(p=>{pos=p;pushPos()},()=>{},{enableHighAccuracy:true,maximumAge:5000})}catch(e){}}
-function closeRdv(silent){if(R)cancelAnimationFrame(R.raf);R=null;clearInterval(rtimer);clearInterval(wtimer);try{if(watchId!=null)navigator.geolocation.clearWatch(watchId)}catch(e){}watchId=null;$('rdv').hidden=true;$('rcount').hidden=true;if(!silent)play(SN['T093-signal-numerique.mp3'],1.2)}
+function closeRdv(silent){if(R)cancelAnimationFrame(R.raf);R=null;clearInterval(rtimer);clearInterval(wtimer);try{if(watchId!=null)navigator.geolocation.clearWatch(watchId)}catch(e){}watchId=null;$('rdv').hidden=true;$('rcount').hidden=true;if(!silent)play('sons-ui/R809-signal-retour.mp3',1.3)}
 $('rback').onclick=()=>{const prov=me()&&me().role==='prestataire';closeRdv();if(location.hash==='#rencontres'||prov)openList()};
 $('rask').onclick=()=>{$('rst').textContent='Position demandée à '+(R?R.oname:'')+'…';if(R)sig(R.oid,{k:'askpos',rid:R.id});pullRdv(true)};
 $('rrec').onclick=toggleRec;$('rgo').onclick=()=>{const t=$('rtxt').value.trim();if(t){$('rtxt').value='';sendMsg(t)}};$('rtxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('rgo').click()}};
@@ -649,8 +652,8 @@ function gmapsUrl(){return R&&R.other?'https://www.google.com/maps/dir/?api=1&de
 function openGmaps(){if(!R)return;if(!R.other){$('rst').textContent='Position de '+R.oname+' pas encore reçue : touche « Demander sa position ».';return}pullRdv(false);const u=gmapsUrl();const w=window.open(u,'_blank','noopener');if(!w)location.href=u;$('rst').textContent='Google Maps s’ouvre avec le guidage vocal jusqu’à '+R.oname+'.'}
 $('rmapb').onclick=openGmaps;$('rgmap').onclick=openGmaps;
 $('rmapin').onclick=()=>{const h=!$('rmap').hidden;$('rmap').hidden=h;$('rmapin').textContent=h?'Carte dans l’appli':'Cacher la carte';if(!h)initMap()};
-$('racc').onclick=async()=>{if(!R)return;R.acc=true;waitTick();await sendMsg('✅ J’accepte la demande. J’arrive.');sig(R.oid,{k:'acc',rid:R.id});play(SN['T012-interrupteur.mp3'],1.2);pushPos(true)};
-$('rref').onclick=async()=>{if(!R)return;R.ref=true;R.closing=true;await sendMsg('❌ Je refuse la demande.');await setStatut('annulee');sig(R.oid,{k:'ref',rid:R.id});play(SN['T045-contacteur.mp3'],1.2);closeRdv(true);openList()};
+$('racc').onclick=async()=>{if(!R)return;R.acc=true;waitTick();await sendMsg('✅ J’accepte la demande. J’arrive.');sig(R.oid,{k:'acc',rid:R.id});play('sons-ui/R559-carillon-validation.mp3',1.3);pushPos(true)};
+$('rref').onclick=async()=>{if(!R)return;R.ref=true;R.closing=true;await sendMsg('❌ Je refuse la demande.');await setStatut('annulee');sig(R.oid,{k:'ref',rid:R.id});play(SN['T148-tonalite-profonde.mp3'],1.3);closeRdv(true);openList()};
 $('rcancel').onclick=async()=>{if(!R)return;R.closing=true;await sendMsg('Demande annulée.');await setStatut('annulee');sig(R.oid,{k:'msg',rid:R.id});closeRdv();st('Demande annulée.')};
 $('rother').onclick=async()=>{if(!R)return;R.closing=true;if(!R.ref){await sendMsg('Demande fermée : pas de réponse.');await setStatut('annulee')}closeRdv();window.scrollTo(0,0);if(found.length)$('sheet')?.classList?.add?.('open');st('Choisis un autre prestataire dans la liste.')};
 $('rcont').onclick=()=>{if(!R)return;R.t0=Date.now();R.endShown=false;$('rcwait').hidden=false;$('rcend').hidden=true;if(R.mode!=='demande')$('rcount').hidden=true;waitTick();sendMsg('Je continue d’attendre votre réponse.')};
@@ -659,17 +662,24 @@ $('rchat').onclick=()=>{if(!R)return;R.hideCount=true;$('rcount').hidden=true};
 /* ---- appels audio et vidéo (WebRTC direct, gratuit, signalisation Supabase Realtime) ---- */
 const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}];
 let CALL=null,RING=0;
-function ring(on){clearInterval(RING);RING=0;if(on){play(SN['T125-notification-douce.mp3'],1.6);RING=setInterval(()=>play(SN['T125-notification-douce.mp3'],1.6),2200)}}
+function ring(on){clearInterval(RING);RING=0;if(on){play('sons-ui/R277-sonnette-maison.mp3',1.4);RING=setInterval(()=>play('sons-ui/R277-sonnette-maison.mp3',1.4),2400)}}
 function callUI(t,inc){$('call').hidden=false;$('cname').textContent=CALL?CALL.name:'';$('cst').textContent=t;$('cin').hidden=!inc;$('cbtns').hidden=!!inc;$('call').classList.toggle('video',!!(CALL&&CALL.video))}
 async function media(video){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}
-function mkPC(){const pc=new RTCPeerConnection({iceServers:ICE});pc.onicecandidate=e=>{if(e.candidate&&CALL)sig(CALL.peer,{k:'ice',rid:CALL.rid,c:e.candidate.toJSON()})};
+/* Relais TURN Cloudflare (19:50, oui de Sam) : identifiants courts donnés par la fonction Supabase « turn-credentials » (clé jamais dans le site).
+   Si la fonction ou la clé manque : on garde les serveurs STUN gratuits (marche en Wi-Fi, souvent pas en 4G). */
+let TURN=null;
+async function turnIce(){if(TURN&&TURN.exp>Date.now())return TURN.ice;
+ try{if(!window.kkSb||(window.claude&&window.claude.use))return ICE;const r=await Promise.race([window.kkSb().then(c=>c.functions.invoke('turn-credentials',{body:{}})),new Promise(ok=>setTimeout(()=>ok(null),4000))]);
+  const s=r&&!r.error&&r.data&&r.data.iceServers;if(Array.isArray(s)&&s.length){const ice=s.concat(ICE);TURN={ice,exp:Date.now()+(r.data.relais?50*60e3:5*60e3)};window.kkRelais=!!r.data.relais;return ice}}catch(e){}
+ return ICE}
+function mkPC(ice){const pc=new RTCPeerConnection({iceServers:ice||ICE});pc.onicecandidate=e=>{if(e.candidate&&CALL)sig(CALL.peer,{k:'ice',rid:CALL.rid,c:e.candidate.toJSON()})};
  pc.ontrack=e=>{const v=$('vrem');if(v.srcObject!==e.streams[0]){v.srcObject=e.streams[0];v.play?.().catch(()=>{})}};
  pc.onconnectionstatechange=()=>{if(!CALL)return;const s=pc.connectionState;if(s==='connected'){ring(false);CALL.on=Date.now();clearTimeout(CALL.to);ctick()}else if(s==='failed')endCall('La connexion directe n’a pas pu s’établir (réseau trop fermé). Essaie en Wi-Fi, ou envoie un vocal.')};return pc}
 function ctick(){if(!CALL||!CALL.on)return;$('cst').textContent='En communication · '+mmss((Date.now()-CALL.on)/1000);setTimeout(ctick,1000)}
 async function startCall(video){if(!R)return;if(!DIRECT()){$('rst').textContent='Les appels marchent dans la version en ligne (ouverte dans Chrome), pas dans l’app Claude.';return}if(!R.id||!me()){$('rst').textContent='Connecte-toi avec un compte de la base pour appeler.';return}if(CALL)return;
  CALL={peer:+R.oid,rid:R.id,video,role:'caller',pend:[],name:R.oname};callUI(video?'Appel vidéo…':'Appel audio…');
  try{CALL.local=await media(video)}catch(e){endCall('Autorise le micro'+(video?' et la caméra':'')+' pour appeler.');return}
- $('vloc').srcObject=video?CALL.local:null;CALL.pc=mkPC();CALL.local.getTracks().forEach(t=>CALL.pc.addTrack(t,CALL.local));
+ $('vloc').srcObject=video?CALL.local:null;CALL.pc=mkPC(await turnIce());CALL.local.getTracks().forEach(t=>CALL.pc.addTrack(t,CALL.local));
  const of=await CALL.pc.createOffer();await CALL.pc.setLocalDescription(of);const ok=await sig(CALL.peer,{k:'offer',rid:CALL.rid,video,sdp:CALL.pc.localDescription.toJSON?CALL.pc.localDescription.toJSON():{type:of.type,sdp:of.sdp}});
  if(!ok){endCall('Appel impossible : temps réel indisponible.');return}play(SN['T094-clic-souris.mp3'],1.2);CALL.to=setTimeout(()=>{if(CALL&&!CALL.on){sig(CALL.peer,{k:'hangup',rid:CALL.rid});endCall(R?R.oname+' ne répond pas.':'Pas de réponse.')}},45000)}
 async function onCall(p){
@@ -679,7 +689,7 @@ async function onCall(p){
  if(p.k==='ice'){if(CALL.pc&&CALL.pc.remoteDescription)CALL.pc.addIceCandidate(p.c).catch(()=>{});else CALL.pend.push(p.c);return}
  if(p.k==='hangup')return endCall('Appel terminé.');if(p.k==='decline')return endCall(CALL.name+' a refusé l’appel.');if(p.k==='busy')return endCall(CALL.name+' est déjà en ligne.')}
 async function answerCall(){if(!CALL||CALL.role!=='callee')return;ring(false);callUI('Connexion…');try{CALL.local=await media(CALL.video)}catch(e){try{CALL.local=await media(false);CALL.video=false}catch(x){sig(CALL.peer,{k:'decline',rid:CALL.rid});endCall('Autorise le micro pour répondre.');return}}
- $('vloc').srcObject=CALL.video?CALL.local:null;CALL.pc=mkPC();CALL.local.getTracks().forEach(t=>CALL.pc.addTrack(t,CALL.local));
+ $('vloc').srcObject=CALL.video?CALL.local:null;CALL.pc=mkPC(await turnIce());CALL.local.getTracks().forEach(t=>CALL.pc.addTrack(t,CALL.local));
  await CALL.pc.setRemoteDescription(CALL.offer);for(const c of CALL.pend)await CALL.pc.addIceCandidate(c).catch(()=>{});CALL.pend=[];const an=await CALL.pc.createAnswer();await CALL.pc.setLocalDescription(an);sig(CALL.peer,{k:'answer',rid:CALL.rid,sdp:{type:an.type,sdp:an.sdp}})}
 function endCall(t,quiet){ring(false);if(!CALL){if(!quiet)$('call').hidden=true;return}const c=CALL;CALL=null;clearTimeout(c.to);try{c.local&&c.local.getTracks().forEach(x=>x.stop())}catch(e){}try{c.pc&&c.pc.close()}catch(e){}$('vrem').srcObject=null;$('vloc').srcObject=null;
  if(c.on&&c.role==='caller'&&R&&R.id===c.rid)sendMsg((c.video?'📹 Appel vidéo':'📞 Appel audio')+' · '+mmss((Date.now()-c.on)/1000));
@@ -712,7 +722,7 @@ const LS={get(k,d){try{const v=localStorage.getItem('kk-'+k);return v==null?d:JS
 const KC_FCFA=25;const fcfa=k=>{const f=k*KC_FCFA;return LS.get('devise','FCFA')==='EUR'?(f/655.957).toFixed(2).replace('.',',')+' €':f.toLocaleString('fr-FR')+' FCFA'};
 const el=(t,txt,css)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(css)e.style.cssText=css;return e};
 const bt=(txt,fn,main)=>{const b=el('button',txt);b.type='button';if(main)b.className='main';b.onclick=fn;return b};
-function notifSound(){play(SN['T125-notification-douce.mp3'],1.8);setTimeout(()=>play(SN['T125-notification-douce.mp3'],1.8),420)}
+function notifSound(){play('FP007.mp3',1.6*rvol/100)}
 function notif(t){const n=LS.get('notifs',[]);n.unshift({t,h:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),lu:false});LS.set('notifs',n.slice(0,40));if(LS.get('notifs-on',true)&&!CALL)notifSound();badge()}
 function badge(){const k=LS.get('notifs',[]).filter(x=>!x.lu).length;$('bell').dataset.n=k||''}
 function wallet(){let w=LS.get('wallet',null);if(!w){w={solde:20,ops:[{t:'Crédit de bienvenue (test)',k:20,h:new Date().toLocaleDateString('fr-FR')}]};LS.set('wallet',w)}return w}
@@ -794,9 +804,9 @@ function openLangPick(){let b=$('lpick');if(!b){b=document.createElement('div');
  b.querySelectorAll('[data-l]').forEach(x=>{if(x.dataset.l)x.setAttribute('aria-pressed',String(x.dataset.l===lang))});b.hidden=false}
 function welcome(){const w=WELCOME[lang];st(w+' !');try{const o=document.createElement('div');o.className='welc';o.textContent=w;document.body.append(o);setTimeout(()=>o.remove(),1800)}catch(e){}if(lang==='bm')play(SN['T125-notification-douce.mp3'],1.4,1);else say(w,lang,true)}
 $('lang').onclick=e=>{if(e&&e.stopPropagation)e.stopPropagation();openLangPick()};
-$('bell').onclick=()=>{play(SN['T125-notification-douce.mp3'],1.2);$('mset').hidden=true;buildMenu();$('menu').classList.add('open');panel('Notifications',P.notifs)};
+$('bell').onclick=()=>{play(SN['T094-clic-souris.mp3'],1.2);$('mset').hidden=true;buildMenu();$('menu').classList.add('open');panel('Notifications',P.notifs)};
 $('mrdv').onclick=()=>{$('menu').classList.remove('open');openList()};
-$('burger').onclick=()=>{play(SN['T094-clic-souris.mp3'],1.2);$('mpan').hidden=true;$('mset').hidden=true;buildMenu();$('menu').classList.add('open')};$('mclose').onclick=()=>{play(SN['T093-signal-numerique.mp3'],1.2);$('menu').classList.remove('open')};
+$('burger').onclick=()=>{play(SN['T094-clic-souris.mp3'],1.2);$('mpan').hidden=true;$('mset').hidden=true;buildMenu();$('menu').classList.add('open')};$('mclose').onclick=()=>{play('sons-ui/R809-signal-retour.mp3',1.3);$('menu').classList.remove('open')};
 $('home').onclick=()=>{try{sessionStorage.setItem('kk-skip-radar','1')}catch(e){}};
 $('fold').onclick=()=>{const L=$('list');L.hidden=!L.hidden;$('fold').textContent=L.hidden?'⌄':'⌃'};
 try{$('tfa').checked=localStorage.getItem('kk-2fa')==='1'}catch(e){}$('tfa').onchange=e=>{play(SN[e.target.checked?'T012-interrupteur.mp3':'T045-contacteur.mp3'],1.2);try{localStorage.setItem('kk-2fa',e.target.checked?'1':'0')}catch(x){}$('tfas').textContent=e.target.checked?'(activée, simulation)':'(bientôt, simulation)'};$('rvol').value=rvol;$('rvv').textContent=rvol;

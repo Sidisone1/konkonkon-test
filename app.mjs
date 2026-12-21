@@ -109,6 +109,11 @@ let targeted=false,directDemo=false,radarIntroPlayed=false,browserDictationChoic
 const key='kk-v3-recette-v1'+(scenario==='inscription'?'-inscription':guestScenario?'-invite':fullDemo?'-demo':'');
 browserDictationChoice=get(key+'-voice-mode',null);
 let a=guestScenario?null:get(key,null), muted=get(key+'-muted',false), simple=true, role='demandeur', turn=0, page=1, radius=get(key+'-radius',60), query='', runSearch=false;
+/* 19:57 Sam : à chaque ouverture de l'appli, redemander la connexion (pas de session gardée).
+   On garde la session seulement en revenant du radar dans le même onglet (pas sur un rechargement). */
+{let garder=false;try{const nav=performance.getEntriesByType?.('navigation')?.[0]?.type;const ref=document.referrer||'';
+  garder=sessionStorage.getItem('kk-skip-radar')==='1'||(nav!=='reload'&&ref.startsWith(location.origin)&&/\/radar\.html/.test(ref)&&!!sessionStorage.getItem('kk-compte'));}catch{}
+ if(!garder&&!guestScenario){a=null;try{localStorage.removeItem(key);sessionStorage.removeItem('kk-compte');for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k);}catch{}}}
 let modeConfigured=!!get(key+'-mode-v7',null), pref=preferences(get(key+'-mode-v7',get(key+'-mode-v6',null))||{lang:/^(bm|bam)(-|$)/i.test(navigator.language)?'bm':guestScenario?'bm':'fr',mode:'vocal'}), handsFree=false, replayArmed=false, frConsent=false, bmConsent=false;
 const LANGUAGES=[['fr','Français','Fr'],['en','English','En'],['bm','Bamanankan','Bm']];
 const L=(fr,bm,en)=>pref.lang==='bm'?(bm||fr):pref.lang==='en'?(en||fr):fr;
