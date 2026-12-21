@@ -577,7 +577,8 @@ const LS={get(k,d){try{const v=localStorage.getItem('kk-'+k);return v==null?d:JS
 const KC_FCFA=25;const fcfa=k=>{const f=k*KC_FCFA;return LS.get('devise','FCFA')==='EUR'?(f/655.957).toFixed(2).replace('.',',')+' €':f.toLocaleString('fr-FR')+' FCFA'};
 const el=(t,txt,css)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(css)e.style.cssText=css;return e};
 const bt=(txt,fn,main)=>{const b=el('button',txt);b.type='button';if(main)b.className='main';b.onclick=fn;return b};
-function notif(t){const n=LS.get('notifs',[]);n.unshift({t,h:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),lu:false});LS.set('notifs',n.slice(0,40));if(LS.get('notifs-on',true))play(SN['T125-notification-douce.mp3'],1.2);badge()}
+function notifSound(){play(SN['T125-notification-douce.mp3'],1.8);setTimeout(()=>play(SN['T125-notification-douce.mp3'],1.8),420)}
+function notif(t){const n=LS.get('notifs',[]);n.unshift({t,h:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),lu:false});LS.set('notifs',n.slice(0,40));if(LS.get('notifs-on',true)&&!CALL)notifSound();badge()}
 function badge(){const k=LS.get('notifs',[]).filter(x=>!x.lu).length;$('bell').dataset.n=k||''}
 function wallet(){let w=LS.get('wallet',null);if(!w){w={solde:20,ops:[{t:'Crédit de bienvenue (test)',k:20,h:new Date().toLocaleDateString('fr-FR')}]};LS.set('wallet',w)}return w}
 function walletOp(t,k){const w=wallet();if(w.solde+k<0)return false;w.solde+=k;w.ops.unshift({t,k,h:new Date().toLocaleDateString('fr-FR')});LS.set('wallet',w);return true}
