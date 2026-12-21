@@ -161,4 +161,4 @@ function walk(root){if(busy)return;busy=true;try{var w=document.createTreeWalker
 var mo=new MutationObserver(function(ms){if(busy)return;if(ms.some(function(m){return m.type==='attributes'&&m.target===document.documentElement})){walk(document.body);return}if(!on())return;ms.forEach(function(m){if(m.type==='childList')m.addedNodes.forEach(function(x){if(x.nodeType===1||x.nodeType===3)walk(x.nodeType===3?x.parentNode||document.body:x)});else if(m.type==='characterData'&&m.target.parentNode)walk(m.target.parentNode)})});
 function start(){mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});mo.observe(document.body,{childList:true,subtree:true,characterData:true});walk(document.body)}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);window.kkBm={tr:tr,walk:walk};})();
-</script><script type="module" src="./app.mjs?v=190"></script></html>
+</script><script type="module" src="./app.mjs?v=191"></script></html>

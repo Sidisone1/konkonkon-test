@@ -565,7 +565,7 @@ function choose(){
  const logo=mk('div',null,'welcome-logo');const wm=mk('strong',null,'welcome-word');wm.append(mk('span','Kon','w1'),mk('span','Kon','w2'),mk('span','Kon','w1'));logo.append(wm);m.prepend(logo);
  const row=mk('div',null,'role-grid');
  for(const [label,subtitle,id,r] of [['Demandeur','Je recherche un service ou un prestataire.','MAHdkCRi_nY','demandeur'],['Prestataire','Je propose un service ou une expertise.','MAHdkDQiPoU','prestataire']]){
-  const b=btn('',()=>micStep(r),'role-tile');
+  const b=btn('',()=>r==='prestataire'?auth(r):micStep(r),'role-tile');
   b.append(photo(id),mk('strong',L(label,r==='demandeur'?'Ɲinikɛla':'Baarakɛla')),mk('span',L(subtitle,r==='demandeur'?'N bɛ baara ɲini.':'N bɛ baara kɛ.')));row.append(b);
  }
   m.append(row);
