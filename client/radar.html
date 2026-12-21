@@ -149,8 +149,34 @@ html.simple body{font-size:21px}html.simple .mgrid{grid-template-columns:1fr 1fr
 html.presta .title,html.presta #wrap,html.presta .ctrl,html.presta .ray,html.presta #st,html.presta #qbox,html.presta #inv,html.presta #src,html.presta section.sheet,html.presta #fiche,html.presta #entry,html.presta #bmbadge,html.presta #rlback{display:none!important}
 html.presta #rlist[hidden]{display:block!important}
 html.presta #rlist{position:static!important;inset:auto!important;min-height:calc(100vh - 70px)}
+
+/* 20:42 Sam : écran client sur le modèle de sa maquette Canva (palette KonKonKon gardée) */
+html.client .logo,html.client #theme,html.client .title,html.client .sheet .grip,html.client #fold,html.client .sheet h2 svg{display:none!important}
+html.client header{justify-content:flex-start}
+.cbrand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.cbrand .ck{width:44px;height:44px;border-radius:50%;background:#f39a1e;color:#0f3d2e;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
+.cbrand b{display:block;font-size:20px;font-weight:900;line-height:1.1}.cbrand b .a{color:#6fd08a}.cbrand b .o{color:#f39a1e}.cbrand small{display:block;color:#cfe8d6;font-size:13px}
+html.client #burger{order:9}
+.cdiv{height:14px;margin:8px 16px 4px;background:radial-gradient(circle,#0f3d2e 3px,transparent 3.5px) 0 50%/24px 14px repeat-x,radial-gradient(circle,#f39a1e 2px,transparent 2.5px) 12px 50%/24px 14px repeat-x}
+.ccard{position:relative;margin:8px 16px 10px;background:#0f3d2e;border-radius:26px;padding:42px 26px 34px;color:#fff}
+.ccard .ctit{position:absolute;left:18px;top:14px;font-weight:700}.ccard .cbadge{position:absolute;right:14px;top:10px;background:#ffffff1f;border-radius:12px;padding:5px 12px;font-weight:800}
+.ccard .cnsew{position:absolute;font-weight:800;color:#e9f5ee}.ccard .n{top:16px;left:50%;transform:translateX(-50%)}.ccard .s{bottom:10px;left:50%;transform:translateX(-50%)}.ccard .e{right:8px;top:50%;transform:translateY(-50%)}.ccard .o{left:8px;top:50%;transform:translateY(-50%)}
+.ccard .ccount{position:absolute;left:18px;bottom:10px;font-size:13px;color:#cfe8d6}
+html.client .ccard .wrap{margin:0 auto}
+html.client .ray{margin:0 16px 10px;background:#e4efe5;border-radius:18px;padding:12px 16px}
+html.client .ray #rl{display:none}.crl{display:flex;justify-content:space-between;font-weight:800}.crl span:last-child{color:#c0620a}
+html.client .ctrl{margin:0 16px 10px}
+.cgo{display:block;width:calc(100% - 32px);margin:0 16px 12px;min-height:56px;border-radius:28px;border:0;background:#1f8f4e;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+html.client .sheet{position:static!important;transform:none!important;margin:0 16px 96px;background:transparent;box-shadow:none;max-height:none!important}
+html.client .sheet h2{background:transparent!important;color:#0f3d2e!important;padding:4px 2px!important;font-size:18px}
+html.client .sheet .list{max-height:none!important;background:transparent}
+html.client #list .row{background:#fff;border-radius:16px;margin-bottom:10px;padding:10px;border:1px solid var(--line)}
+.voir{min-height:40px;border-radius:20px;border:0;background:#0f3d2e;color:#fff;font-weight:800;padding:0 16px;cursor:pointer;flex:none}
+html:not(.client) .voir{display:none}
+.cnav{position:fixed;left:12px;right:12px;bottom:10px;z-index:15;max-width:496px;margin:0 auto;background:#0f3d2e;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 8px 24px #0f3d2e44}
+.cnav button{min-height:56px;border:0;border-radius:20px;background:transparent;color:#fff;font-size:12px;font-weight:700;display:grid;justify-items:center;align-content:center;gap:3px;cursor:pointer}
+.cnav button[aria-current="page"]{background:#ffffff1f;color:#f39a1e}.cnav svg{width:24px;height:24px}
 </style>
-<script>window.KK_APP=(function(){try{return sessionStorage.getItem('kk-app')}catch(e){return null}})();window.KK_HOME=window.KK_APP?'./'+window.KK_APP+'/':'./index.html';</script>
+<script>window.KK_APP=(function(){try{return sessionStorage.getItem('kk-app')}catch(e){return null}})();window.KK_HOME=window.KK_APP?'./'+window.KK_APP+'/':'./index.html';if(window.KK_APP==='client'){document.documentElement.classList.add('client');/* 20:42 Sam : cet écran seulement après connexion */try{if(!sessionStorage.getItem('kk-compte')&&!(window.claude&&window.claude.use))location.replace(window.KK_HOME)}catch(e){}}</script>
 <script>/* 20:15 Sam : côté prestataire, pas de radar. */window.KK_PRESTA=(function(){try{var c=JSON.parse(sessionStorage.getItem('kk-compte')||'null');return !!(c&&c.role==='prestataire')}catch(e){return false}})();if(window.KK_PRESTA)document.documentElement.classList.add('presta');</script>
 <link rel="manifest" href="./client/manifest.webmanifest">
 <link rel="icon" href="./client/icone-192.png">
@@ -350,7 +376,7 @@ new ResizeObserver(size).observe(wrap);
 function draw(t){const x=cv.getContext('2d'),p=devicePixelRatio||1,W=cv.width/p,c=W/2,R=c-4;x.setTransform(p,0,0,p,0,0);x.clearRect(0,0,W,W);
  x.fillStyle='#7fb98e';x.beginPath();x.arc(c,c,R+3,0,7);x.fill();x.fillStyle='#0d4a2e';x.beginPath();x.arc(c,c,R,0,7);x.fill();
  x.strokeStyle='rgba(200,235,210,.45)';x.lineWidth=1;for(let i=1;i<=6;i++){x.beginPath();x.arc(c,c,R*i/6,0,7);x.stroke()}
- x.beginPath();x.moveTo(c-R,c);x.lineTo(c+R,c);x.moveTo(c,c-R);x.lineTo(c,c+R);x.stroke();
+ x.beginPath();x.moveTo(c-R,c);x.lineTo(c+R,c);x.moveTo(c,c-R);x.lineTo(c,c+R);x.stroke();if(document.documentElement.classList.contains('client')){x.save();x.setLineDash([2,4]);x.beginPath();const d=R*.7071;x.moveTo(c-d,c-d);x.lineTo(c+d,c+d);x.moveTo(c+d,c-d);x.lineTo(c-d,c+d);x.stroke();x.restore()}
  if(scanning){const ang=((t-t0)/4000*360)%360;const a=(ang-90)*Math.PI/180;
   const g=x.createConicGradient?x.createConicGradient(a-1.0,c,c):null;x.beginPath();x.moveTo(c,c);x.arc(c,c,R,a-1.0,a);x.closePath();
   if(g){g.addColorStop(0,'rgba(243,154,30,0)');g.addColorStop(.16,'rgba(243,154,30,.6)');x.fillStyle=g}else x.fillStyle='rgba(243,154,30,.35)';x.fill();
@@ -367,7 +393,7 @@ function list(){const L=$('list');$('ct').textContent=tx('found')+' ('+found.len
  if(!found.length){const p=document.createElement('p');p.className='empty';p.textContent=scanning?'…':(targets.length?tx('start'):tx('empty'));L.append(p);return}
  [...found].sort((a,b)=>a.d-b.d).forEach(pr=>{const r=document.createElement('div');r.className='row';r.tabIndex=0;r.setAttribute('role','button');r.onclick=()=>fiche(pr);r.onkeydown=e=>{if(e.key==='Enter')fiche(pr)};const who=pr.u||pr.n;const av=document.createElement('div');av.className='av';av.textContent=who.replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase()+(who.match(/\d+/)||[''])[0].slice(0,3);
   const mid=document.createElement('div');const n=document.createElement('b');n.textContent=who;const ch=document.createElement('span');ch.className='chip';const im=document.createElement('img');im.src='./assets/'+pr.ic+'.svg';im.alt='';ch.append(im,document.createTextNode(pr.m));mid.append(n,ch);
-  const me=document.createElement('div');me.className='meta';const d1=document.createElement('div');d1.textContent='📍 '+km(pr.d);const d2=document.createElement('div');d2.className=pr.dispo?'ok':'no';d2.textContent=pr.dispo?tx('dispo'):tx('occ');me.append(d1,d2);r.append(av,mid,me);L.append(r)})}
+  const me=document.createElement('div');me.className='meta';const d1=document.createElement('div');d1.textContent='📍 '+km(pr.d);const d2=document.createElement('div');d2.className=pr.dispo?'ok':'no';d2.textContent=pr.dispo?tx('dispo'):tx('occ');me.append(d1,d2);const vo=document.createElement('button');vo.type='button';vo.className='voir';vo.textContent='Voir';vo.setAttribute('aria-label','Voir '+who);vo.onclick=e=>{e.stopPropagation();fiche(pr)};r.append(av,mid,me,vo);L.append(r)})}
 function fiche(pr){play(SN['T094-clic-souris.mp3'],1.2);$('fn').textContent=pr.u||pr.n;$('fm').textContent=pr.m;$('fd').textContent=km(pr.d)+(pr.q?' · '+pr.q:'')+' · '+(pr.dispo?tx('dispo'):tx('occ'))+(pr.note?' · note '+pr.note+'/5':'');$('fiche').classList.add('open');
  $('fcontact').hidden=true;$('chat').hidden=true;$('chatlog').replaceChildren();$('callst').textContent='';$('fchoose').hidden=false;
  $('frdv').onclick=()=>{$('fiche').classList.remove('open');openRdv(pr)};
@@ -883,6 +909,33 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
 import {recognizeBm,recognizeBmPcm} from './bambara-local.mjs';
 let chk=null;
 window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;i++)n[i]=(Math.random()-.5)*.02;return recognizeBmPcm(n)},check(){if(window.claude&&window.claude.use)return Promise.resolve(false);return chk??=fetch('./assets/asr/quartz-bm-w8.onnx',{method:'HEAD'}).then(r=>r.ok).catch(()=>false)},recognize:recognizeBm};
+</script>
+<script>
+/* 20:42 Sam : appli Client, écran après connexion sur le modèle de sa maquette (radar directionnel, rayon, recherche, résultats, barre du bas). */
+(function(){if(window.KK_APP!=='client')return;const $=i=>document.getElementById(i),hd=document.querySelector('header');
+ const br=document.createElement('div');br.className='cbrand';br.innerHTML='<span class="ck" aria-hidden="true">K</span><div><b><span class="a">Kon</span><span class="o">Kon</span><span class="a">Kon</span></b><small>Bamako, Mali</small></div>';hd.prepend(br);
+ const bg=$('burger');bg.setAttribute('aria-label','Menu');hd.append(bg);
+ const dv=document.createElement('div');dv.className='cdiv';dv.setAttribute('aria-hidden','true');hd.after(dv);
+ const wrap=$('wrap'),card=document.createElement('section');card.className='ccard';card.setAttribute('aria-label','Radar directionnel');wrap.before(card);
+ const sp=(c,tx)=>{const s=document.createElement('span');s.className=c;s.textContent=tx;return s};
+ const badge=sp('cbadge',''),count=sp('ccount','');card.append(sp('ctit','Radar directionnel'),badge,sp('cnsew n','N'),sp('cnsew s','S'),sp('cnsew e','E'),sp('cnsew o','O'),wrap,count);
+ const ray=document.querySelector('.ray'),ctrl=document.querySelector('.ctrl');card.after(ray);ray.after(ctrl);
+ const crl=document.createElement('div');crl.className='crl';const l1=sp('','Rayon de recherche'),l2=sp('','');crl.append(l1,l2);ray.prepend(crl);
+ const go=document.createElement('button');go.type='button';go.className='cgo';go.textContent='Rechercher';go.onclick=()=>{const f=$('f');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))};ctrl.after(go);
+ $('q').placeholder='Je cherche un prestataire';
+ const upd=()=>{const m=/(\d+)\s*km/.exec($('rl').textContent||'');const v=m?m[1]+' km':'';badge.textContent=v;l2.textContent=v;const n=/\((\d+)\)/.exec($('ct').textContent||'');count.textContent=(n?n[1]:'0')+' prestataires autour de vous'};
+ upd();new MutationObserver(upd).observe($('rl'),{childList:true,characterData:true,subtree:true});new MutationObserver(upd).observe($('ct'),{childList:true,characterData:true,subtree:true});
+ const h2=document.querySelector('.sheet h2');const rt=sp('','Résultats à proximité');h2.prepend(rt);$('ct').style.display='none';
+ const ic={acc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H5z"/><path d="M10 20v-5h4v5"/></svg>',map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21l3-4M8 10h8"/></svg>',pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'};
+ const nav=document.createElement('nav');nav.className='cnav';nav.setAttribute('aria-label','Navigation');
+ const nb=(k,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ic[k];b.append(document.createTextNode(lbl));b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');try{play(SN['T094-clic-souris.mp3'],1)}catch(e){}fn()};return b};
+ const home=nb('acc','Accueil',()=>{try{$('rlist').hidden=true}catch(e){}scrollTo({top:0,behavior:'smooth'})});home.setAttribute('aria-current','page');
+ nav.append(home,nb('map','Carte',()=>{const ll=typeof myLL==='function'?myLL():null;window.open('https://www.google.com/maps/'+(ll?'@'+ll[0]+','+ll[1]+',15z':'place/Bamako'),'_blank','noopener')}),
+  nb('msg','Messages',()=>menuGo(/mes demandes|rencontres/i)),
+  nb('pro','Profil',()=>menuGo(/profil/i)));
+ function menuGo(re){$('burger').click();setTimeout(()=>{const b=[...document.querySelectorAll('#menu button')].find(x=>re.test(x.textContent));if(b)b.click()},80)}
+ document.body.append(nav);
+})();
 </script>
 </body>
 </html>
