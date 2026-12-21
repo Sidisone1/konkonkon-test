@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d31">
+<title>KonKonKon Admin</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icone-192.png">
+<link rel="apple-touch-icon" href="./icone-192.png">
+<style>
+:root{--g:#0f3d2e;--or:#f39a1e;--mint:#e4efe5;--bg:#f6f3ea;--line:#d9e2d6;--ink:#0f3d2e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+header{background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;font-size:22px}.logo .a{color:#6fd08a}.logo .b{color:var(--or)}
+.tag{background:#5b3fa0;color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:8px}
+header .sp{flex:1}header button{min-height:40px;border-radius:10px;border:1px solid #ffffff55;background:transparent;color:#fff;font-weight:700;padding:0 12px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+#login{max-width:360px;margin:40px auto;display:grid;gap:10px}
+label{font-weight:700;font-size:14px}input,select{min-height:44px;border-radius:10px;border:2px solid var(--line);padding:0 12px;font-size:16px;font-family:inherit;width:100%}
+.btn{min-height:46px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:900;font-size:16px;cursor:pointer;padding:0 16px}
+.btn.o{background:#fff;color:var(--g);border:2px solid var(--g)}.btn.w{background:var(--or);color:var(--g)}.btn.sm{min-height:36px;font-size:14px;padding:0 10px}
+.msg{min-height:20px;font-weight:700;color:#8a2a1a}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}nav.tabs button{min-height:42px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:800;padding:0 14px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--g);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.kpi b{display:block;font-size:30px}.kpi span{font-size:13px;color:#4a5a51}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tools>*{width:auto;flex:1 1 180px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--mint)}
+.chip{display:inline-block;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:800;background:var(--mint)}.chip.w{background:#fde3b8}.chip.r{background:#f6d0c8}
+.note{font-size:13px;color:#4a5a51;margin:10px 2px}
+</style>
+</head>
+<body>
+<header><span class="logo"><span class="a">Kon</span><span class="b">Kon</span><span class="a">Kon</span></span><span class="tag">Admin</span><span class="sp"></span><button type="button" id="out" hidden>Déconnexion</button></header>
+<main>
+<form id="login" class="card" autocomplete="on">
+ <h1 style="margin:0;font-size:22px">Administration</h1>
+ <p class="note" style="margin:0">Réservé aux comptes administrateurs. Les comptes demandeur et prestataire sont refusés.</p>
+ <label for="u">Nom d’utilisateur</label><input id="u" autocomplete="username" required>
+ <label for="p">Mot de passe</label><input id="p" type="password" autocomplete="current-password" required>
+ <button class="btn" type="submit" id="go">Se connecter</button>
+ <p class="msg" id="lmsg" role="status"></p>
+</form>
+<section id="app" hidden>
+ <nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-t="tdb" aria-selected="true">Tableau de bord</button>
+  <button role="tab" data-t="cpt" aria-selected="false">Comptes</button>
+  <button role="tab" data-t="ren" aria-selected="false">Demandes</button>
+  <button role="tab" data-t="sig" aria-selected="false">Signalements</button>
+  <button role="tab" data-t="kc" aria-selected="false">K-Coins (test)</button>
+ </nav>
+ <p class="msg" id="amsg" role="status"></p>
+ <div id="tdb"><div class="kpis" id="kpis"></div><p class="note">Les messages et vocaux des utilisateurs ne sont pas lisibles ici : seuls leur nombre est compté. Les vocaux sont archivés à vie ; leur consultation n’est pas prévue dans l’admin.</p></div>
+ <div id="cpt" hidden><div class="tools"><input id="cq" placeholder="Rechercher un nom ou un métier" aria-label="Rechercher"><select id="cr" aria-label="Rôle"><option value="">Tous les rôles</option><option value="demandeur">Demandeurs</option><option value="prestataire">Prestataires</option><option value="admin">Admins</option></select><button class="btn sm" type="button" id="cgo">Chercher</button></div><div class="tw"><table><thead><tr><th>N°</th><th>Nom</th><th>Rôle</th><th>Métier</th><th>Quartier</th><th>Disponible</th><th>Rencontres</th><th>Créé le</th></tr></thead><tbody id="ctb"></tbody></table></div></div>
+ <div id="ren" hidden><div class="tools"><select id="rs" aria-label="Statut"><option value="">Tous les statuts</option><option value="ouverte">Ouvertes</option><option value="annulee">Annulées</option><option value="terminee">Terminées</option></select><button class="btn sm" type="button" id="rgo">Afficher</button></div><div class="tw"><table><thead><tr><th>Date</th><th>Demandeur</th><th>Prestataire</th><th>Service</th><th>Statut</th><th>Acceptée</th><th>Messages</th><th></th></tr></thead><tbody id="rtb"></tbody></table></div></div>
+ <div id="sig" hidden><div class="tw"><table><thead><tr><th>Date</th><th>Auteur</th><th>Motif</th><th>Statut</th><th></th></tr></thead><tbody id="stb"></tbody></table></div></div>
+ <div id="kc" hidden><div class="card"><b>K-Coins en mode test</b><p class="note">1 K-Coin = 25 FCFA. Aujourd’hui les soldes de test sont gardés dans chaque téléphone, pas dans la base : l’admin ne peut pas encore les voir ni les modifier. Il faudra une table de portefeuille quand le vrai paiement sera branché.</p></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+ var SB_URL='https://xnnumqzocuhtajnpcgev.supabase.co',SB_KEY='sb_publishable_1W4587XHTuiXn1W_1da_EA_ppYPN6US';
+ var c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+ var $=function(i){return document.getElementById(i)};
+ function td(v){var e=document.createElement('td');if(v instanceof Node)e.append(v);else e.textContent=v==null?'—':String(v);return e}
+ function chip(t,k){var s=document.createElement('span');s.className='chip'+(k?' '+k:'');s.textContent=t;return s}
+ function dt(x){try{return new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}catch(e){return x}}
+ function err(e){var m=(e&&e.message)||String(e);$('amsg').textContent=/réservé|42501|permission/i.test(m)?'Accès réservé aux administrateurs.':/function .* does not exist|Could not find the function/i.test(m)?'L’admin n’est pas encore activé dans la base (migration à appliquer).':'Erreur : '+m}
+ async function rpc(n,a){var r=await c.rpc(n,a||{});if(r.error)throw r.error;return r.data}
+ $('login').onsubmit=async function(e){e.preventDefault();$('go').disabled=true;$('lmsg').textContent='Connexion…';
+  try{var r=await c.auth.signInWithPassword({email:$('u').value.trim().toLowerCase()+'@konkonkon.test',password:'kk-'+$('p').value+'-kon'});
+   if(r.error){$('lmsg').textContent='Nom d’utilisateur ou mot de passe incorrect.';return}
+   try{await rpc('admin_tableau')}catch(x){await c.auth.signOut();var m=(x&&x.message)||'';$('lmsg').textContent=/réservé|42501/i.test(m)?'Ce compte n’est pas administrateur : accès refusé.':/does not exist|Could not find/i.test(m)?'L’admin n’est pas encore activé dans la base (migration à appliquer).':'Erreur : '+m;return}
+   $('lmsg').textContent='';$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;$('p').value='';show('tdb')}
+  finally{$('go').disabled=false}};
+ $('out').onclick=async function(){await c.auth.signOut();location.reload()};
+ document.querySelectorAll('nav.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+ function show(t){document.querySelectorAll('nav.tabs button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.t===t))});['tdb','cpt','ren','sig','kc'].forEach(function(x){$(x).hidden=x!==t});$('amsg').textContent='';({tdb:loadTdb,cpt:loadCpt,ren:loadRen,sig:loadSig}[t]||function(){})()}
+ var LBL={demandeurs:'Demandeurs',prestataires:'Prestataires',prestataires_disponibles:'Prestataires disponibles',rencontres_ouvertes:'Demandes ouvertes',rencontres_24h:'Demandes (24 h)',messages_24h:'Messages (24 h)',signalements_ouverts:'Signalements ouverts'};
+ async function loadTdb(){try{var d=await rpc('admin_tableau');var k=$('kpis');k.replaceChildren();Object.keys(LBL).forEach(function(x){var e=document.createElement('div');e.className='kpi';var b=document.createElement('b');b.textContent=d[x]==null?'—':d[x];var s=document.createElement('span');s.textContent=LBL[x];e.append(b,s);k.append(e)})}catch(e){err(e)}}
+ async function loadCpt(){try{var rows=await rpc('admin_comptes',{p_recherche:$('cq').value.trim()||null,p_role:$('cr').value||null});var tb=$('ctb');tb.replaceChildren();
+  rows.forEach(function(r){var tr=document.createElement('tr');var dis=document.createTextNode('—');if(r.role==='prestataire'){dis=document.createElement('button');dis.type='button';dis.className='btn sm '+(r.disponible?'':'o');dis.textContent=r.disponible?'Oui':'Non';dis.setAttribute('aria-label',(r.disponible?'Rendre indisponible ':'Rendre disponible ')+r.nom_utilisateur);dis.onclick=async function(){try{await rpc('admin_disponibilite',{p_compte:r.id,p_dispo:!r.disponible});loadCpt()}catch(e){err(e)}}}
+   tr.append(td(r.id),td(r.nom_utilisateur),td(chip(r.role,r.role==='admin'?'w':'')),td(r.metier),td(r.quartier),td(dis),td(r.rencontres),td(dt(r.cree_le)));tb.append(tr)})}catch(e){err(e)}}
+ $('cgo').onclick=loadCpt;$('cq').onkeydown=function(e){if(e.key==='Enter')loadCpt()};
+ async function loadRen(){try{var rows=await rpc('admin_rencontres',{p_statut:$('rs').value||null});var tb=$('rtb');tb.replaceChildren();
+  rows.forEach(function(r){var tr=document.createElement('tr');var act=document.createTextNode('');if(r.statut==='ouverte'){act=document.createElement('button');act.type='button';act.className='btn sm o';act.textContent='Fermer';act.onclick=async function(){if(!confirm('Fermer cette demande ?'))return;try{await rpc('admin_fermer_rencontre',{p_id:r.id});loadRen()}catch(e){err(e)}}}
+   tr.append(td(dt(r.cree_le)),td(r.demandeur),td(r.prestataire),td(r.metier),td(chip(r.statut,r.statut==='ouverte'?'w':'')),td(r.acceptee?'Oui':'Non'),td(r.messages),td(act));tb.append(tr)})}catch(e){err(e)}}
+ $('rgo').onclick=loadRen;
+ async function loadSig(){try{var rows=await rpc('admin_signalements');var tb=$('stb');tb.replaceChildren();if(!rows.length){var tr=document.createElement('tr');var t=td('Aucun signalement.');t.colSpan=5;tr.append(t);tb.append(tr)}
+  rows.forEach(function(r){var tr=document.createElement('tr');var a=document.createElement('span');if(r.statut==='ouvert'){[['traite','Traité'],['rejete','Rejeter']].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn sm '+(x[0]==='rejete'?'o':'');b.textContent=x[1];b.style.marginRight='6px';b.onclick=async function(){try{await rpc('admin_traiter_signalement',{p_id:r.id,p_statut:x[0]});loadSig()}catch(e){err(e)}};a.append(b)})}
+   tr.append(td(dt(r.cree_le)),td(r.auteur),td(r.motif),td(chip(r.statut,r.statut==='ouvert'?'r':'')),td(a));tb.append(tr)})}catch(e){err(e)}}
+})();
+</script>
+</body>
+</html>
