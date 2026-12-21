@@ -446,7 +446,7 @@ function welcomeMode(back=newProfile,selectedRole=null){
 function homeAfterDoor(){return newProfile()}
 document.documentElement.lang=pref.lang;
 function start(){
- {const iv=/^#inv-([0-9a-f]{6,32})-s(\d{1,3})$/.exec(location.hash||'');if(iv){const sv=(window.KK_SERVICES||[])[+iv[2]]||'';try{sessionStorage.setItem('kk-invite',JSON.stringify({code:iv[1],service:sv}))}catch{}doorOpened=true;return auth('prestataire','signup')}}
+ {const iv=/^#inv-([0-9a-f]{6,32})-s(\d{1,3})$/.exec(location.hash||'');if(iv){/* 22:20 Sam : un lien de parrainage (-s999) ouvre la création de compte de l'appli en cours ; le code du parrain est gardé pour l'inscription. */const par=iv[2]==='999';const sv=par?'Parrainage':((window.KK_SERVICES||[])[+iv[2]]||'');try{sessionStorage.setItem('kk-invite',JSON.stringify({code:iv[1],service:sv,parrainage:par}))}catch{}doorOpened=true;return auth(par?(window.KK_APP==='prestataire'?'prestataire':'demandeur'):'prestataire','signup')}}
  if(doorOpened)return homeAfterDoor();
  info('');
  const m=show(L('Porte KonKonKon','KonKonKon ka da','KonKonKon door'));document.documentElement.dataset.entry='door';m.classList.add('entry-door');m.querySelector('h1').classList.add('kk-visually-hidden');
@@ -652,7 +652,7 @@ function auth(r,mode='login',flash='',keep=''){
  /* 22:01 Sam, écran 12 A : à la connexion, l'anti-robot ne sort qu'en cas de doute (après 2 essais ratés sur ce téléphone). La création de compte le garde. */
  const ESS='kk-essais-connexion',essais=()=>+(sessionStorage.getItem(ESS)||0);const doute=signup||essais()>=2;
  let invite=null;try{invite=JSON.parse(sessionStorage.getItem('kk-invite')||'null')}catch{}
- if(signup&&invite)m.insertBefore(mk('p',L('Invitation reçue pour le service : ',null,'Invitation for the service: ')+invite.service,'auth-hint'),f);if(signup)pw.minLength=6;
+ if(signup&&invite)m.insertBefore(mk('p',invite.parrainage?L('Un ami t’invite sur KonKonKon : crée ton compte.',null,'A friend invited you to KonKonKon: create your account.'):L('Invitation reçue pour le service : ',null,'Invitation for the service: ')+invite.service,'auth-hint'),f);if(signup)pw.minLength=6;
  let pw2=null;if(signup){pw.autocomplete='new-password';const l3=mk('label',L('Confirmer le mot de passe',null,'Confirm password'));pw2=mk('input');pw2.type='password';pw2.required=true;pw2.autocomplete='new-password';l3.append(pw2);f.append(l3)}
  const x1=2+Math.floor(Math.random()*8),x2=1+Math.floor(Math.random()*9);
  const cap=mk('fieldset',null,'captcha');cap.append(mk('legend',L('Vérification anti-robot (maquette)',null,'Anti-robot check (mockup)')));
@@ -667,7 +667,7 @@ function auth(r,mode='login',flash='',keep=''){
   if(kdb){sb.disabled=true;msg.textContent=L('Connexion à la base…',null,'Contacting the database…');
    try{
     if(signup){if(pw.value!==pw2.value){sb.disabled=false;msg.textContent=L('Les deux mots de passe ne sont pas pareils.',null,'The two passwords do not match.');return}
-     const rows=await kdb.signup(name,pw.value,r);if(rows[0]){saveCompte(rows[0]);guard(()=>enterAs(rows[0].nom_utilisateur,rows[0].role,true));return}}
+     const rows=await kdb.signup(name,pw.value,r);if(rows[0]){saveCompte(rows[0]);if(invite&&invite.parrainage&&/^[0-9a-f]{6,32}$/.test(invite.code||''))try{await kdb.sql("select public.enregistrer_parrainage('"+invite.code+"')")}catch{}/* sans effet tant que la migration parrainage n'est pas appliquée */guard(()=>enterAs(rows[0].nom_utilisateur,rows[0].role,true));return}}
     else{const rows=await kdb.login(name,pw.value);if(rows[0]&&wrongApp(rows[0].role)){try{await kdb.logout?.()}catch{}try{await window.kkDb?.logout?.()}catch{}sb.disabled=false;void window.kkSon?.('err');msg.textContent=wrongApp(rows[0].role);return}if(rows[0]){saveCompte(rows[0]);guard(()=>enterAs(rows[0].nom_utilisateur,rows[0].role,false));return}
      sb.disabled=false;void window.kkSon?.('err');msg.textContent=L('Nom d’utilisateur ou mot de passe incorrect.',null,'Wrong username or password.');return}
    }catch(x){sb.disabled=false;if(!x.offline){void window.kkSon?.('err');msg.textContent=signup?L('Inscription refusée : ce nom est peut-être déjà pris, ou trop court (3 lettres, mot de passe 4 au moins).',null,'Sign-up refused: name taken or too short.'):L('La base a refusé la demande. Réessaie.',null,'The database refused. Try again.');return}offline=true}
