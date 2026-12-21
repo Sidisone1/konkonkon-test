@@ -289,6 +289,41 @@ html.client .sheet h2 .ctri{margin-left:auto;font-size:12px;font-weight:500;colo
 #call .cgest button{touch-action:none;position:relative}
 #call .cgest button.hold::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#fff var(--p,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 60%,#000 61%);mask:radial-gradient(circle,transparent 60%,#000 61%)}
 @media (prefers-reduced-motion:reduce){.cgest .up{animation:none}}
+
+/* 21:21 Sam : C partout */
+/* Après recherche C : le radar reste grand, la liste est dans un volet à tirer vers le haut */
+html.client.kk-res .ccard .wrap{max-width:440px}
+html.client.kk-res .ccard{padding:52px 22px 30px}
+html.client.kk-res .sheet{position:fixed!important;left:0;right:0;bottom:66px;margin:0 auto!important;max-width:520px;z-index:12;background:#fff!important;border-radius:22px 22px 0 0;box-shadow:0 -10px 26px #0f3d2e33!important;padding:4px 12px 6px!important}
+html.client.kk-res .sheet .grip{display:block!important;width:48px;height:5px;background:#c9d3cc;opacity:1;margin:4px auto 2px;cursor:grab}
+html.client.kk-res .sheet h2{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+html.client.kk-res .sheet .list{max-height:24vh;transition:max-height .25s ease}
+html.client.kk-res .sheet.up .list{max-height:62vh}
+html.client.kk-res body{padding-bottom:34vh}
+/* Barre du bas C : gros bouton Radar */
+.cnav.cbig{grid-template-columns:repeat(4,1fr);align-items:end;overflow:visible}
+.cnav.cbig button.big{position:relative}
+.cnav.cbig button.big svg{width:30px;height:30px;box-sizing:content-box;padding:12px;border-radius:50%;background:#f39a1e;color:#0f3d2e;margin-top:-30px;border:4px solid var(--bg)}
+.cnav.cbig button.big[aria-current="page"]{background:transparent}
+/* Appel C : « Maintiens pour … » */
+.cgest .up,.cgest small{display:none}
+/* (fiche C abandonnée : Sam a choisi B) */
+.fvoice{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff3d9;border-radius:16px;padding:8px 10px;color:#0f3d2e;font:700 14px system-ui;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;margin:8px 0}
+.fvoice img{width:52px;height:52px;flex:none;pointer-events:none}
+.fvoice small{display:block;font-weight:400;font-size:12px;color:#4d6b5f}
+.kkrec{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:80;background:#c0392b;color:#fff;border-radius:22px;padding:10px 16px;font:700 14px system-ui;box-shadow:0 6px 18px #0005}
+.kkrec[hidden]{display:none}
+
+/* 21:22 Sam : fiche du prestataire B — page entière avec petite carte du trajet en haut */
+#fiche.open{backdrop-filter:none}
+#fiche nav.sheet{position:fixed!important;inset:0!important;margin:0 auto!important;width:100%!important;max-width:520px!important;height:100%!important;max-height:100vh!important;border-radius:0!important;padding:0 16px 22px!important;box-shadow:none!important;background:var(--bg)!important;color:var(--ink)}
+#fiche nav.sheet .grab{display:none}
+#fiche .shtop{position:sticky;top:0;z-index:3;background:#0f3d2e;margin:0 -16px;padding:8px 12px;align-items:center}
+#fiche .shtop .ib{background:#ffffff1f;border-color:#ffffff55;color:#fff}
+.fmap{height:180px;margin:0 -16px 12px;background:#e4efe5;position:relative;overflow:hidden}
+.fmap svg{position:absolute;inset:0;width:100%;height:100%}
+.fmap .lf{position:absolute;inset:0}
+.fmap .fdist{position:absolute;right:10px;bottom:8px;z-index:500;background:#0f3d2e;color:#fff;border-radius:12px;padding:3px 10px;font:700 13px system-ui}
 </style>
 <script>window.KK_APP=(function(){try{return sessionStorage.getItem('kk-app')}catch(e){return null}})();window.KK_HOME=window.KK_APP?'./'+window.KK_APP+'/':'./index.html';if(window.KK_APP==='client'){document.documentElement.classList.add('client');/* 20:42 Sam : cet écran seulement après connexion */try{if(!sessionStorage.getItem('kk-compte')&&!(window.claude&&window.claude.use))location.replace(window.KK_HOME)}catch(e){}}</script>
 <script>/* 20:15 Sam : côté prestataire, pas de radar. */window.KK_PRESTA=(function(){try{var c=JSON.parse(sessionStorage.getItem('kk-compte')||'null');return !!(c&&c.role==='prestataire')}catch(e){return false}})();if(window.KK_PRESTA)document.documentElement.classList.add('presta');</script>
@@ -505,7 +540,7 @@ function list(){const L=$('list');$('ct').textContent=tx('found')+' ('+found.len
  [...found].sort((a,b)=>a.d-b.d).forEach(pr=>{const r=document.createElement('div');r.className='row';r.tabIndex=0;r.setAttribute('role','button');r.onclick=()=>fiche(pr);r.onkeydown=e=>{if(e.key==='Enter')fiche(pr)};const who=pr.u||pr.n;const av=document.createElement('div');av.className='av';av.textContent=who.replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase()+(who.match(/\d+/)||[''])[0].slice(0,3);
   const mid=document.createElement('div');const n=document.createElement('b');n.textContent=who;const ch=document.createElement('span');ch.className='chip';const im=document.createElement('img');im.src='./assets/'+pr.ic+'.svg';im.alt='';ch.append(im,document.createTextNode(pr.m+(pr.q?' · '+pr.q:'')));mid.append(n,ch);
   const me=document.createElement('div');me.className='meta';const d1=document.createElement('div');d1.textContent='📍 '+km(pr.d);const d2=document.createElement('div');d2.className=pr.dispo?'ok':'no';d2.textContent=pr.dispo?tx('dispo'):tx('occ');me.append(d1,d2);if(pr.note){const d0=document.createElement('div');d0.className='nt';d0.textContent='◆ '+String(pr.note).replace('.',',');me.prepend(d0)}const vo=document.createElement('button');vo.type='button';vo.className='voir';vo.textContent='Voir';vo.setAttribute('aria-label','Voir '+who);vo.onclick=e=>{e.stopPropagation();fiche(pr)};r.append(av,mid,me,vo);L.append(r)})}
-function fiche(pr){play(SN['T094-clic-souris.mp3'],1.2);$('fn').textContent=pr.u||pr.n;$('fm').textContent=pr.m;$('fd').textContent=km(pr.d)+(pr.q?' · '+pr.q:'')+' · '+(pr.dispo?tx('dispo'):tx('occ'))+(pr.note?' · note '+pr.note+'/5':'');$('fiche').classList.add('open');
+function fiche(pr){window.KK_FPR=pr;try{document.dispatchEvent(new Event('kk:fiche'))}catch(e){}play(SN['T094-clic-souris.mp3'],1.2);$('fn').textContent=pr.u||pr.n;$('fm').textContent=pr.m;$('fd').textContent=km(pr.d)+(pr.q?' · '+pr.q:'')+' · '+(pr.dispo?tx('dispo'):tx('occ'))+(pr.note?' · note '+pr.note+'/5':'');$('fiche').classList.add('open');
  $('fcontact').hidden=true;$('chat').hidden=true;$('chatlog').replaceChildren();$('callst').textContent='';$('fchoose').hidden=false;
  $('frdv').onclick=()=>{$('fiche').classList.remove('open');openRdv(pr)};
  {const F=LS.get('favs',[]),u=pr.u||pr.n,has=F.some(x=>x.u===u);$('ffav').textContent=has?'★':'☆';$('ffav').setAttribute('aria-label',has?'Dans mes favoris':'Ajouter aux favoris');$('ffav').onclick=()=>{const F2=LS.get('favs',[]);const i=F2.findIndex(x=>x.u===u);if(i<0){F2.unshift({u,m:pr.m});sfx('T012-interrupteur.mp3')}else{F2.splice(i,1);sfx('T104-tampon.mp3')}LS.set('favs',F2);$('ffav').textContent=i<0?'★':'☆';$('ffav').setAttribute('aria-label',i<0?'Dans mes favoris':'Ajouter aux favoris');st(i<0?'Ajouté aux favoris.':'Retiré des favoris.')}}
@@ -1136,6 +1171,48 @@ window.kkBmModel={warm(){const n=new Float32Array(16000);for(let i=0;i<n.length;
   ['pointerup','pointercancel'].forEach(t=>btn.addEventListener(t,()=>{if(!done)cancel()}));
   const w=document.createElement('span');w.className='cgest';btn.before(w);const up=document.createElement('span');up.className='up';up.textContent='↑';const l=document.createElement('span');l.textContent=label;const s=document.createElement('small');s.textContent='maintenir ou glisser ↑';w.append(up,btn,l,s)}
  gesture($('cacc'),'Prendre');gesture($('cdec'),'Raccrocher');gesture($('chang'),'Raccrocher');
+})();
+</script>
+<script>
+/* 21:21 Sam : C partout (après recherche, barre du bas, appel, fiche) */
+(function(){const $=i=>document.getElementById(i);
+ if(window.KK_APP==='client'){
+  /* volet à tirer */
+  const sh=document.querySelector('section.sheet'),h2=sh&&sh.querySelector('h2'),gr=sh&&sh.querySelector('.grip');
+  if(sh&&h2){const tog=v=>sh.classList.toggle('up',v);let y0=null;
+   [h2,gr].forEach(el=>{if(!el)return;el.addEventListener('pointerdown',e=>{y0=e.clientY});el.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy<-25)tog(true);else if(dy>25)tog(false);else tog(!sh.classList.contains('up'))})});
+   const tri=h2.querySelector('.ctri');if(tri)tri.textContent='Tire vers le haut ↑';
+   new MutationObserver(()=>{if(!document.documentElement.classList.contains('kk-res'))tog(false)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});}
+  /* barre du bas : Accueil, Notifications, gros Radar, Profil */
+  const nav=document.querySelector('.cnav');
+  if(nav){const bs=[...nav.querySelectorAll('button')];const by=t=>bs.find(b=>b.textContent.trim()===t);const a=by('Accueil'),n=by('Notifications'),r=by('Radar'),p=by('Profil');
+   if(a&&n&&r&&p){nav.append(a,n,r,p);nav.classList.add('cbig');r.classList.add('big');r.setAttribute('aria-label','Radar')}}
+ }
+ /* appel C : libellés « Maintiens pour … » */
+ document.querySelectorAll('.cgest').forEach(w=>{const b=w.querySelector('button');const l=w.children[2];if(!b||!l)return;l.textContent=b.id==='cacc'?'Maintiens pour prendre':'Maintiens pour raccrocher'});
+})();
+</script>
+<script>
+/* 21:22 Sam : fiche B — petite carte du trajet (toi, le prestataire) en haut de la page */
+(function(){const $=i=>document.getElementById(i);const top=document.querySelector('#fiche .shtop');if(!top)return;
+ const box=document.createElement('div');box.className='fmap';box.setAttribute('aria-label','Carte du trajet');top.after(box);let map=null;
+ const draw=()=>{const pr=window.KK_FPR;if(!pr)return;box.replaceChildren();
+  const ll=typeof myLL==='function'?myLL():null;let la=pr.lat,lo=pr.lon;
+  if(!(la&&lo)&&ll){const r=(pr.b||0)*Math.PI/180;la=ll[0]+pr.d/111*Math.cos(r);lo=ll[1]+pr.d/(111*Math.cos(ll[0]*Math.PI/180))*Math.sin(r)}
+  const d=document.createElement('span');d.className='fdist';d.textContent=(+pr.d||0).toFixed(1).replace('.',',')+' km';
+  /* dessin simple : toi en vert, le prestataire en orange, trajet en pointillé */
+  const b=(pr.b||45)*Math.PI/180,x2=50+38*Math.sin(b),y2=50-38*Math.cos(b);
+  box.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h100M0 70h100M30 0v100M70 0v100" stroke="#cfe3d4" stroke-width="1.2"/><path d="M50 50L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="#1f8f4e" stroke-width="1.6" stroke-dasharray="3 2" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+  const dot=(x,y,c,l)=>{const s=document.createElement('span');s.style.cssText='position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%);display:grid;justify-items:center;font:700 11px system-ui;color:#0f3d2e';s.innerHTML='<i style="width:14px;height:14px;border-radius:50%;background:'+c+';border:3px solid #fff;box-shadow:0 1px 4px #0005"></i>';const t=document.createElement('span');t.textContent=l;s.append(t);box.append(s)};
+  dot(50,50,'#1f8f4e','Toi');dot(x2,y2,'#f39a1e',pr.u||pr.n);box.append(d);
+  /* vraie carte si possible */
+  if(ll&&la&&lo&&typeof leaflet==='function'){leaflet().then(L=>{if(window.KK_FPR!==pr)return;const div=document.createElement('div');div.className='lf';box.prepend(div);
+   try{if(map){map.remove();map=null}map=L.map(div,{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+    L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#1f8f4e',fillOpacity:1}).addTo(map);L.circleMarker([la,lo],{radius:8,color:'#fff',weight:3,fillColor:'#f39a1e',fillOpacity:1}).addTo(map);
+    L.polyline([ll,[la,lo]],{color:'#1f8f4e',weight:3,dashArray:'6 6'}).addTo(map);map.fitBounds([ll,[la,lo]],{padding:[28,28]});
+    box.querySelectorAll('svg,span').forEach(e=>{if(!e.classList.contains('fdist')&&!e.closest('.lf'))e.remove()})}catch(e){div.remove()}}).catch(()=>{})}
+ };
+ document.addEventListener('kk:fiche',()=>setTimeout(draw,30));
 })();
 </script>
 </body>
