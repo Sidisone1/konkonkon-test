@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../sons-autorises.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d31">
+<title>KonKonKon Admin</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icone-192.png">
+<link rel="apple-touch-icon" href="./icone-192.png">
+<link rel="stylesheet" href="../code-par-ecran/admin-index/01-styles.css">
+</head>
+<body>
+<header><span class="logo"><span class="a">Kon</span><span class="b">Kon</span><span class="a">Kon</span></span><span class="tag">Admin</span><span class="sp"></span><button type="button" id="out" hidden>Déconnexion</button></header>
+<main>
+<form id="login" class="card" autocomplete="on">
+ <h1 style="margin:0;font-size:22px">Administration</h1>
+ <p class="note" style="margin:0">Réservé aux comptes administrateurs. Les comptes demandeur et prestataire sont refusés.</p>
+ <label for="u">Nom d’utilisateur</label><input id="u" autocomplete="username" required>
+ <label for="p">Mot de passe</label><input id="p" type="password" autocomplete="current-password" required>
+ <button class="btn" type="submit" id="go">Se connecter</button>
+ <p class="msg" id="lmsg" role="status"></p>
+</form>
+<section id="app" hidden>
+ <nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-t="tdb" aria-selected="true">Tableau de bord</button>
+  <button role="tab" data-t="cpt" aria-selected="false">Comptes</button>
+  <button role="tab" data-t="ren" aria-selected="false">Demandes</button>
+  <button role="tab" data-t="sig" aria-selected="false">Signalements</button>
+  <button role="tab" data-t="kc" aria-selected="false">K-Coins (test)</button>
+ </nav>
+ <p class="msg" id="amsg" role="status"></p>
+ <div id="tdb"><div class="kpis" id="kpis"></div><p class="note">Les messages et vocaux des utilisateurs ne sont pas lisibles ici : seuls leur nombre est compté. Les vocaux sont archivés à vie ; leur consultation n’est pas prévue dans l’admin.</p></div>
+ <div id="cpt" hidden><div class="tools"><input id="cq" placeholder="Rechercher un nom ou un métier" aria-label="Rechercher"><select id="cr" aria-label="Rôle"><option value="">Tous les rôles</option><option value="demandeur">Demandeurs</option><option value="prestataire">Prestataires</option><option value="admin">Admins</option></select><button class="btn sm" type="button" id="cgo">Chercher</button></div><div class="tw"><table><thead><tr><th>N°</th><th>Nom</th><th>Rôle</th><th>Métier</th><th>Quartier</th><th>Disponible</th><th>Rencontres</th><th>Créé le</th></tr></thead><tbody id="ctb"></tbody></table></div></div>
+ <div id="ren" hidden><div class="tools"><select id="rs" aria-label="Statut"><option value="">Tous les statuts</option><option value="ouverte">Ouvertes</option><option value="annulee">Annulées</option><option value="terminee">Terminées</option></select><button class="btn sm" type="button" id="rgo">Afficher</button></div><div class="tw"><table><thead><tr><th>Date</th><th>Demandeur</th><th>Prestataire</th><th>Service</th><th>Statut</th><th>Acceptée</th><th>Messages</th><th></th></tr></thead><tbody id="rtb"></tbody></table></div></div>
+ <div id="sig" hidden><div class="tw"><table><thead><tr><th>Date</th><th>Auteur</th><th>Motif</th><th>Statut</th><th></th></tr></thead><tbody id="stb"></tbody></table></div></div>
+ <div id="kc" hidden><div class="card"><b>K-Coins en mode test</b><p class="note">1 K-Coin = 25 FCFA. Aujourd’hui les soldes de test sont gardés dans chaque téléphone, pas dans la base : l’admin ne peut pas encore les voir ni les modifier. Il faudra une table de portefeuille quand le vrai paiement sera branché.</p></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../code-par-ecran/admin-index/02-panel-admin.js"></script>
+</body>
+</html>

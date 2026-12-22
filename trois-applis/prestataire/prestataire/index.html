@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr" data-entry="door"><meta charset="utf-8"><base href="../"><script src="sons-autorises.js"></script><script>
+window.KK_APP = "prestataire";
+
+try {
+ sessionStorage.setItem("kk-app", "prestataire");
+} catch (e) {}
+</script><link rel="icon" href="./prestataire/icone-192.png"><link rel="apple-touch-icon" href="./prestataire/icone-192.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103b30"><title>KonKonKon Prestataire</title><meta name="claude:search" content="Prototype interactif d’une application mobile de mise en relation entre clients et prestataires de services. On frappe trois fois à une porte, on choisit son rôle, on lance un radar sonore qui fait apparaître des prestataires fictifs, puis on ouvre une fiche et une conversation. Interface sombre ou claire avec icônes au style bogolan, menu, langues et mode vocal."><script src="code-par-ecran/prestataire-index/01-apercu-claude.js"></script>
+<script src="code-par-ecran/prestataire-index/02-sons-de-la-porte-integres.js"></script><script src="code-par-ecran/prestataire-index/03-sons-d-action-du-depot.js"></script>
+<script src="code-par-ecran/prestataire-index/04-base-de-test-supabase-konkonkon.js"></script>
+<link rel="manifest" href="./prestataire/manifest.webmanifest"><link rel="stylesheet" href="./style.css?v=185">
+<link rel="stylesheet" href="./carte-rencontre.css?v=166">
+<link rel="stylesheet" href="./gestes-icones.css?v=166">
+<header><div class="topbar"><div class="topbar-start"><button id="navmenu" class="top-icon" aria-label="Menu" aria-haspopup="dialog"><img src="./assets/MAHdkA9AYKY.webp" alt=""></button><button type="button" id="languageBadge" class="top-icon language-badge" aria-label="Changer de langue : Français" aria-haspopup="dialog">FR</button></div><button type="button" id="flow" class="wordmark" aria-label="Accueil KonKonKon"><strong>Kon<span>Kon</span>Kon</strong><small>DES OPPORTUNITÉS PLUS PROCHES</small></button><nav aria-label="Commandes rapides"><button id="notifications" class="top-icon" aria-label="Notifications"><img src="./assets/MAHdkO7t6EA.webp" alt=""></button><button id="theme" class="top-icon" aria-pressed="false" aria-label="Mode nuit"><img src="./assets/MAHdkCiS_m4.webp" alt=""></button></nav></div></header>
+<main><p id="notice" role="status"></p><section id="mount"></section></main>
+<dialog id="panel" aria-labelledby="panel-title"></dialog>
+<footer>KonKonKon V3 Simple · Aperçu privé. Le radar utilise des positions approximatives, avec votre autorisation.</footer><script src="code-par-ecran/prestataire-index/05-cote-prestataire-sur-l-accueil.js"></script><script src="code-par-ecran/prestataire-index/06-bambara-pour-tout-le-parcours.js"></script><script type="module" src="./app.mjs?v=198"></script></html>

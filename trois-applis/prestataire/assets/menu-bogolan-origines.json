@@ -1,0 +1,141 @@
+{
+  "menu-historique.svg": {
+    "path": "design/bogolan/lot-10-valide.json",
+    "child": "historique",
+    "git_blob": "5ee4409238129b8612fd2eaf3d4ec73f5ce07c27"
+  },
+  "menu-rendezvous.svg": {
+    "path": "design/bogolan/lot-34-valide.json",
+    "child": "pending",
+    "git_blob": "fbb45c0dcf3b54eb4775468927286c6aa47156c7"
+  },
+  "menu-favoris.svg": {
+    "path": "design/bogolan/lot-10-valide.json",
+    "child": "favoris",
+    "git_blob": "5ee4409238129b8612fd2eaf3d4ec73f5ce07c27"
+  },
+  "menu-profil.svg": {
+    "path": "design/bogolan/lot-05-valide.json",
+    "child": "profil",
+    "git_blob": "7da8c495cc6dbac7711c1104e3f4eac54a39b13c"
+  },
+  "menu-parametres.svg": {
+    "path": "design/bogolan/lot-11-valide.json",
+    "child": "parametres",
+    "git_blob": "11e23da862e921a105c60d0b075aedaa0fc68e6e"
+  },
+  "menu-aide.svg": {
+    "path": "design/bogolan/lot-13-valide.json",
+    "child": "aide",
+    "git_blob": "d938d3daa4a5bea8de321de295164e03234e7576"
+  },
+  "menu-roles.svg": {
+    "path": "design/bogolan/lot-30-valide.json",
+    "child": "transfer",
+    "git_blob": "1ee918b3a26d0a0f8239ebab43be102dde7356eb"
+  },
+  "menu-services.svg": {
+    "path": "design/bogolan/lot-25-valide.json",
+    "child": "options",
+    "git_blob": "7ab77c8336a7f4395738e3eadfb730edddfd618e"
+  },
+  "menu-avis.svg": {
+    "path": "design/bogolan/lot-25-valide.json",
+    "child": "report",
+    "git_blob": "7ab77c8336a7f4395738e3eadfb730edddfd618e"
+  },
+  "menu-parrainage.svg": {
+    "path": "design/bogolan/lot-09-valide.json",
+    "child": "parrainage",
+    "git_blob": "5c44e3592d0ab57d3d9d01aabbf5ccd6de6e6476"
+  },
+  "menu-confidentialite.svg": {
+    "path": "design/bogolan/lot-11-valide.json",
+    "child": "confidentialite",
+    "git_blob": "11e23da862e921a105c60d0b075aedaa0fc68e6e"
+  },
+  "menu-securite.svg": {
+    "path": "design/bogolan/lot-12-valide.json",
+    "child": "securite",
+    "git_blob": "528df349e60f3d3547485ebde58f2e587893e1de"
+  },
+  "menu-messages.svg": {
+    "path": "design/bogolan/lot-14-valide.json",
+    "child": "messagerie",
+    "git_blob": "4164c2d19114993325ed0f344cabf26814dd139a"
+  },
+  "menu-support.svg": {
+    "path": "design/bogolan/lot-13-valide.json",
+    "child": "assistance",
+    "git_blob": "d938d3daa4a5bea8de321de295164e03234e7576"
+  },
+  "menu-telephone.svg": {
+    "path": "design/bogolan/lot-14-valide.json",
+    "child": "appel",
+    "git_blob": "4164c2d19114993325ed0f344cabf26814dd139a"
+  },
+  "menu-conditions.svg": {
+    "path": "design/bogolan/lot-24-valide.json",
+    "child": "document",
+    "git_blob": "c94b169eff41aa5dcf421318029cbef8a26314e7"
+  },
+  "menu-deconnexion.svg": {
+    "path": "design/bogolan/lot-26-valide.json",
+    "child": "back",
+    "git_blob": "32054744ffcedd331d9aa5b1e45cd76b33a413c3"
+  },
+  "menu-kcoin.svg": {
+    "path": "design/bogolan/k-coin-symbole-valide.svg",
+    "git_blob": "1875168ca6792df5961a1835bcba6f09a438ca8f"
+  },
+  "menu-radar.svg": {
+    "path": "design/bogolan/lot-04-valide.json",
+    "child": "radar",
+    "git_blob": "203499d5033355dc2fc57798982e44d2d5286d1d"
+  },
+  "menu-demandes.svg": {
+    "path": "design/bogolan/lot-20-valide.json",
+    "child": "receive",
+    "git_blob": "dc3cacafcd94a6ea7fdbc637f3af46f5b5e74f1f"
+  },
+  "menu-portefeuille.svg": {
+    "path": "design/bogolan/lot-09-valide.json",
+    "child": "wallet",
+    "git_blob": "5c44e3592d0ab57d3d9d01aabbf5ccd6de6e6476"
+  },
+  "menu-maquettes.svg": {
+    "path": "design/bogolan/lot-07-valide.json",
+    "child": "galerie",
+    "git_blob": "73969700a6a4b0d20eac2d77b97fddc692f9a5a0"
+  },
+  "menu-fermer.svg": {
+    "path": "design/bogolan/lot-26-valide.json",
+    "child": "close",
+    "git_blob": "32054744ffcedd331d9aa5b1e45cd76b33a413c3"
+  },
+  "menu-inscription.svg": {
+    "path": "design/bogolan/lot-05-valide.json",
+    "child": "modifier",
+    "git_blob": "7da8c495cc6dbac7711c1104e3f4eac54a39b13c"
+  },
+  "menu-ecouter.svg": {
+    "path": "design/bogolan/lot-18-valide.json",
+    "child": "speaker",
+    "git_blob": "5cbc8a3be197921ff12841c25b7d457ab670d7bf"
+  },
+  "menu-invitation.svg": {
+    "path": "design/bogolan/lot-19-valide.json",
+    "child": "send",
+    "git_blob": "be60a6c5ad949bc76c9a830d048545aa01e2523c"
+  },
+  "menu-jour.svg": {
+    "path": "design/bogolan/lot-03-valide.json",
+    "child": "jour",
+    "git_blob": "5032c238f46b1b0867a2c06de3ad8409c85858f9"
+  },
+  "menu-nuit.svg": {
+    "path": "design/bogolan/lot-03-valide.json",
+    "child": "nuit",
+    "git_blob": "5032c238f46b1b0867a2c06de3ad8409c85858f9"
+  }
+}

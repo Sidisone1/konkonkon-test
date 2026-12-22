@@ -1,0 +1,8 @@
+.kk-map-board{isolation:isolate;position:relative;min-height:280px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background-color:var(--radar,#eaf2e8);background-image:linear-gradient(0deg,transparent 97%,var(--line) 97%),linear-gradient(90deg,transparent 97%,var(--line) 97%);background-size:42px 42px}
+.kk-map-tiles,.kk-map-overlay{position:absolute;inset:0}.kk-map-tiles img{position:absolute;width:256px;height:256px;max-width:none}.kk-map-overlay{pointer-events:none}
+.kk-map-placeholder{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--fg);text-align:center;padding:1rem}
+.kk-map-pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;padding:.25rem .5rem;background:#185b42;color:white;font-size:.76rem;font-weight:750;white-space:nowrap;box-shadow:0 1px 6px #10181066}
+.kk-map-pin.peer{background:#a84713}.kk-map-attribution{position:absolute;right:0;bottom:0;background:#fff;color:#202322;padding:.1rem .3rem;font-size:.65rem}
+.kk-map-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.kk-map-actions [hidden],.kk-map-attribution[hidden]{display:none}.kk-map-legend,.kk-map-status{font-weight:600;font-size:.9rem}
+.kk-map-invite:empty{display:none}.kk-map-invite{display:grid;gap:.45rem;margin:.5rem 0 .8rem}.kk-map-invite input{width:100%;margin-top:.3rem}.kk-map-note,.kk-map-message,.kk-map-invite small,.kk-map-note~small{font-size:.85rem}.kk-map-stop{border-color:#a84713}
+.kk-map-note~small{display:block;margin-top:.4rem}

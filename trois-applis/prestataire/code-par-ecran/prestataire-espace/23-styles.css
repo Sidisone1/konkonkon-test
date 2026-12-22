@@ -1,0 +1,2 @@
+
+#kkcamp{position:fixed;inset:0;z-index:32;background:#000c;display:grid;place-items:center;padding:10px}#kkcamp[hidden]{display:none}#kkcamp .bx{background:var(--card,#fff);color:var(--ink,#0f3d2e);width:min(100%,440px);max-height:96vh;overflow:auto;border-radius:20px;padding:12px;display:grid;gap:6px;box-sizing:border-box}#kkcamp .kx{justify-self:end;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#e4efe5;font-weight:800}#kkcamp b{font-size:20px}#kkcamp p{margin:0}

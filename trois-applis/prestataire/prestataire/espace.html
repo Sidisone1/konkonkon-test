@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="../">
+<script>
+window.KK_APP = "prestataire";
+
+try {
+ sessionStorage.setItem("kk-app", "prestataire");
+} catch (e) {}
+</script>
+
+<script src="sons-autorises.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KonKonKon Prestataire</title>
+<meta name="claude:search" content="Écran radar d’une application mobile de mise en relation : un grand radar vert avec un balayage orange fait apparaître des prestataires fictifs avec leur distance. On cherche un service au clavier ou à la voix, on active sa position et on règle le rayon, puis la liste des prestataires trouvés s’affiche en bas. Style vert sombre et orange avec icônes bogolan.">
+<link rel="stylesheet" href="code-par-ecran/prestataire-espace/01-styles.css">
+<script src="code-par-ecran/prestataire-espace/02-ecran-28-etat-de-la-verification-affiche.js"></script>
+<script src="code-par-ecran/prestataire-espace/03-choix-de-l-appli.js"></script>
+<script src="code-par-ecran/prestataire-espace/04-cote-prestataire-pas-de-radar.js"></script>
+<link rel="manifest" href="./prestataire/manifest.webmanifest">
+<link rel="icon" href="./prestataire/icone-192.png">
+<link rel="apple-touch-icon" href="./prestataire/icone-192.png">
+</head>
+<body>
+<header>
+ <button id="burger" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <button id="lang" class="lang" aria-label="Changer de langue">Fr</button>
+ <div class="logo" aria-label="KonKonKon"><span class="a">Kon</span><span class="b">Kon</span><span class="a">Kon</span></div>
+ <button id="bell" aria-label="Notifications"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+ <button id="theme" aria-label="Mode nuit"><svg id="sun" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f39a1e" stroke-width="2"><circle cx="12" cy="12" r="4" fill="#f39a1e"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+</header>
+<div class="title"><img src="./assets/menu-radar.svg" alt=""><div><h1 id="t1">Radar d’abord</h1><p id="t2">Trouvez rapidement un prestataire autour de vous.</p></div></div>
+<div class="wrap" id="wrap"><canvas id="cv"></canvas></div>
+<div class="ctrl">
+ <form class="search" id="f"><input id="q" placeholder="Je cherche un service" aria-label="Je cherche un service" autocomplete="off"><button type="submit" id="go" aria-label="Rechercher"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></form>
+ <button type="button" class="sq" id="gps" aria-label="GPS : définir ma position"><img src="./assets/gps-bogolan.svg" alt=""></button>
+ <button type="button" class="sq mic" id="mic" aria-label="Micro : parler pour chercher"><img src="./assets/mode-vocal-bogolan.svg" alt=""></button>
+</div>
+<div class="ray"><b id="rl">Rayon : 5 km</b><input type="range" id="r" min="1" max="200" value="5" aria-label="Rayon en kilomètres"><div class="ends"><span>1 km</span><span>200 km</span></div></div>
+<div class="state" id="st" role="status">Touche le micro et le GPS pour donner l’accès.</div>
+<div class="state" id="qbox" hidden><label style="display:grid;gap:6px;font-weight:700">Position manuelle (le GPS ne marche pas ici)<select id="quart" style="font:inherit;min-height:46px;border-radius:12px;padding:6px"><option value="">Choisir mon quartier…</option></select></label></div>
+<div class="state" id="inv" hidden><button type="button" id="invb" style="width:100%;min-height:48px;border-radius:14px;border:0;background:#0f3d2e;color:#fff;font-weight:800;font-size:17px">Inviter un prestataire</button><p id="invl" style="margin:8px 0 0;word-break:break-all;font-size:13px"></p></div>
+<p class="note" id="src" style="text-align:center">Données : chargement…</p>
+<section class="sheet"><div class="grip"></div><h2><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6zM15 20c0-2-.6-3.6-1.7-4.8 3.6-.6 8.7.6 8.7 4.8z"/></svg><span id="ct">Prestataires trouvés (0)</span><button id="fold" aria-label="Replier la liste">⌃</button></h2><div class="list" id="list"><p class="empty">Lance une recherche pour voir les prestataires.</p></div></section>
+<div id="bmask" hidden role="dialog" aria-label="Langue"><b id="bmt"></b><span id="bms"></span><div><button type="button" id="bmyes"></button><button type="button" id="bmno"></button></div></div>
+<section id="rdv" hidden>
+ <div class="rtop"><button type="button" id="rback" aria-label="Retour">‹</button><div><b id="rname"></b><span id="rmeta"></span></div><strong id="rdist">– km</strong>
+  <button type="button" class="rc" id="raud" aria-label="Appel audio"><img src="./assets/menu-telephone.svg" alt=""></button><button type="button" class="rc" id="rvid" aria-label="Appel vidéo"><img src="./assets/lot-77-2-videographie.svg" alt=""></button><button type="button" class="rc" id="rmapb" aria-label="Carte"><img src="./assets/gps-bogolan.svg" alt=""></button></div>
+ <div id="rwait" role="status"><span id="rwt"></span><button type="button" id="racc" hidden>Accepter</button><button type="button" id="rref" hidden>Refuser</button></div>
+ <div class="rquick"><button type="button" id="rgmap">🧭 Y aller avec Google Maps</button><button type="button" id="rmapin">Carte dans l’appli</button></div>
+ <div id="rmap" hidden><div id="lmap"></div><div class="rwrap" id="rcvw"><canvas id="rcv"></canvas></div><p class="note" id="rnote" style="text-align:center;margin:4px 8px"></p><div class="rmini"><a id="riti" target="_blank" rel="noopener">🧭 Google Maps</a><button type="button" id="rask">📍 Demander sa position</button></div></div>
+ <div class="rmsg"><div id="rlog"></div>
+  <div class="rsend"><input id="rtxt" placeholder="Écris un message…" aria-label="Message écrit"><button type="button" id="rrec" aria-label="Message vocal">🎙</button><button type="button" id="rgo" aria-label="Envoyer">➤</button></div>
+  <p class="note" id="rst" role="status"></p><p class="note" style="text-align:center;margin:0">Les vocaux sont conservés pour la sécurité.</p></div>
+ <div id="rcount" hidden><div id="rcwait"><p class="h">Demande envoyée à <b id="rcname"></b></p><div class="ringcd"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bgc"/><circle cx="60" cy="60" r="52" class="fg" id="rfg" stroke-dasharray="327" stroke-dashoffset="0"/></svg><div><b id="rcn">10:00</b><small>restantes</small></div></div><p class="t">Délai du prestataire : <b id="rcd">10</b> min. À la fin, tu choisis la suite.</p><button type="button" id="rchat" class="b2">Écrire en attendant</button><button type="button" id="rcancel" class="b3">Annuler la demande</button></div>
+  <div id="rcend" hidden><p class="h" id="rcet"></p><p class="t">Que veux-tu faire ?</p><button type="button" id="rother" class="b1">Choisir un autre prestataire</button><button type="button" id="rcont" class="b2">Continuer à attendre</button><button type="button" id="rclose" class="b3">Fermer la demande</button></div></div>
+</section>
+<div id="call" hidden><video id="vrem" autoplay playsinline></video><video id="vloc" autoplay playsinline muted></video><div class="cinfo"><span class="cav"><img src="./assets/menu-profil.svg" alt=""></span><b id="cname"></b><span id="cst"></span></div>
+ <div id="cbtns"><button type="button" id="cmute" aria-label="Couper le micro">🎙</button><button type="button" id="ccam" aria-label="Couper la caméra">📷</button><button type="button" id="chang" class="red" aria-label="Raccrocher"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="transform:rotate(135deg)"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button></div>
+ <div id="cin" hidden><button type="button" id="cacc" class="green" aria-label="Répondre"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button><button type="button" id="cdec" class="red" aria-label="Refuser"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="transform:rotate(135deg)"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button></div></div>
+<button type="button" id="newreq" hidden></button>
+<section id="rlist" hidden><div class="rtop"><button type="button" id="rlback" aria-label="Retour">‹</button><div><b id="rltitle">Mes rencontres</b></div></div><div id="rlrows" class="list"></div></section>
+<div class="menu" id="fiche"><nav class="sheet" aria-label="Fiche du prestataire"><div class="grab" aria-hidden="true"></div><div class="shtop"><button type="button" id="fclose" class="ib" aria-label="Fermer">✕</button><button type="button" id="ffav" class="ib fav" aria-label="Ajouter aux favoris">☆</button></div><div class="pid"><span class="pav"><img id="fic" src="./assets/menu-services.svg" alt=""></span><div class="pname"><b id="fn"></b><span id="fm" class="chip"></span></div></div><p id="fd" class="fd"></p><div id="fdelai" class="delai">⏱ Répond en <b id="fdl">10 min</b> maximum</div><div class="acts"><button type="button" id="fcall" class="act"><span class="ai"><img src="./assets/menu-telephone.svg" alt=""></span>Appeler</button><button type="button" id="fvid" class="act"><span class="ai"><img src="./assets/lot-77-2-videographie.svg" alt=""></span>Vidéo</button><button type="button" id="fchat2" class="act"><span class="ai"><img src="./assets/menu-messages.svg" alt=""></span>Message</button><button type="button" id="fmap" class="act"><span class="ai"><img src="./assets/gps-bogolan.svg" alt=""></span>Itinéraire</button></div><button type="button" id="fchoose" class="cta"><img src="./assets/menu-demandes.svg" alt="">Envoyer une demande</button><div id="fcontact" hidden><b>Contacter</b><button type="button" id="frdv" style="background:#0f3d2e;color:#fff;font-weight:800">Voir sur la carte et lui écrire</button><button type="button" id="fmsg">Envoyer un message</button><div id="chat" hidden style="display:grid;gap:6px"><div id="chatlog" style="max-height:30vh;overflow:auto;display:grid;gap:6px"></div><textarea id="chatin" rows="2" placeholder="Écris ton message" style="font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)"></textarea><button type="button" id="chatsend" style="background:#f39a1e;color:#0f2a20;font-weight:800">Envoyer</button></div><p id="callst" class="note" role="status"></p></div></nav></div>
+<div class="menu" id="menu"><nav id="mnav">
+<div class="mhead"><b>Menu</b><button type="button" id="mclose" aria-label="Fermer le menu">✕</button></div>
+<div class="macc" id="macc"><img src="./assets/menu-profil.svg" alt=""><span><strong id="mwho">Mon compte</strong><small id="mrole"></small></span></div>
+<p class="mg">Accès rapides</p>
+<div class="mgrid" id="mg1"></div>
+<p class="mg">Mon compte</p>
+<div class="mgrid" id="mg2"></div>
+<p class="mg">Paramètres</p>
+<div class="mgrid" id="mg3"></div>
+<div id="mset" class="mpanel" hidden>
+ <b>Sécurité</b><label class="mrow"><input type="checkbox" id="tfa">Authentification à deux facteurs <small id="tfas">(bientôt, simulation)</small></label>
+ <b>Sons</b><label class="mrow" style="display:block">Son du radar : <span id="rvv">150</span> %<input type="range" id="rvol" min="0" max="200" value="150" style="width:100%;accent-color:#0f3d2e;height:32px"></label>
+ <button type="button" id="rtest" class="main">▶ Tester le son du radar</button><span class="note">Son du radar : R003 « Sonar marin » (banque de sons KonKonKon). Les boutons de volume du téléphone règlent aussi le son.</span>
+ <b>Bambara</b><span class="note">Le téléphone n’écrit pas encore le bambara. La maquette reconnaît quelques mots bambara (kuran, mobili, kunsigi, fini ko, jiri… et les nombres tan, mugan…). Liste provisoire.</span>
+ <b>Comptes de test</b><span class="note">presta1 à presta300 et Sidi1 à Sidi10, mot de passe 1234.</span>
+</div>
+<div id="mpan" class="mpanel" hidden></div>
+<p class="mg">Assistance</p>
+<div class="mgrid" id="mg4"></div>
+<button type="button" id="mrdv" hidden></button><a href="./index.html" id="home" hidden>Accueil</a>
+</nav></div>
+<script src="code-par-ecran/prestataire-espace/05-base-de-test-supabase-konkonkon.js"></script>
+<script src="code-par-ecran/prestataire-espace/06-noyau-radar-tous-les-ecrans.js"></script>
+<script src="code-par-ecran/prestataire-espace/07-bambara-pour-tout-le-parcours.js"></script>
+<script type="module" src="code-par-ecran/prestataire-espace/08-bambara-modele-local.mjs"></script>
+
+<script src="code-par-ecran/prestataire-espace/10-appli-prestataire-proposition-a-en.js"></script>
+<script src="code-par-ecran/prestataire-espace/11-ecran-d-attente-avec-icones.js"></script>
+<script src="code-par-ecran/prestataire-espace/12-ecran-apres-recherche.js"></script>
+<script src="code-par-ecran/prestataire-espace/13-messagerie-c-et-appel-a.js"></script>
+<script src="code-par-ecran/prestataire-espace/14-c-partout.js"></script>
+<script src="code-par-ecran/prestataire-espace/15-choix-finaux.js"></script>
+<script src="code-par-ecran/prestataire-espace/16-ecran-20-la-carte-du-trajet-s.js"></script>
+<link rel="stylesheet" href="code-par-ecran/prestataire-espace/17-styles.css">
+<link rel="stylesheet" href="code-par-ecran/prestataire-espace/18-ecran-02-la-liste-des-prestataires-defile.css">
+<script src="code-par-ecran/prestataire-espace/19-ecran-02-barre-de-defilement.js"></script>
+<script src="code-par-ecran/prestataire-espace/20-ecran-25-vrai-calendrier-du-mois-vraie.js"></script>
+<link rel="stylesheet" href="code-par-ecran/prestataire-espace/21-styles.css">
+<script src="code-par-ecran/prestataire-espace/22-ecran-29-campagnes-reelles.js"></script>
+<link rel="stylesheet" href="code-par-ecran/prestataire-espace/23-styles.css">
+<script src="code-par-ecran/prestataire-espace/24-ecran-37-signaler-bloquer.js"></script>
+
+<script src="code-par-ecran/prestataire-espace/25-profil-complet-10-affichages.js"></script>
+
+</body>
+</html>

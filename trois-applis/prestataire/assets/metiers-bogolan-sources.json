@@ -1,0 +1,219 @@
+{
+  "peinture": {
+    "icon": "Peinture",
+    "asset": "lot-68-2-peinture.svg",
+    "source": "design/bogolan/lot-68-valide.json",
+    "gitBlobSha": "aa24b57b51a166e34ec5e47d30200f1d07e4942a",
+    "innerSha256": "ee995938133e1d1d6e7ab3ad3eb0564d35d3f860c41bd367f7716105b962ec0b"
+  },
+  "couture": {
+    "icon": "Couture",
+    "asset": "lot-69-2-couture.svg",
+    "source": "design/bogolan/lot-69-valide.json",
+    "gitBlobSha": "c381d451751dee68b223ce5e566c1a9900c37ebd",
+    "innerSha256": "e27ca523b83305e1557a7af2597aa75c5ea8d7551e4ffec629dd196922d0f5b8"
+  },
+  "menage": {
+    "icon": "Ménage",
+    "asset": "lot-70-1-menage.svg",
+    "source": "design/bogolan/lot-70-valide.json",
+    "gitBlobSha": "ddaf885b0dbbc17e54b2ed342927f6966583c4e0",
+    "innerSha256": "d9181b00e14510ed26f942dc61f3ef8afe16ac408e8834d083ae894b5b30f380"
+  },
+  "jardinage": {
+    "icon": "Jardinage",
+    "asset": "lot-70-2-jardinage.svg",
+    "source": "design/bogolan/lot-70-valide.json",
+    "gitBlobSha": "ddaf885b0dbbc17e54b2ed342927f6966583c4e0",
+    "innerSha256": "1669f339c9319cb30805023f74b647a022cf18cb1fdeb162b1f125da63279415"
+  },
+  "climatisation": {
+    "icon": "Climatisation",
+    "asset": "lot-71-1-climatisation.svg",
+    "source": "design/bogolan/lot-71-valide.json",
+    "gitBlobSha": "6b981b146c059bfbf4f2a43c0c771e2483afae93",
+    "innerSha256": "bcfa189ff90025279ffb8ed7ecfb06110ff8eb9fed8d1a74c021131ad440f6fc"
+  },
+  "refrigeration": {
+    "icon": "Réfrigération",
+    "asset": "lot-71-2-refrigeration.svg",
+    "source": "design/bogolan/lot-71-valide.json",
+    "gitBlobSha": "6b981b146c059bfbf4f2a43c0c771e2483afae93",
+    "innerSha256": "af9c5c836f392ceddcfea2109026104633869babb692e6041c1ecea613341f55"
+  },
+  "telephone": {
+    "icon": "Réparation téléphone",
+    "asset": "lot-72-2-telephone.svg",
+    "source": "design/bogolan/lot-72-valide.json",
+    "gitBlobSha": "f079d35009e14d2ec512986ffddbb0d55ce48cd4",
+    "innerSha256": "14d68107f234226eb48c89783a5dbbe63dfe470bb033ebe3c06ece9a65f7bc81"
+  },
+  "reseaux": {
+    "icon": "Réseaux et Internet",
+    "asset": "lot-73-1-reseaux.svg",
+    "source": "design/bogolan/lot-73-valide.json",
+    "gitBlobSha": "15b331fdba18415418cd3c5aa7c9902966dadf1d",
+    "innerSha256": "f0e83b0419774f19eeb8c843a72ec3f8a720d8e4c49541f679ef813256715747"
+  },
+  "solaire": {
+    "icon": "Énergie solaire",
+    "asset": "lot-73-2-solaire.svg",
+    "source": "design/bogolan/lot-73-valide.json",
+    "gitBlobSha": "15b331fdba18415418cd3c5aa7c9902966dadf1d",
+    "innerSha256": "7ee0f4a088afaa03d687b8aa4e0d7d82e4ce4356bb9462da238f52a10cc5906f"
+  },
+  "soudure": {
+    "icon": "Soudure",
+    "asset": "lot-74-1-soudure.svg",
+    "source": "design/bogolan/lot-74-valide.json",
+    "gitBlobSha": "4c64a66d07b8895cfcddd28b61c96060e9b92927",
+    "innerSha256": "2a43ea6c2b4ac4210bde614e669ad6e137d222ecad5b95207bc608b8b02f2b56"
+  },
+  "serrurerie": {
+    "icon": "Serrurerie",
+    "asset": "lot-74-2-serrurerie.svg",
+    "source": "design/bogolan/lot-74-valide.json",
+    "gitBlobSha": "4c64a66d07b8895cfcddd28b61c96060e9b92927",
+    "innerSha256": "e0a7b71803ca62a6d1f3a9b451141179dcebfaeef48ab8d3a3fbbdc1a98bf78e"
+  },
+  "demenagement": {
+    "icon": "Déménagement",
+    "asset": "lot-75-1-demenagement.svg",
+    "source": "design/bogolan/lot-75-valide.json",
+    "gitBlobSha": "56ead9f50d8baec5b5874b2955e8d3b7ae651882",
+    "innerSha256": "76edc0d9c23e79759994f05193b564e6689a75570ab2ab14038d334faccc4dfb"
+  },
+  "blanchisserie": {
+    "icon": "Blanchisserie",
+    "asset": "lot-75-2-blanchisserie.svg",
+    "source": "design/bogolan/lot-75-valide.json",
+    "gitBlobSha": "56ead9f50d8baec5b5874b2955e8d3b7ae651882",
+    "innerSha256": "749f673c8cc8ff0e8a8ba2ef3bba32d072ebe701040c975eeaeb5ecf138082f2"
+  },
+  "restauration": {
+    "icon": "Restauration",
+    "asset": "lot-76-1-restauration.svg",
+    "source": "design/bogolan/lot-76-valide.json",
+    "gitBlobSha": "2f98ce501e9aae30ecc5b9de56c6dd3f303789cc",
+    "innerSha256": "1c475de4eda61648f26cc15966db716a1c1e2840ed976d966cf6147a0d3d097a"
+  },
+  "patisserie": {
+    "icon": "Pâtisserie",
+    "asset": "lot-76-2-patisserie.svg",
+    "source": "design/bogolan/lot-76-valide.json",
+    "gitBlobSha": "2f98ce501e9aae30ecc5b9de56c6dd3f303789cc",
+    "innerSha256": "7c03f2b4aba61168b6ec608eee9aeda00ca5469d965e23cb884f9d8e45061126"
+  },
+  "photographie": {
+    "icon": "Photographie",
+    "asset": "lot-77-1-photographie.svg",
+    "source": "design/bogolan/lot-77-valide.json",
+    "gitBlobSha": "c9cbaad1179a50551ab01210abae3540ebd048cd",
+    "innerSha256": "5038c19f55658f12e2f3cf9c0d51ec241d3c5b24866fc1a2f7d27d1bb3960a78"
+  },
+  "videographie": {
+    "icon": "Vidéographie",
+    "asset": "lot-77-2-videographie.svg",
+    "source": "design/bogolan/lot-77-valide.json",
+    "gitBlobSha": "c9cbaad1179a50551ab01210abae3540ebd048cd",
+    "innerSha256": "10090ba9fa705f21067a38f9506244ae670830d727d11a2e5e09bd18a6436c03"
+  },
+  "evenementiel": {
+    "icon": "Événementiel",
+    "asset": "lot-78-1-evenementiel.svg",
+    "source": "design/bogolan/lot-78-valide.json",
+    "gitBlobSha": "550e614a0064b0eeded467f8530c6f3d89d8e41f",
+    "innerSha256": "c79a6e1e4045cf86a75c23ae75849d540106a700ea5750b1e1f29b0c7192d92a"
+  },
+  "decoration": {
+    "icon": "Décoration",
+    "asset": "lot-78-2-decoration.svg",
+    "source": "design/bogolan/lot-78-valide.json",
+    "gitBlobSha": "550e614a0064b0eeded467f8530c6f3d89d8e41f",
+    "innerSha256": "3fbeda661e062279a957e712cf3776de867f12da41d29dae58224c72cfaa4c2d"
+  },
+  "formation": {
+    "icon": "Formation",
+    "asset": "lot-79-1-formation.svg",
+    "source": "design/bogolan/lot-79-valide.json",
+    "gitBlobSha": "d32f71e8fc90fc5b65927898a290b3b3201eb8e9",
+    "innerSha256": "55b9a45a4849f18b867678a95857d43c6b78292021bee09ccaf234f042254026"
+  },
+  "traduction": {
+    "icon": "Traduction",
+    "asset": "lot-79-2-traduction.svg",
+    "source": "design/bogolan/lot-79-valide.json",
+    "gitBlobSha": "d32f71e8fc90fc5b65927898a290b3b3201eb8e9",
+    "innerSha256": "27eefd648cb75c9385940c327cd5ce12e8a8744064aa39f2248e1a2f4bd99d90"
+  },
+  "comptabilite": {
+    "icon": "Comptabilité",
+    "asset": "lot-80-1-comptabilite.svg",
+    "source": "design/bogolan/lot-80-valide.json",
+    "gitBlobSha": "a6e5320a8bd5204bd273c9f625db65e2f4983062",
+    "innerSha256": "7921ca9b542cae6b3d51041a54989f51136282b77dc961e54f6d7800f2341cd0"
+  },
+  "juridique": {
+    "icon": "Conseil juridique",
+    "asset": "lot-80-2-juridique.svg",
+    "source": "design/bogolan/lot-80-valide.json",
+    "gitBlobSha": "a6e5320a8bd5204bd273c9f625db65e2f4983062",
+    "innerSha256": "48892e392842aae37a1f16df1e36ca08376e38af8df8e22b9737c2677fe5ade5"
+  },
+  "elevage": {
+    "icon": "Élevage",
+    "asset": "lot-86-2-elevage.svg",
+    "source": "design/bogolan/lot-86-valide.json",
+    "gitBlobSha": "d0b1d5c22f71aebbba5b49ddc9e9b9b05c08004b",
+    "innerSha256": "b131e9faa3616187f7e59e13da4848a89f465f4ac984299bf9b2d85e2c6b5801"
+  },
+  "immobilier": {
+    "icon": "Immobilier",
+    "asset": "lot-87-1-immobilier.svg",
+    "source": "design/bogolan/lot-87-valide.json",
+    "gitBlobSha": "b3302199a0a87592ebe87e6fb9f148ccd62074e8",
+    "innerSha256": "998691ee7a8e20affe44bfc919d897f743a74224899c285a78b6926396d9fbc0"
+  },
+  "location": {
+    "icon": "Location",
+    "asset": "lot-87-2-location.svg",
+    "source": "design/bogolan/lot-87-valide.json",
+    "gitBlobSha": "b3302199a0a87592ebe87e6fb9f148ccd62074e8",
+    "innerSha256": "16935341a31a25404b9101cef0e969139866bcfbcaf110e991d42b7223e4e55a"
+  },
+  "vente-ambulante": {
+    "icon": "Vente ambulante",
+    "asset": "lot-88-2-vente-ambulante.svg",
+    "source": "design/bogolan/lot-88-valide.json",
+    "gitBlobSha": "662b6b94a3743e2cc46b8bdb77a6084bf35c2c95",
+    "innerSha256": "60ece0e881717cb42e9ae51740d219018008385655bde387d1d39991c52aadc9"
+  },
+  "gardiennage": {
+    "icon": "Gardiennage",
+    "asset": "lot-89-1-gardiennage.svg",
+    "source": "design/bogolan/lot-89-valide.json",
+    "gitBlobSha": "dfce1b6a41a5bc3cb65fa22f27b0ab81f3a54275",
+    "innerSha256": "afbbdacd40f9738a5623509015023766d1a34e1d975b10b339e8a2b47c5ecd63"
+  },
+  "securite": {
+    "icon": "Sécurité privée",
+    "asset": "lot-89-2-securite.svg",
+    "source": "design/bogolan/lot-89-valide.json",
+    "gitBlobSha": "dfce1b6a41a5bc3cb65fa22f27b0ab81f3a54275",
+    "innerSha256": "7be75037fc7e94b73225b2cf2b28a01bb9f6014560c8557bd75619133ef9ce4f"
+  },
+  "architecture": {
+    "icon": "Architecture",
+    "asset": "lot-90-1-architecture.svg",
+    "source": "design/bogolan/lot-90-valide.json",
+    "gitBlobSha": "76f3a1be250858464dee8c7267a2e2c8e45910dd",
+    "innerSha256": "710fd83f7aaa23a4fcc5c3a16f9acf1809e2fe15754e85459a3558059194d684"
+  },
+  "topographie": {
+    "icon": "Topographie",
+    "asset": "lot-90-2-topographie.svg",
+    "source": "design/bogolan/lot-90-valide.json",
+    "gitBlobSha": "76f3a1be250858464dee8c7267a2e2c8e45910dd",
+    "innerSha256": "43659e9a0cd9c2c5152bea0e183d2a8c4711dc7951f9a5a773809f51596e0fca"
+  }
+}

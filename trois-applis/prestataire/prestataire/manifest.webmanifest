@@ -1,0 +1,1 @@
+{"id": "./", "name": "KonKonKon Prestataire", "short_name": "Kon Presta", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f6f4eb", "theme_color": "#123d31", "icons": [{"src": "./icone-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "./icone-512.png", "sizes": "512x512", "type": "image/png"}]}
