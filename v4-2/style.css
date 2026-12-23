@@ -1,0 +1,14 @@
+:root{color-scheme:light dark;--bg:#edf0eb;--card:#f8f7f2;--text:#242725;--muted:#525a54;--orange:#e99b47;--green:#397a54;--line:#e8e9e3;--shadow:0 4px 12px #293c2620;--focus:#24573e;--badge:#f6e3cf;--badge-text:#784411}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1b1b1b;--text:#f7f7f5;--muted:#c3c7c4;--line:#303732;--shadow:inset 0 1px 0 #bbae8a45;--focus:#e99b47;--badge:#482e1b;--badge-text:#ffd1a2}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:540px;margin:auto;padding:24px 18px max(20px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:12px;justify-content:space-between}header img{display:block;object-fit:contain}
+.badge{padding:5px 12px;border-radius:999px;color:var(--badge-text);background:var(--badge);white-space:nowrap;font-weight:650;font-size:14px}
+.intro{margin:32px 0 22px}h1{font-size:clamp(1.8rem,6vw,2.15rem);line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}h2{font-size:1.1rem;margin:0 0 8px}
+p{margin:0 0 10px;color:var(--muted)}p:last-child{margin:0}nav{display:grid;gap:14px}
+.role{display:flex;align-items:center;gap:14px;min-height:84px;text-decoration:none;color:var(--text);padding:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);border-radius:18px;touch-action:manipulation}
+.role strong,.role small{display:block}.role strong{font-size:1.1rem}.role small{font-size:.875rem;color:var(--muted);margin-top:3px}
+.icon{width:44px;height:44px;flex:0 0 44px;padding:7px;border-radius:14px;background:var(--badge);color:var(--badge-text)}.icon svg{width:100%;height:100%}.arrow{margin-left:auto;font-size:1.8rem;color:var(--muted)}
+.role:active{box-shadow:inset 1px 2px 5px #343c2826;transform:translateY(1px)}a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.notice{padding:17px;margin-top:25px;border:1px solid var(--line);background:var(--card);border-radius:18px;font-size:.94rem}
+footer{margin-top:24px;font-size:.875rem}footer a{color:var(--text);display:inline-block;min-height:44px;padding-block:10px;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.role:active{transform:none}}
