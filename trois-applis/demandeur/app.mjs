@@ -2261,7 +2261,7 @@ function providerDashboard(m) {
  m.querySelector("h1+p").textContent = L("Tes demandes, tes notifications et ta disponibilité.", "I ka ɲininiw, i ka kibaruya ni waati.");
  {
   const rb = btn(L("Mes rencontres (carte et messages)", null, "My meetings (map and messages)"), () => {
-   location.href = "./radar.html#rencontres";
+   location.href = "../prestataire/prestataire/espace.html#rencontres";
   }, "primary account-btn");
   m.querySelector("h1+p").after(rb);
  }
@@ -2519,7 +2519,7 @@ function dashboard(profileReturn) {
     sessionStorage.removeItem("kk-skip-radar");
    } catch {}
    if (!skip && !guest) {
-    location.href = window.KK_APP === "prestataire" ? "./prestataire/espace.html#rencontres" : "./radar.html#rencontres";
+    location.href = window.KK_APP === "prestataire" ? "./prestataire/espace.html#rencontres" : "../prestataire/prestataire/espace.html#rencontres";
     return;
    }
   }

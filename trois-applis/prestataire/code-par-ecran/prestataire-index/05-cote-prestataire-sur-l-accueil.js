@@ -10,7 +10,7 @@
  function alertNew(name, svc) {
   if (!box) {
    box = document.createElement("a");
-   box.href = "./radar.html#rencontres";
+   box.href = "./prestataire/espace.html#rencontres";
    box.style.cssText = "position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;display:block;padding:16px;border-radius:16px;background:#f39a1e;color:#0f2a20;font:800 16px system-ui;text-decoration:none;text-align:center;box-shadow:0 6px 18px #0004;max-width:520px;margin:auto";
    document.body.appendChild(box);
   }
